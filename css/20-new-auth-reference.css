@@ -1,0 +1,12 @@
+
+@media(min-width:721px){
+#landing.role-ref-page:not(.hidden),#roleScreen.auth-choice-screen:not(.hidden){background-image:linear-gradient(#fff,#acc5e2)!important;display:grid!important;place-items:center!important;}
+#landing .role-ref-canvas,#roleScreen .choice-canvas{position:relative!important;width:min(100vw,160svh)!important;height:auto!important;aspect-ratio:8/5!important;overflow:hidden!important;}
+#landing .role-ref-canvas>img,#roleScreen .choice-canvas>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;}
+#landing .role-hotspot.teacher{left:18%!important;top:41%!important;width:24%!important;height:47%!important;}
+#landing .role-hotspot.student{left:54%!important;top:41%!important;width:28%!important;height:47%!important;}
+#landing .role-hotspot-label{opacity:0!important;}
+#roleScreen .choice-action{left:67.75%!important;right:auto!important;width:12.8%!important;height:5.65%!important;min-height:0!important;font-size:clamp(12px,1.5vw,24px)!important;}
+#roleScreen .choice-login{top:64.35%!important;background:#d90b48!important;color:white!important;}
+#roleScreen .choice-signup{top:72.4%!important;background:#fff!important;color:#d90b48!important;}
+}

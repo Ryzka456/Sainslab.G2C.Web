@@ -1,0 +1,48 @@
+
+/* LKPD SIMULASI G2C: tambahan, tidak mengubah CSS mesin simulasi asli */
+#g2cSimLearning{margin:26px auto 40px;max-width:1400px;color:#173453;font-family:inherit}
+.g2c-lkpd-hero{background:linear-gradient(125deg,#0d376b,#1263a6);color:#fff;border-radius:23px;padding:24px 26px;box-shadow:0 13px 30px rgba(15,62,105,.15);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.g2c-lkpd-hero h2{color:#fff;font-size:clamp(21px,2.2vw,30px);margin:4px 0 8px}.g2c-lkpd-hero p{margin:0;line-height:1.65;color:#e3f3ff;max-width:840px}.g2c-lkpd-kicker{font-size:12px;letter-spacing:1.8px;font-weight:800;color:#8ce9ff}
+.g2c-lkpd-pill{display:inline-flex;align-items:center;background:#e6f4ff;color:#125489;border-radius:30px;font-size:12px;font-weight:800;padding:7px 12px}
+.g2c-lkpd-hero .g2c-lkpd-pill{background:rgba(255,255,255,.16);color:white;border:1px solid rgba(255,255,255,.3)}
+.g2c-lkpd-primary,.g2c-lkpd-secondary,.g2c-lkpd-outline,.g2c-lkpd-danger{border:0;cursor:pointer;border-radius:12px;padding:11px 17px;font-weight:800;font-family:inherit;font-size:14px;transition:transform .15s,filter .15s}
+.g2c-lkpd-primary{background:#0c69b3;color:white}.g2c-lkpd-secondary{background:#d9efff;color:#124b78}.g2c-lkpd-outline{background:#fff;color:#14578c;border:1px solid #a6cee8}.g2c-lkpd-danger{background:#fff1f0;color:#a32d2d;border:1px solid #f4c8c8}
+.g2c-lkpd-primary:hover,.g2c-lkpd-secondary:hover,.g2c-lkpd-outline:hover,.g2c-lkpd-danger:hover{filter:brightness(.96);transform:translateY(-1px)}
+.g2c-lkpd-hero .g2c-lkpd-primary{background:#fff;color:#114b7e;white-space:nowrap}
+/* Panduan terpadu; lembar LKPD baru dirender setelah siswa membuka percobaan. */
+#g2cSimLearning .g2c-sim-guide{margin:0 0 22px}
+#g2cSimLearning .g2c-sim-guide>summary{background:#eaf5ff}
+#g2cSimLearning .g2c-sim-guide h3:not(:first-child){margin-top:19px}
+#g2cSimLearning .g2c-sim-guide .g2c-lkpd-guide{margin:10px 0 16px}
+#g2cSimLearning .g2c-sim-guide .g2c-guide-next{margin-top:17px;margin-bottom:0}
+#g2cSimLearning .g2c-guide-next button{margin-top:8px}
+html[data-sains-theme="dark"] #g2cSimLearning .g2c-sim-guide>summary{background:#20334a;color:#b5d4f2}
+
+#g2cSimLearning{scroll-margin-top:96px}
+#g2cSimLearning #g2cLKPDSheet[hidden]{display:none!important}
+#g2cSimLearning #g2cLKPDSheet.g2c-lkpd-unfolding:not([hidden]){animation:g2cLKPDUnfold .38s ease-out both;transform-origin:top center}
+@keyframes g2cLKPDUnfold{from{opacity:0;transform:translateY(-8px) scaleY(.98);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){#g2cSimLearning #g2cLKPDSheet.g2c-lkpd-unfolding:not([hidden]){animation:none}}
+.g2c-lkpd-intro{margin:15px 0 18px;background:#eaf5ff;border:1px solid #cbe5fa;border-radius:13px;padding:13px 16px;line-height:1.65;font-size:14px}
+.g2c-lkpd-accord{border:1px solid #d5e6f4;background:#fff;border-radius:18px;overflow:hidden;margin:12px 0;box-shadow:0 5px 16px rgba(19,66,107,.055)}
+.g2c-lkpd-accord>summary{cursor:pointer;padding:17px 21px;font-weight:850;color:#144c7c;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;list-style:none}
+.g2c-lkpd-accord>summary::-webkit-details-marker{display:none}.g2c-lkpd-accord>summary:after{content:'⌄';font-size:23px;font-weight:400}.g2c-lkpd-accord[open]>summary:after{transform:rotate(180deg)}
+.g2c-lkpd-accord[open]>summary{background:#f1f8ff;border-bottom:1px solid #dcecf8}
+.g2c-lkpd-body{padding:19px 22px 23px;line-height:1.65}.g2c-lkpd-body h3{font-size:17px;color:#164b7c;margin:0 0 10px}.g2c-lkpd-body p{margin:8px 0 13px}.g2c-lkpd-body ul,.g2c-lkpd-body ol{padding-left:24px;margin:8px 0}.g2c-lkpd-body li{margin:6px 0}
+.g2c-lkpd-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g2c-lkpd-guide div{background:#f5faff;border:1px solid #dbeaf6;border-radius:12px;padding:11px 13px;font-size:14px}
+.g2c-lkpd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.g2c-lkpd-field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:750;color:#315472;min-width:0}
+.g2c-lkpd-field input,.g2c-lkpd-field select,.g2c-lkpd-field textarea,.g2c-lkpd-table input,.g2c-lkpd-table select,.g2c-lkpd-teacher input,.g2c-lkpd-teacher select,.g2c-lkpd-teacher textarea{border:1px solid #b9d4e8;background:#fff;border-radius:10px;color:#1b344d;font:inherit;font-size:14px;padding:10px 11px;width:100%;box-sizing:border-box;min-width:0}
+.g2c-lkpd-field textarea{min-height:84px;resize:vertical}.g2c-lkpd-field input:focus,.g2c-lkpd-field textarea:focus,.g2c-lkpd-field select:focus,.g2c-lkpd-table input:focus{outline:2px solid #5daae3;outline-offset:1px}
+.g2c-lkpd-table-wrap{overflow-x:auto;border:1px solid #d5e5f3;border-radius:12px;margin:12px 0}.g2c-lkpd-table{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}.g2c-lkpd-table th{background:#e9f5ff;color:#154e7e;text-align:left;padding:12px 10px;white-space:nowrap}.g2c-lkpd-table td{border-top:1px solid #e1edf6;padding:8px}.g2c-lkpd-table td:first-child{font-weight:800;text-align:center}.g2c-lkpd-table input{padding:8px;min-width:75px}.g2c-lkpd-table button{border:0;border-radius:9px;background:#ffebeb;color:#a82727;cursor:pointer;padding:7px 10px;font-weight:700}
+.g2c-lkpd-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.g2c-lkpd-hint{color:#526d85;font-size:13px;line-height:1.6}.g2c-lkpd-calc{border:1px solid #b8dafa;border-radius:14px;background:#f6fbff;padding:16px;margin:14px 0}
+.g2c-lkpd-calc .g2c-lkpd-grid{margin:13px 0}.g2c-lkpd-calc h4{margin:0;color:#16568d}.g2c-lkpd-formulas{font-size:14px;color:#194b78;background:#fff;padding:11px 13px;border:1px dashed #b3d4ef;border-radius:10px;margin:10px 0}
+.g2c-lkpd-feedback{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.6}.g2c-lkpd-feedback.good{background:#e7f8ed;border:1px solid #a6dfb9;color:#176c37}.g2c-lkpd-feedback.bad{background:#fff3e6;border:1px solid #f1cb96;color:#89520f}.g2c-lkpd-feedback.info{background:#e8f3ff;border:1px solid #bedcf7;color:#18598d}
+.g2c-lkpd-analysis{display:grid;gap:13px}.g2c-lkpd-analysis .g2c-lkpd-field{background:#f7fbff;padding:13px;border:1px solid #dfecf6;border-radius:12px}.g2c-lkpd-footer{background:#f2f8ff;border:1px solid #d2e7f7;border-radius:18px;padding:19px 22px;margin:16px 0}.g2c-lkpd-footer h3{margin:0 0 7px;color:#134b7b}.g2c-lkpd-footer p{margin:6px 0 12px;font-size:14px;line-height:1.65}
+.g2c-lkpd-status{font-size:13px;color:#3e607d;line-height:1.6}.g2c-lkpd-student-grade{background:#eaf7ed;border:1px solid #b9e3c3;padding:13px;border-radius:12px;margin-top:13px}
+.g2c-lkpd-teacher{margin-top:20px}.g2c-lkpd-teacher .g2c-lkpd-teacher-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:15px 0}.g2c-lkpd-teacher .g2c-lkpd-teacher-filters label{font-size:13px;font-weight:750;color:#375b78}.g2c-lkpd-teacher .g2c-lkpd-teacher-filters select,.g2c-lkpd-teacher .g2c-lkpd-teacher-filters input{margin-top:6px}
+.g2c-lkpd-teacher .g2c-lkpd-kpis{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.g2c-lkpd-teacher .g2c-lkpd-kpis span{background:#edf6ff;color:#18578a;border-radius:10px;padding:10px 13px;font-size:13px}.g2c-lkpd-teacher .g2c-lkpd-kpis b{font-size:20px;display:block}.g2c-lkpd-teacher .g2c-lkpd-table{min-width:850px}.g2c-lkpd-teacher-detail{background:#f7fbff;border:1px solid #cfe4f5;border-radius:16px;padding:17px;margin:16px 0}.g2c-lkpd-teacher-detail h3{margin:0 0 10px;color:#154e80}.g2c-lkpd-teacher-detail .g2c-lkpd-field{margin:10px 0}.g2c-lkpd-readonly{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d7e7f3;border-radius:10px;padding:11px 13px;margin:6px 0 13px;font-size:14px;line-height:1.65}
+@media(max-width:850px){.g2c-lkpd-guide,.g2c-lkpd-grid{grid-template-columns:1fr}.g2c-lkpd-teacher .g2c-lkpd-teacher-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#g2cSimLearning{margin-top:18px}.g2c-lkpd-hero{padding:19px}.g2c-lkpd-hero .g2c-lkpd-primary{width:100%}.g2c-lkpd-accord>summary{padding:15px 14px;font-size:15px}.g2c-lkpd-body{padding:15px 14px}.g2c-lkpd-teacher .g2c-lkpd-teacher-filters{grid-template-columns:1fr}.g2c-lkpd-footer{padding:16px}}
+
+.g2c-lkpd-quick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px}.g2c-lkpd-quick span{font-size:13px;color:#53738e}
+

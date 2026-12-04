@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>G2C SAINS LAB</title>
+<link rel="stylesheet" href="./css/01.css">
+<link rel="stylesheet" href="./css/02.css">
+
+<link rel="stylesheet" href="./css/03-cmCahayaStyles.css" id="cmCahayaStyles">
+
+<link rel="stylesheet" href="./css/04.css">
+
+<link rel="stylesheet" href="./css/05-sainsBattleImmersiveStyle.css" id="sainsBattleImmersiveStyle">
+<link rel="stylesheet" href="./css/06-g2c-simulasi-lkpd-style.css" id="g2c-simulasi-lkpd-style">
+<link rel="stylesheet" href="./css/07-sainsThemeStyles.css" id="sainsThemeStyles">
+<link rel="stylesheet" href="./css/08-g2cLearningPathStyle.css" id="g2cLearningPathStyle">
+<link rel="stylesheet" href="./css/09.css">
+<link rel="stylesheet" href="./css/10-g2cQuizEvaluationStyles.css" id="g2cQuizEvaluationStyles">
+<link rel="stylesheet" href="./css/11-sainsOpticsStyles.css" id="sainsOpticsStyles">
+<link rel="stylesheet" href="./css/12.css"><script src="./js/01.js"></script><link rel="stylesheet" href="./css/13-guitar-compact-layout.css" id="guitar-compact-layout">
+<link rel="stylesheet" href="./css/14.css"><link rel="stylesheet" href="./css/15-qeFullTheme.css" id="qeFullTheme"><link rel="stylesheet" href="./css/16.css"><link rel="stylesheet" href="./css/17.css"><link rel="stylesheet" href="./css/18-tg-reference-layout.css" id="tg-reference-layout"><link rel="stylesheet" href="./css/19.css"><link rel="stylesheet" href="./css/20-new-auth-reference.css" id="new-auth-reference"><link rel="stylesheet" href="./css/21-auth-frame-fix.css" id="auth-frame-fix"></head>
+<body>
+<div class="science-bg"></div>
+
+<section id="landing" class="auth-screen fade role-ref-page" aria-label="Pilih akun Teacher atau Students">
+  <div class="role-ref-canvas" aria-label="Pilihan akun Teacher atau Students">
+    <img src="./assets/images/images-009.webp" alt="Latar pilihan akun SAINS LAB sesuai gambar asli" draggable="false">
+    <button type="button" class="role-hotspot teacher" aria-label="Pilih akun Teacher" title="Teacher" onclick="selectRole('teacher')"><span class="role-hotspot-label">TEACHER</span></button>
+    <button type="button" class="role-hotspot student" aria-label="Pilih akun Students" title="Students" onclick="selectRole('student')"><span class="role-hotspot-label">STUDENTS</span></button>
+  </div>
+  <div class="role-mobile-layout" aria-label="Pilihan akun versi HP">
+    <div class="mobile-g2c">G2C</div>
+    <p class="role-mobile-heading">Pilih jenis akun terlebih dahulu</p>
+    <button type="button" class="mobile-role-card mobile-teacher" aria-label="Pilih akun Teacher" onclick="selectRole('teacher')">
+      <span class="role-mobile-art"><img src="./assets/images/images-002.png" alt="Ilustrasi Teacher" draggable="false"></span>
+      <span class="role-mobile-name">TEACHER</span>
+    </button>
+    <button type="button" class="mobile-role-card mobile-student" aria-label="Pilih akun Students" onclick="selectRole('student')">
+      <span class="role-mobile-art"><img src="./assets/images/images-002.png" alt="Ilustrasi Students" draggable="false"></span>
+      <span class="role-mobile-name">STUDENTS</span>
+    </button>
+  </div>
+</section>
+
+<section id="roleScreen" class="auth-screen hidden fade auth-choice-screen" aria-label="Pilih Login atau Sign Up">
+  <div class="choice-canvas" aria-label="Pilih masuk atau buat akun">
+    <img src="./assets/images/images-010.webp" alt="Halaman G2C SAINS LAB dengan pilihan Login dan Sigin sesuai gambar asli" draggable="false">
+    <button type="button" class="choice-action choice-login" onclick="openRoleAuth('login')">Log in</button>
+    <button type="button" class="choice-action choice-signup" onclick="openRoleAuth('signup')">Sign up</button>
+  </div>
+  <div class="choice-mobile">
+    <strong class="choice-mobile-logo">G2C</strong>
+    <p>Masuk sebagai <b id="choiceAccountLabel">Students</b></p>
+    <button type="button" class="choice-mobile-login" onclick="openRoleAuth('login')">Log in</button>
+    <button type="button" class="choice-mobile-signup" onclick="openRoleAuth('signup')">Sign Up / Buat Akun</button>
+  </div>
+  <div id="teacherSignupInfo" class="choice-signup-info hidden" role="status">Akun guru didaftarkan oleh pengelola sekolah. Silakan gunakan tombol Login untuk masuk sebagai Guru.</div>
+  <button type="button" class="choice-back" onclick="showAuth('landing')" aria-label="Kembali ke pilihan akun">‹ Pilih Akun</button>
+</section>
+
+<section id="loginScreen" class="auth-screen hidden fade auth-login-revamp" aria-label="Halaman Login SAINS LAB">
+  <button type="button" class="auth-tab left auth-revamp-back" onclick="backFromAuth()">Logout</button>
+  <div class="login-scene">
+    <div class="login-brand">
+      <div class="g2c-word">G2C</div>
+      <h1>SAINS LAB</h1>
+    </div>
+    <form class="auth-revamp-form login-form" onsubmit="event.preventDefault();login()">
+      <div class="auth-card">
+        <div id="loginRoleBadge" class="login-role-badge hidden">Akun Siswa</div>
+        <h2 id="loginTitle" class="visually-hidden">Login Siswa</h2>
+        <label for="loginUser">Username</label>
+        <input id="loginUser" autocomplete="username" placeholder="Masukkan nama lengkap" required>
+        <label for="loginPass">Password</label>
+        <div class="password-wrap">
+          <input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan Password" required>
+          <button class="eye-btn" type="button" onclick="togglePassword('loginPass',this)" aria-label="Tampilkan password"><svg class="eye-off" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.8 5.2A10 10 0 0 1 12 5c4.8 0 8.4 3.5 10 7-.6 1.5-1.6 2.8-2.9 3.9"/><path d="M6.5 6.5C4.4 7.9 3 9.8 2 12c1.6 3.5 5.2 7 10 7 1.8 0 3.4-.5 4.7-1.3"/></svg><svg class="eye-on" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div id="loginHelp" class="auth-help hidden">Belum punya akun? <button type="button" class="inline-auth-link" onclick="showAuth('signup')">Sign Up di sini</button></div>
+      </div>
+      <button class="primary-pill" type="submit">MULAI BELAJAR</button>
+      <div id="loginNote" class="auth-note hidden"></div>
+      <div id="loginMsg" class="auth-message" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section id="signupScreen" class="auth-screen hidden fade auth-signup-revamp" aria-label="Halaman Buat Akun Siswa">
+  <button type="button" class="auth-tab left auth-revamp-back" onclick="backFromAuth()">Logout</button>
+  <div class="signup-scene">
+    <div class="auth-brand-copy">
+      <div class="g2c-word">G2C</div>
+      <h1>SAINS LAB</h1>
+      <h2>Getaran, Gelombang, dan Cahaya</h2>
+      <p>Pelajari getaran, gelombang, dan cahaya melalui pengalaman belajar yang interaktif dan menarik.</p>
+    </div>
+    <form class="auth-revamp-form signup-form" onsubmit="event.preventDefault();signup()">
+      <div class="auth-card">
+        <h3>Buat Akun</h3>
+        <label for="signupUser">Username</label>
+        <input id="signupUser" autocomplete="username" placeholder="Masukkan nama lengkap" required>
+        <label for="signupClass">Kelas</label><select id="signupClass" required><option value="">Pilih kelas</option><option value="Kelas VIII A">Kelas VIII A</option><option value="Kelas VIII B">Kelas VIII B</option></select><label for="signupPass">Password</label>
+        <div class="password-wrap">
+          <input id="signupPass" type="password" autocomplete="new-password" minlength="6" placeholder="Password Minimal 6 karakter" required>
+          <button class="eye-btn" type="button" onclick="togglePassword('signupPass',this)" aria-label="Tampilkan password"><svg class="eye-off" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.8 5.2A10 10 0 0 1 12 5c4.8 0 8.4 3.5 10 7-.6 1.5-1.6 2.8-2.9 3.9"/><path d="M6.5 6.5C4.4 7.9 3 9.8 2 12c1.6 3.5 5.2 7 10 7 1.8 0 3.4-.5 4.7-1.3"/></svg><svg class="eye-on" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <label for="signupConfirm">Konfirmasi Password</label>
+        <div class="password-wrap">
+          <input id="signupConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Ulangi password" required>
+          <button class="eye-btn" type="button" onclick="togglePassword('signupConfirm',this)" aria-label="Tampilkan password"><svg class="eye-off" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.8 5.2A10 10 0 0 1 12 5c4.8 0 8.4 3.5 10 7-.6 1.5-1.6 2.8-2.9 3.9"/><path d="M6.5 6.5C4.4 7.9 3 9.8 2 12c1.6 3.5 5.2 7 10 7 1.8 0 3.4-.5 4.7-1.3"/></svg><svg class="eye-on" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="auth-help">Sudah punya akun? <button type="button" class="inline-auth-link" onclick="showAuth('login')">masuk disini</button></div>
+      </div>
+      <button class="primary-pill" type="submit">SIGIN</button>
+      <div id="signupMsg" class="auth-message" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<div id="app" class="hidden fade">
+  <header class="topbar">
+    <div class="logo-row"><button class="hamburger" aria-label="Buka menu" title="Menu" onclick="toggleSide()" id="mainHamburger"><span></span></button><span>SAINS LAB</span></div>
+    <nav class="nav-tabs"><button id="tabDash" class="active" onclick="showPage('dashboard')">Beranda</button><button id="tabGoal" onclick="showPage('goals')">Tujuan &amp; Indikator</button></nav>
+    <button type="button" id="sainsProfileTrigger" class="profile-chip" aria-label="Pengaturan profil dan tema" aria-expanded="false" aria-controls="sainsProfileMenu"><div id="headerAvatar" class="avatar"><img id="headerAvatarImg" alt="Foto profil siswa"><span id="headerAvatarFallback" class="avatar-fallback">●</span></div><div class="profile-txt"><strong id="headerName">Ryzka Yuliani</strong><small id="headerClass">VIII D</small></div><svg class="profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="sainsProfileMenu" hidden><button type="button" class="spm-edit" id="sainsProfileEditAction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H4v-8M15 5l4 4M5 19l4-1L20 7l-4-4L5 14z"/></svg><span>Edit Profil</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="spm-theme"><div class="spm-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg> Tampilan Tema</div><div class="spm-segment" role="group" aria-label="Pilih tema"><button type="button" data-theme-choice="light" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg> Terang</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg> Gelap</button></div><p class="spm-caption">Tema disimpan pada browser ini.</p></div></div>
+  </header>
+  <div id="sideBackdrop" class="sidebar-backdrop" onclick="closeSide()"></div>
+  <aside id="sidebar" class="sidebar">
+    <div id="studentSideMenu" class="student-side-menu">
+      <button class="side-btn" onclick="showPage('dashboard');closeSide()">Beranda</button>
+      <button class="side-btn" onclick="openTopic('materi','getaran')">Materi IPA</button>
+      <button class="side-btn" onclick="openTopic('animasi','getaran')">Animasi Pembelajaran</button>
+      <button class="side-btn" onclick="openTopic('simulasi','getaran')">Simulasi Interaktif</button>
+      <button class="side-btn" onclick="openQuiz()">Kuis Evaluasi</button>
+      <button id="studentNavBattle" class="side-btn" onclick="openGameEducation()">Game Education</button>
+       <button class="side-btn" onclick="showPage('profile')">Profil Siswa</button>
+      <button class="side-btn" style="color:#bf0036" onclick="logout()">Logout</button>
+    </div>
+    <div id="teacherSideMenu" class="teacher-side-menu">
+      <button id="teacherNavDashboard" class="teacher-nav-btn active" onclick="teacherView('dashboard');closeSide()">Beranda</button>
+      <button id="teacherNavStudents" class="teacher-nav-btn" onclick="teacherView('students');closeSide()">Data Siswa</button>
+      <button id="teacherNavActivity" class="teacher-nav-btn" onclick="teacherView('activity');closeSide()">Aktivitas Siswa</button>
+      <button id="teacherNavQuiz" class="teacher-nav-btn" onclick="teacherView('quiz');closeSide()">Hasil Kuis</button>
+      <button id="teacherNavLKPD" class="teacher-nav-btn" onclick="teacherView('lKPD');closeSide()">Hasil LKPD</button>
+      <button id="teacherNavQuestions" class="teacher-nav-btn" onclick="teacherView('questions');closeSide()">Kelola Kuis</button>
+      
+      
+       <button id="teacherNavAnimations" class="teacher-nav-btn" onclick="teacherView('animations');closeSide()">Kelola Animasi</button>
+      <button id="teacherNavBattle" class="teacher-nav-btn" onclick="teacherView('games');closeSide()">Game Education</button>
+      
+      <button class="teacher-nav-btn logout" onclick="closeSide();logout()">Logout</button>
+    </div>
+    <svg class="side-deco" viewBox="0 0 240 280"><g fill="none" stroke="#123f79" stroke-width="5"><path d="M18 88h48l24-40 48 0 25 42 49 0M65 89l24 42 49 0 25-41M89 131l-24 43 24 42 49 0 25-42-25-43M163 174h48"/><circle cx="18" cy="88" r="10"/><circle cx="90" cy="48" r="10"/><circle cx="213" cy="90" r="10"/><circle cx="213" cy="174" r="10"/></g></svg>
+  </aside>
+
+  <main id="pageDashboard" class="page">
+    <div class="dashboard-wrap">
+      <h1 class="greeting">Hello <span id="dashName">Ryzka Yuliani</span> !!</h1><p class="subgreet">Welcome to sains lab..</p>
+      <div class="searchbar"><input id="searchBox" placeholder="Cari nama atau username temanmu" oninput="searchFriendsLive()" onkeydown="if(event.key==='Enter')doSearch()"><button onclick="doSearch()">⌕</button></div>
+      <div id="friendSearchResults" class="friend-search-results hidden"></div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-graphic">
+            <div class="donut" id="activityDonut" style="--p:10">10%</div>
+            <div class="mini-bars">
+              <div><span>Getaran</span><span id="actGetaran">10%</span></div>
+              <div><span>Gelombang</span><span id="actGelombang">0%</span></div>
+              <div><span>Cahaya</span><span id="actCahaya">0%</span></div>
+            </div>
+          </div>
+          <div class="stat-label">Aktivitas</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-graphic">
+            <div class="donut" id="scoreDonut" style="--p:82">82%</div>
+            <div class="mini-bars">
+              <div><span>Getaran</span><span id="scoreGetaran">0%</span></div>
+              <div><span>Gelombang</span><span id="scoreGelombang">0%</span></div>
+              <div><span>Cahaya</span><span id="scoreCahaya">0%</span></div>
+            </div>
+          </div>
+          <div class="stat-label">Nilai<br>KUIS</div>
+        </div>
+      </div>
+      <section class="home-info-grid">
+        <article class="home-info-card blue-soft"><span class="home-ico">🎯</span><div><h3>Kompetensi</h3><p>Memahami konsep getaran, gelombang, dan cahaya serta menerapkannya untuk menjelaskan gejala IPA dalam kehidupan sehari-hari.</p></div></article>
+        <article class="home-info-card yellow-soft"><span class="home-ico">💡</span><div><h3>Tujuan Pembelajaran</h3><p>Mengamati, menghitung, menjelaskan, dan mengevaluasi konsep G2C melalui materi, animasi, simulasi, dan kuis interaktif.</p></div></article>
+      </section>
+      <section id="g2cLearningPath" aria-labelledby="g2cLearningTitle" data-paused="false">
+        <div class="lp-head"><div><p class="lp-kicker">SCIENCE LEARNING JOURNEY</p><h2 id="g2cLearningTitle">Alur Belajar SainsLab</h2><p class="lp-intro">Jelajahi sains, satu tahap demi satu tahap.</p></div><button type="button" class="lp-motion" aria-label="Jeda animasi alur" aria-pressed="false" onclick="g2cToggleLearningMotion(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><span>Jeda animasi</span></button></div>
+        <div class="lp-body"><div class="lp-route">
+          <svg class="lp-wave lp-wave-desktop" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="lp-track" d="M100 56 C190 56 210 116 300 116 S410 56 500 56 S610 116 700 116 S810 56 900 56"/><path class="lp-stream" d="M100 56 C190 56 210 116 300 116 S410 56 500 56 S610 116 700 116 S810 56 900 56"/><path class="lp-pulse" d="M100 56 C190 56 210 116 300 116 S410 56 500 56 S610 116 700 116 S810 56 900 56"/></svg>
+          <svg class="lp-wave lp-wave-mobile" viewBox="0 0 108 420" preserveAspectRatio="none" aria-hidden="true"><path class="lp-track" d="M38 42 C38 84 68 84 68 126 S38 168 38 210 S68 252 68 294 S38 336 38 378"/><path class="lp-stream" d="M38 42 C38 84 68 84 68 126 S38 168 38 210 S68 252 68 294 S38 336 38 378"/><path class="lp-pulse" d="M38 42 C38 84 68 84 68 126 S38 168 38 210 S68 252 68 294 S38 336 38 378"/></svg>
+          <ol class="lp-steps">
+            <li class="lp-step"><button type="button" onclick="g2cLearningNavigate('materi')" aria-label="Tahap 1: Materi"><span class="lp-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-3-7-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-1-10 2v14"/></svg><span class="lp-num" aria-hidden="true">01</span></span><span class="lp-copy"><strong>Materi</strong></span></button></li>
+            <li class="lp-step"><button type="button" onclick="g2cLearningNavigate('animasi')" aria-label="Tahap 2: Video Animasi"><span class="lp-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span class="lp-num" aria-hidden="true">02</span></span><span class="lp-copy"><strong>Video Animasi</strong></span></button></li>
+            <li class="lp-step"><button type="button" onclick="g2cLearningNavigate('simulasi')" aria-label="Tahap 3: Simulasi"><span class="lp-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2c3 0 3-7 6-7s3 14 6 14 3-7 5-7M3 4v16M3 20h19"/></svg><span class="lp-num" aria-hidden="true">03</span></span><span class="lp-copy"><strong>Simulasi</strong></span></button></li>
+            <li class="lp-step"><button type="button" onclick="g2cLearningNavigate('game')" aria-label="Tahap 4: Game Education"><span class="lp-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 3.8l1 5a3 3 0 0 1-5 2.7L15 16H9l-2.8 2.5a3 3 0 0 1-5-2.7l1-5A5 5 0 0 1 7 7Z M7 10v5m-2.5-2.5h5M16 11h.01M19 14h.01"/></svg><span class="lp-num" aria-hidden="true">04</span></span><span class="lp-copy"><strong>Game Education</strong></span></button></li>
+            <li class="lp-step"><button type="button" onclick="g2cLearningNavigate('quiz')" aria-label="Tahap 5: Kuis Evaluasi"><span class="lp-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m8 11 2 2 4-4M8 17h8"/></svg><span class="lp-num" aria-hidden="true">05</span></span><span class="lp-copy"><strong>Kuis Evaluasi</strong></span></button></li>
+          </ol>
+        </div><p class="lp-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg> Pilih tahap untuk mulai belajar. Kamu bebas mengulang kapan saja.</p></div>
+      </section>
+
+    </div>
+  </main>
+
+  <main id="pageGoals" class="page hidden">
+    <div class="two-panel">
+      <section class="white-panel"><div class="panel-title">Tujuan Pembelajaran</div><ul><li>Memahami konsep getaran, gelombang, dan cahaya melalui kegiatan belajar interaktif.</li><li>Menggunakan rumus dasar untuk menyelesaikan permasalahan IPA.</li><li>Menghubungkan konsep dengan peristiwa yang dijumpai dalam kehidupan sehari-hari.</li><li>Melakukan pengamatan virtual melalui simulasi sebagai alternatif praktikum.</li></ul></section>
+      <section class="white-panel"><div class="panel-title">Indikator Pembelajaran</div><ul><li>Menjelaskan pengertian getaran, periode, dan frekuensi.</li><li>Menentukan panjang gelombang, amplitudo, frekuensi, dan cepat rambat.</li><li>Menjelaskan pemantulan dan pembiasan cahaya.</li><li>Menghitung besaran menggunakan data yang tersedia pada soal.</li><li>Menyelesaikan kuis dengan pemahaman langkah, bukan hanya jawaban akhir.</li></ul></section>
+    </div>
+  </main>
+
+  <main id="pageMateri" class="page hidden"><div class="content-shell">
+    <h1 class="page-title">Materi Pembelajaran</h1><p class="page-desc">Pelajari konsep utama secara runtut dan sederhana.</p>
+    <div class="topic-tabs" id="materiTabs"></div><div id="materiContent"></div>
+  </div></main>
+
+  <main id="pageAnimasi" class="page hidden"><div class="content-shell">
+    <h1 class="page-title">Animasi Pembelajaran</h1><p class="page-desc">Tonton video animasi pembelajaran dari guru. Pilih tab Getaran, Gelombang, atau Cahaya untuk berpindah materi.</p>
+    <div class="topic-tabs" id="animasiTabs"></div><div id="animasiContent"></div>
+  </div></main>
+
+  <main id="pageSimulasi" class="page hidden"><div class="content-shell">
+    <h1 class="page-title">Simulasi Interaktif</h1><p class="page-desc">Amati perubahan variabel dan hitung hasilnya.</p>
+    <div class="topic-tabs" id="simTabs"></div><div class="g2c-lkpd-quick"><button type="button" class="g2c-lkpd-secondary" onclick="document.getElementById('g2cSimLearning').scrollIntoView({behavior:'smooth',block:'start'})">Panduan &amp; LKPD Digital ↓</button><span>Baca panduan, mulai percobaan, lalu catat dan analisis hasilnya.</span></div><div id="simContent"></div>
+    <section id="g2cSimLearning" aria-label="LKPD Digital Simulasi"></section>
+  </div></main>
+
+  <main id="pageQuiz" class="page hidden"><div class="content-shell">
+    <div class="qe-heading"><div><h1 class="page-title">Kuis Evaluasi</h1><p class="page-desc" id="quizDesc">Pilih materi yang ingin kamu kerjakan.</p></div><button type="button" id="qeCancel" class="qe-outline qe-cancel hidden" onclick="cancelQuiz()">Batalkan <span aria-hidden="true">×</span></button></div>
+    <section id="qeLobby" aria-label="Persiapan kuis">
+      <div class="qe-topics" id="quizTabs"></div>
+      <div class="quiz-card qe-instructions"><h2>Petunjuk Pengerjaan</h2><ol><li>Pilih salah satu materi: Getaran, Gelombang, atau Cahaya.</li><li>Durasi bawaan setiap kuis adalah <b>20 menit</b> dan dapat diatur guru. Lihat durasi pada pilihan materi. Waktu baru berjalan setelah menekan MULAI.</li><li>Pilih satu jawaban yang paling tepat. Kamu dapat berpindah soal dan mengubah jawaban sebelum selesai.</li><li>Periksa kembali jawaban melalui nomor soal, lalu tekan Selesai &amp; Cek Jawaban. Kuis otomatis dikumpulkan saat waktu habis.</li><li>Setelah selesai, lihat nilai, jawaban benar, dan pembahasan setiap soal. Nilai tersimpan pada riwayat kuis.</li><li>Jika menekan CANCEL dan mengonfirmasi pembatalan, jawaban yang belum dikumpulkan akan dihapus tanpa mencatat nilai.</li></ol></div>
+      <div id="qeReady" class="quiz-card qe-ready hidden" aria-live="polite"><div><span class="qe-eyebrow">SIAP MENGERJAKAN</span><h2 id="qeReadyTitle"></h2><p id="qeReadyInfo"></p></div><div class="qe-ready-action"><div class="qe-clock"><small>WAKTU</small><strong>25:00</strong></div><button type="button" class="qe-primary" onclick="startQuiz(currentQuizTopic)">MULAI <span aria-hidden="true">→</span></button></div></div>
+    </section>
+    <div id="qePlay" class="quiz-layout hidden"><div class="quiz-card"><div class="qe-gamebar"><span id="qeStep"></span><button type="button" id="qeMusicToggle" onclick="qeToggleMusic()">♫ Musik aktif</button></div><div class="qe-track"><div id="qeFill"></div></div><div id="qeIllustration" hidden></div><div id="questionText" class="question"></div><div id="options"></div><div id="feedback" class="feedback"></div><button id="nextBtn" class="next-btn" onclick="nextQuestion()">Soal Berikutnya</button></div><aside class="quiz-side"><strong>Kerjakan Soal</strong><div class="quiz-help">Klik nomor untuk berpindah soal. Nomor berwarna biru berarti sudah dijawab.</div><div id="qNumbers" class="q-numbers"></div><p id="qeProgress" class="quiz-help" aria-live="polite"></p><strong>Waktu:</strong><div class="timer" id="timer">20:00</div><button class="next-btn" onclick="finishQuiz(false)">Selesai &amp; Cek Jawaban</button></aside></div>
+    <section id="qeResult" class="quiz-card hidden" aria-label="Hasil evaluasi"><div id="qeResultContent"></div><div class="qe-result-actions"><button type="button" class="qe-outline" onclick="openQuiz()">Kembali ke Pilihan Kuis</button><button id="qeRetry" type="button" class="qe-primary" onclick="startRemedial()">Ulangi Kuis</button></div><div id="qeReview"></div></section>
+  </div></main>
+
+
+  <!-- Game Education hub: Battle Quiz and Science Adventure -->
+  <main id="pageGameEducation" class="page g2c-edu-page hidden" aria-label="Game Education">
+    <div class="g2c-edu-shell">
+      <div class="g2c-edu-hero">
+        <div class="g2c-edu-kicker"><span class="g2c-edu-kicker-dot"></span> SAINSLAB / INTERACTIVE LEARNING</div>
+        <div class="g2c-edu-hero-row">
+          <div><h1>GAME <span>EDUCATION</span></h1>
+            <p>Pilih permainan untuk belajar IPA dengan cara yang lebih aktif. Diskusikan jawaban bersama kelompok, pecahkan tantangan, dan jelajahi konsep Getaran, Gelombang, serta Cahaya.</p></div>
+          
+        </div>
+        <div class="g2c-edu-hero-actions">
+          <button type="button" class="g2c-edu-back" onclick="returnFromGameEducation()">← Kembali ke Dashboard</button>
+          <button type="button" id="g2cEduTeacherManage" class="g2c-edu-manage-link hidden" onclick="teacherView('gameSettings')">Kelola Science Adventure</button>
+        </div>
+      </div>
+      <div class="g2c-edu-cards">
+        <article class="g2c-edu-card g2c-edu-card-battle">
+          <div class="g2c-edu-card-top"><span class="g2c-edu-card-index">01 / TEAM CHALLENGE</span><span class="g2c-edu-card-tag">25 SOAL / MATERI</span></div>
+          <div class="g2c-edu-battle-art" aria-hidden="true"><span>100</span><span>200</span><span>300</span><span>?</span></div>
+          <h2>Battle Quiz</h2>
+          <p>Kompetisi kuis antarkelompok. Pilih soal, gunakan kode akses, berdiskusi, dan kumpulkan poin untuk naik ke papan peringkat.</p>
+          <div class="g2c-edu-card-foot"><span>Getaran · Gelombang · Cahaya</span><button type="button" onclick="openSainsBattle()">Main Battle Quiz <span aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="g2c-edu-card g2c-edu-card-adventure">
+          <div class="g2c-edu-card-top"><span class="g2c-edu-card-index">02 / EXPLORE &amp; DISCOVER</span><span class="g2c-edu-card-tag">ZEP QUIZ</span></div>
+          <div class="g2c-edu-adventure-art" aria-hidden="true"><svg viewBox="0 0 200 112" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="194" height="106" rx="17" fill="#E6F5FF" stroke="#B4D9F6" stroke-width="2"/><path d="M25 27H81V49H58V80H105V55H146V28H177M127 83H177" stroke="#2A75C5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="27" r="9" fill="#11B9C9" stroke="white" stroke-width="3"/><path d="M166 17L185 28L166 39Z" fill="#F3A33B"/></svg></div>
+          <h2>Science Adventure</h2>
+          <p>Jelajahi permainan edukasi melalui ZEP Quiz. Buka tautan atau pindai QR untuk masuk ke petualangan sains bersama teman.</p>
+          <div class="g2c-edu-card-foot"><span>Tautan &amp; QR tersedia</span><button type="button" onclick="openScienceAdventure()">Lihat Science Adventure <span aria-hidden="true">→</span></button></div>
+        </article>
+      </div>
+      <p class="g2c-edu-footnote">Battle Quiz dimainkan di SainsLab. Science Adventure dibuka melalui layanan ZEP Quiz dan memerlukan koneksi internet.</p>
+    </div>
+  </main>
+
+  <!-- Science Adventure entry, linked to ZEP Quiz -->
+  <main id="pageScienceAdventure" class="page g2c-edu-page hidden" aria-label="Science Adventure">
+    <div class="g2c-edu-shell g2c-adventure-shell">
+      <button type="button" class="g2c-edu-back g2c-edu-back-light" onclick="openGameEducation()">← Kembali ke Game Education</button>
+      <div class="g2c-adventure-layout">
+        <section class="g2c-adventure-copy">
+          <div class="g2c-edu-kicker"><span class="g2c-edu-kicker-dot"></span> GAME EDUCATION / ZEP QUIZ</div>
+          <h1>Science <span>Adventure</span></h1>
+          <p class="g2c-adventure-lead">Siap memulai petualangan sains? Bergabunglah melalui ZEP Quiz dengan menekan tombol di bawah atau memindai kode QR di samping.</p>
+          <div class="g2c-adventure-steps">
+            <div><b>01</b><span>Buka tautan game atau pindai QR menggunakan kamera.</span></div>
+            <div><b>02</b><span>Ikuti petunjuk masuk pada halaman ZEP Quiz.</span></div>
+            <div><b>03</b><span>Jelajahi tantangan dan diskusikan jawaban bersama kelompok.</span></div>
+          </div>
+          <div class="g2c-adventure-actions">
+            <a id="g2cAdventureLaunch" class="g2c-adventure-launch" href="https://quiz.zep.us/id/play/NJBgKo" target="_blank" rel="noopener noreferrer">Buka Game di ZEP Quiz <span aria-hidden="true">↗</span></a>
+            <button type="button" class="g2c-adventure-copybtn" onclick="copyScienceAdventureLink()">Salin Link Game</button>
+          </div>
+          <div class="g2c-adventure-url-wrap"><span>TAUTAN GAME</span><a id="g2cAdventureUrlText" href="https://quiz.zep.us/id/play/NJBgKo" target="_blank" rel="noopener noreferrer">https://quiz.zep.us/id/play/NJBgKo</a></div>
+          <p id="g2cAdventureCopyStatus" class="g2c-adventure-copy-status" role="status" aria-live="polite"></p>
+        </section>
+        <aside class="g2c-adventure-qr-card">
+          <span class="g2c-adventure-qr-label">SCAN TO PLAY</span>
+          <h2>Pindai QR Game</h2>
+          <div class="g2c-adventure-qr-frame"><img id="g2cAdventureQr" src="./assets/images/images-011.png" alt="Kode QR Science Adventure ZEP Quiz"></div>
+          <p>Arahkan kamera HP ke kode QR untuk membuka game.</p>
+          <span class="g2c-adventure-qr-caption">ZEP QUIZ · SCIENCE ADVENTURE</span>
+        </aside>
+      </div>
+      <p class="g2c-edu-footnote">ZEP Quiz adalah layanan eksternal. Ketersediaan permainan dan akses internet mengikuti layanan ZEP Quiz.</p>
+    </div>
+  </main>
+
+  <main id="pageBattle" class="page sains-battle-page hidden" aria-label="Game Battle SainsLab">
+    <div class="sains-battle-toolbar" role="navigation" aria-label="Navigasi Game Battle">
+      <div class="sains-battle-identity">
+        <span class="sains-battle-emblem" aria-hidden="true">S</span>
+        <div class="sains-battle-identity-text"><strong>SAINSLAB</strong><span>ARENA BATTLE KELOMPOK</span></div>
+      </div>
+      <div class="sains-battle-toolbar-right">
+        <button type="button" id="sainsBattleSound" class="sains-battle-sound" onclick="toggleSainsBattleSound()" aria-label="Bisukan suara" aria-pressed="true" title="Bisukan suara"><span class="battle-sound-on"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span class="battle-sound-off" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6m0-6-6 6"/></svg></span></button>
+        <button type="button" class="sains-battle-back" onclick="returnFromSainsBattle()" aria-label="Kembali ke Game Education">← <span>Kembali ke Game Education</span></button>
+      </div>
+    </div>
+    <iframe id="sainsBattleFrame" title="Arena Game Battle SainsLab" loading="eager" allow="autoplay" referrerpolicy="no-referrer"></iframe>
+  </main>
+
+  <main id="pageTeacher" class="page hidden">
+    <div class="content-shell teacher-shell">
+      <section id="teacherViewDashboard" class="teacher-subview"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Persiapan → Pelaksanaan → Pemantauan → Evaluasi</strong><p>Kelola kuis, animasi dan kelompok sebelum pembelajaran. Arahkan siswa menggunakan materi dan simulasi, lalu pantau aktivitas serta hasil kuis dan LKPD. Simpan perubahan sebelum logout.</p></div></details>
+        <div class="teacher-dashboard-title">
+          <h1>Dashboard Guru</h1>
+          <p>Ringkasan kemampuan dan perkembangan belajar siswa SAINS LAB.</p>
+        </div>
+        <section class="sa-flow" aria-labelledby="sa-flow-title"><h2 id="sa-flow-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-2-1-6-2-10 1v15"/></svg>Panduan Guru</h2><p>Alur penggunaan SainsLab dalam pembelajaran.</p><ol><li style="--step:0"><span class="sa-flow-number">1</span><strong>Persiapan</strong><span>Pembelajaran</span><span class="sa-flow-arrow" aria-hidden="true"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M2 12H94 M82 3L96 12 82 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li style="--step:1"><span class="sa-flow-number">2</span><strong>Pelaksanaan</strong><span>Pembelajaran</span><span class="sa-flow-arrow" aria-hidden="true"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M2 12H94 M82 3L96 12 82 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li style="--step:2"><span class="sa-flow-number">3</span><strong>Pemantauan</strong><span>Aktivitas</span><span class="sa-flow-arrow" aria-hidden="true"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M2 12H94 M82 3L96 12 82 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li style="--step:3"><span class="sa-flow-number">4</span><strong>Evaluasi</strong><span>Pembelajaran</span></li></ol></section>
+<div class="teacher-summary" id="teacherSummary"></div>
+        <section class="teacher-panel">
+          <div class="teacher-panel-head">
+            <h2>Ringkasan Data Siswa</h2>
+            <button class="export-btn" onclick="exportTeacherData()">Unduh Rekap</button>
+          </div>
+          <div class="teacher-table-wrap">
+            <table class="teacher-table">
+              <thead><tr><th>Nama</th><th>Kelas</th><th>Progres</th><th>Getaran</th><th>Gelombang</th><th>Cahaya</th><th>Aktivitas Terakhir</th><th></th></tr></thead>
+              <tbody id="teacherRows"></tbody>
+            </table>
+          </div>
+        </section>
+        <div class="teacher-note">Data siswa dan nilai kuis dapat dipantau melalui Dashboard Guru. Game Education menyediakan Battle Quiz untuk kelompok dan Science Adventure melalui ZEP Quiz. Materi dan simulasi tetap menggunakan tampilan aslinya.</div>
+      </section>
+
+      <section id="teacherViewGameSettings" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Science Adventure</strong><p>Masukkan tautan ZEP Quiz, gunakan QR otomatis atau unggah QR yang sesuai. Simpan perubahan dan periksa pratinjau siswa.</p></div></details>
+        <div class="teacher-dashboard-title"><h1>Kelola Science Adventure</h1><button type="button" class="export-btn" onclick="teacherView('games')">Kembali ke Game Education</button><p>Perbarui tautan dan kode QR Science Adventure yang ditampilkan kepada siswa.</p></div>
+        <div class="g2c-edu-manager">
+          <section class="g2c-edu-manager-form teacher-panel">
+            <div class="teacher-panel-head"><h2>Pengaturan Science Adventure</h2></div>
+            <label for="g2cAdventureUrlInput">Tautan Game ZEP Quiz</label>
+            <input id="g2cAdventureUrlInput" type="url" inputmode="url" placeholder="https://quiz.zep.us/id/play/..." autocomplete="off" oninput="previewScienceAdventureTeacher()">
+            <p class="g2c-edu-manager-help">Masukkan tautan HTTPS game terbaru. QR otomatis akan menyesuaikan saat tautan berubah.</p>
+            <label for="g2cAdventureQrFile">Ganti gambar QR (opsional)</label>
+            <input id="g2cAdventureQrFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="g2cAdventureQrPicked(this)">
+            <p class="g2c-edu-manager-help">Boleh mengunggah QR dari ZEP Quiz (PNG, JPG, atau WebP; maksimal 900 KB). Pastikan QR mengarah ke tautan yang sama.</p>
+            <div class="g2c-edu-manager-actions">
+              <button type="button" class="g2c-edu-save" onclick="saveScienceAdventureSettings()">Simpan Perubahan</button>
+              <button type="button" class="g2c-edu-auto" onclick="useAutoScienceAdventureQr()">Gunakan QR Otomatis</button>
+              <button type="button" class="g2c-edu-reset" onclick="resetScienceAdventureSettings()">Kembalikan Bawaan</button>
+            </div>
+            <div id="g2cAdventureTeacherStatus" class="g2c-edu-manager-status" role="status" aria-live="polite"></div>
+            <p class="g2c-edu-manager-note">Pengaturan tersimpan pada browser/perangkat ini. Tanpa database, perubahan tidak otomatis tersinkron ke perangkat siswa yang berbeda.</p>
+          </section>
+          <aside class="g2c-edu-manager-preview teacher-panel">
+            <div class="teacher-panel-head"><h2>Pratinjau Siswa</h2></div>
+            <div class="g2c-edu-manager-qr"><img id="g2cAdventureTeacherQr" alt="Pratinjau kode QR Science Adventure"></div>
+            <a id="g2cAdventureTeacherLink" href="https://quiz.zep.us/id/play/NJBgKo" target="_blank" rel="noopener noreferrer">https://quiz.zep.us/id/play/NJBgKo</a>
+            <p>Setelah disimpan, tampilan Science Adventure pada akun siswa akan menggunakan tautan dan QR ini.</p>
+            <button type="button" class="g2c-edu-open-preview" onclick="openScienceAdventure()">Lihat Halaman Science Adventure</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="teacherViewStudents" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Data Siswa</strong><p>Pilih kelas atau cari nama/username. Periksa identitas dan status akun siswa. Akun aktif tidak berarti sedang online.</p></div></details>
+        <div class="teacher-dashboard-title"><h1>Data Siswa</h1><p>Daftar akun siswa yang terdaftar di SainsLab.</p></div>
+        <section class="teacher-panel">
+          <div class="teacher-panel-head">
+            <h2><svg class="sa-admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></svg>Data Siswa</h2>
+            <input id="teacherStudentSearch" class="teacher-search" placeholder="Cari nama atau username..." oninput="renderTeacherStudents()">
+          </div>
+          <div class="teacher-table-wrap">
+            <table class="teacher-table">
+              <thead><tr><th>Nama</th><th>Username</th><th>Kelas</th><th>Akun</th></tr></thead>
+              <tbody id="teacherStudentRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="teacherViewQuiz" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Hasil Kuis</strong><p>Pilih kelas dan submateri. Periksa jawaban benar, nilai dan status remedial. Ekspor rekap bila diperlukan.</p></div></details>
+        <div class="teacher-dashboard-title"><h1>Hasil Kuis</h1><p>Nilai Getaran, Gelombang, dan Cahaya disimpan terpisah untuk setiap pengerjaan.</p></div>
+        <div class="g2c-kpis" id="g2cQuizAverage"></div>
+        <section class="teacher-panel">
+          <div class="teacher-panel-head"><h2>Rekap Hasil Kuis</h2><button class="export-btn" onclick="exportTeacherData()">Ekspor Excel (.csv)</button></div>
+          <div class="g2c-flex" style="margin:12px 0 20px">
+            <label class="g2c-field">Submateri<select id="g2cQuizTopic" onchange="renderTeacherQuiz()"><option value="">Semua Submateri</option><option value="getaran">Getaran</option><option value="gelombang">Gelombang</option><option value="cahaya">Cahaya</option></select></label>
+            <label class="g2c-field">Kelas<select id="g2cQuizClass" onchange="renderTeacherQuiz()"><option value="">Semua Kelas</option></select></label>
+            <label class="g2c-field">Nama Siswa<input id="g2cQuizSearch" placeholder="Cari nama atau username" oninput="renderTeacherQuiz()"></label>
+          </div>
+          <div class="teacher-table-wrap"><table class="teacher-table"><thead><tr><th>Nama</th><th>Kelas</th><th>Submateri</th><th>Benar</th><th>Nilai</th><th>Status</th><th>Tanggal</th><th>Detail</th></tr></thead><tbody id="teacherQuizRows"></tbody></table></div>
+        </section>
+      </section>
+
+      <section id="teacherViewGames" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Game Education</strong><p>Battle Quiz: buka permainan, pilih materi dan tim, pandu pertandingan, lalu pantau hasil. Science Adventure: kelola tautan ZEP Quiz dan QR, simpan, lalu periksa pratinjau siswa.</p></div></details><div class="teacher-panel tg-game-home"><h2>Game Education</h2><p>Kelola dan pandu permainan edukatif siswa.</p><div class="tg-game-grid"><article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 17.5 3 3 3-3M13 19l6-6M3 3l4 1 13 13-3 3L4 7 3 3ZM3 21l5-5M3 16l5 5M14 8l5-5 2 0 0 4-5 5"/></svg><h3>Battle Quiz</h3><p>Buka permainan, pandu pertandingan, dan pantau skor kelompok.</p><button class="export-btn" onclick="openSainsBattle()">Buka Battle Quiz</button><button class="tg-game-secondary" aria-expanded="false" onclick="const panel=document.getElementById('tgGameMonitor');panel.hidden=!panel.hidden;this.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden){tgBattle();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}">Pantau Hasil</button></article><article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12a4 4 0 0 1 4 4l1 7a3 3 0 0 1-5 2l-3-3H9l-3 3a3 3 0 0 1-5-2l1-7a4 4 0 0 1 4-4Z"/><path d="M7 8v6M4 11h6M16 10h.01M19 13h.01"/></svg><h3>Science Adventure</h3><p>Kelola tautan ZEP Quiz dan kode QR permainan siswa.</p><button class="export-btn" onclick="teacherView('gameSettings')">Kelola Science Adventure</button><button class="tg-game-secondary" onclick="openScienceAdventure()">Pratinjau Siswa</button></article></div><div class="tg-game-monitor" id="tgGameMonitor" hidden><div class="teacher-panel-head"><h3>Pantau Battle Quiz</h3><button class="export-btn" onclick="tgBattle()">Perbarui hasil</button></div><div id="tgBattle"></div></div></div></section><section id="teacherViewLKPD" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Hasil LKPD</strong><p>Bentuk kelompok (4–8) sesuai kelas, pilih anggota, lalu simpan. Pada hasil LKPD, pilih kelompok dan materi, buka Lihat Detail, beri nilai manual dan simpan. Ekspor bila diperlukan.</p></div></details></section><section id="teacherViewActivity" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Aktivitas Siswa</strong><p>Lihat progres dan riwayat aktivitas setiap siswa. Progres 100% berarti ketiga materi telah diakses, bukan tingkat pemahaman.</p></div></details>
+        <div class="teacher-dashboard-title"><h1>Aktivitas Belajar</h1><p>Pantau perkembangan akses materi pembelajaran siswa.</p></div>
+        <section class="teacher-panel">
+          <div class="teacher-panel-head"><h2><svg class="sa-admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17v4M8 13v8M13 16v5M18 9v12M3 12l6-6 5 4 8-8"/></svg>Aktivitas Belajar</h2></div>
+          <div id="teacherActivityList" class="teacher-list"></div>
+        </section>
+        <section class="teacher-panel g2c-lkpd-teacher" id="g2cLKPDteacherPanel">
+          <div class="teacher-panel-head"><h2>Hasil Simulasi dan LKPD Digital</h2><button type="button" class="export-btn" onclick="g2cLKPDteacherExport()">Ekspor CSV</button></div>
+          <p class="g2c-lkpd-hint">Pantau tabel pengamatan, rumus, jawaban, dan kesimpulan siswa. Nilai LKPD disimpan terpisah dari kuis dan game kelompok.</p>
+          <div class="g2c-lkpd-teacher-filters">
+            <label>Materi<select id="g2cLKPDteacherTopic" onchange="g2cLKPDteacherRender()"><option value="">Semua materi</option><option value="getaran">Getaran</option><option value="gelombang">Gelombang</option><option value="cahaya">Cahaya — Pemantulan dan Pembiasan</option><option value="cermin">Cahaya — Cermin</option><option value="lensa">Cahaya — Lensa dan Alat Optik</option></select></label>
+            <label>Kelas<select id="g2cLKPDteacherClass" onchange="g2cLKPDteacherRender()"><option value="">Semua kelas</option></select></label>
+            <label>Nama siswa<input id="g2cLKPDteacherName" placeholder="Cari nama atau username" oninput="g2cLKPDteacherRender()"></label>
+            <label>Status<select id="g2cLKPDteacherStatus" onchange="g2cLKPDteacherRender()"><option value="">Semua status</option><option value="Belum mulai">Belum mulai</option><option value="Draft">Draft</option><option value="Dikirim">Dikirim</option><option value="Dinilai">Dinilai</option></select></label>
+          </div>
+          <div id="g2cLKPDteacherKpis" class="g2c-lkpd-kpis"></div>
+          <div class="g2c-lkpd-table-wrap"><table class="g2c-lkpd-table"><thead><tr><th>Nama Siswa</th><th>Kelas</th><th>Materi</th><th>Status</th><th>Terakhir</th><th>Nilai LKPD</th><th>Detail</th></tr></thead><tbody id="g2cLKPDteacherRows"></tbody></table></div>
+          <div id="g2cLKPDteacherDetail"></div>
+          <p class="g2c-lkpd-hint">Penyimpanan menggunakan localStorage. Data pada perangkat lain tidak otomatis masuk ke Dashboard Guru tanpa layanan database/server.</p>
+        </section>
+      </section>
+
+
+
+      <section id="teacherViewMaterials" class="teacher-subview hidden"><div class="teacher-dashboard-title"><h1>Kelola Materi</h1><p>Kelola animasi interaktif pada materi Getaran.</p></div></section>
+      <section id="teacherViewAnimations" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Kelola Animasi</strong><p>Tambahkan video sesuai materi, isi informasi video, lalu terbitkan agar muncul pada menu Animasi siswa.</p></div></details>
+        <div class="teacher-dashboard-title">
+          <h1>Kelola Animasi</h1>
+          <p>Tambahkan video animasi pembelajaran yang akan ditampilkan pada akun Student.</p>
+        </div>
+
+        <div class="animation-summary">
+          <div class="animation-summary-card"><span>Total Video</span><b id="animationTotal">0</b></div>
+          <div class="animation-summary-card pub"><span>Sudah Terbit</span><b id="animationPublished">0</b></div>
+          <div class="animation-summary-card draft"><span>Draft</span><b id="animationDraft">0</b></div>
+        </div>
+
+        <div class="animation-manager-grid">
+          <section class="animation-manager-panel">
+            <div class="animation-manager-head">
+              <h2 id="animationFormTitle">Tambah Video Animasi</h2>
+              <span id="animationEditBadge" class="animation-edit-badge">Mode Edit</span>
+            </div>
+            <div class="animation-manager-body">
+              <input id="animationEditId" type="hidden">
+
+              <div class="animation-field">
+                <label>Materi</label>
+                <select id="animationTopic">
+                  <option value="getaran">Getaran</option>
+                  <option value="gelombang">Gelombang</option>
+                  <option value="cahaya">Cahaya</option>
+                </select>
+              </div>
+
+              <div class="animation-field">
+                <label>Judul Video Animasi</label>
+                <input id="animationTitle" type="text" placeholder="Contoh: Animasi Gerak Ayunan Bandul">
+              </div>
+
+              <div class="animation-field">
+                <label>Deskripsi</label>
+                <textarea id="animationDescription" placeholder="Jelaskan isi video animasi secara singkat."></textarea>
+              </div>
+              <div class="animation-field">
+                <label for="animationSource">Nama sumber / kreator</label>
+                <input id="animationSource" type="text" maxlength="300" placeholder="Nama kreator, channel, atau karya sendiri">
+              </div>
+              <div class="animation-field">
+                <label for="animationSourceUrl">Tautan sumber asli (opsional)</label>
+                <input id="animationSourceUrl" type="url" maxlength="2000" placeholder="https://...">
+              </div>
+              <div class="animation-field">
+                <label for="animationLicense">Lisensi / izin penggunaan</label>
+                <input id="animationLicense" type="text" maxlength="500" placeholder="Contoh: CC BY 4.0, karya sendiri, atau izin kreator">
+                <div class="animation-file-note">Pastikan penggunaan video diizinkan. Pencantuman sumber saja tidak menggantikan izin atau lisensi.</div>
+              </div>
+
+              <div class="animation-field">
+                <label>File Video</label>
+                <input id="animationVideoFile" type="file" accept=".mp4,.mov,.webm,.ogg,.ogv,video/mp4,video/quicktime,video/webm,video/ogg,video/*" onchange="updateAnimationStorageInfo()">
+                <div class="animation-file-note">MP4 dan MOV didukung untuk unggahan. Tidak ada batas 80 MB; kapasitas mengikuti penyimpanan browser. MP4 (H.264/AAC) paling kompatibel untuk pemutaran. Video tersimpan di browser/perangkat ini.</div>
+                <div id="animationStorageInfo" class="animation-file-note" aria-live="polite"></div>
+                <div id="animationCurrentFile" class="animation-current-file"></div>
+              </div>
+
+              <div class="animation-manager-actions">
+                <button class="animation-manager-btn draft" onclick="saveTeacherAnimation('draft')">Simpan Draft</button>
+                <button class="animation-manager-btn publish" onclick="saveTeacherAnimation('published')">Terbitkan</button>
+                <button id="animationCancelEdit" class="animation-manager-btn cancel hidden" onclick="resetAnimationForm()">Batal Edit</button>
+              </div>
+              <div id="animationManagerMessage" class="animation-manager-msg" role="status" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section class="animation-manager-panel">
+            <div class="animation-manager-head"><h2>Daftar Video Animasi</h2></div>
+            <div class="animation-bank-tools">
+              <select id="animationFilterTopic" onchange="renderTeacherAnimationBank()">
+                <option value="all">Semua Materi</option>
+                <option value="getaran">Getaran</option>
+                <option value="gelombang">Gelombang</option>
+                <option value="cahaya">Cahaya</option>
+              </select>
+              <select id="animationFilterStatus" onchange="renderTeacherAnimationBank()">
+                <option value="all">Semua Status</option>
+                <option value="published">Terbit</option>
+                <option value="draft">Draft</option>
+              </select>
+              <input id="animationSearch" type="text" placeholder="Cari judul..." oninput="renderTeacherAnimationBank()">
+            </div>
+
+            <div class="animation-bank-wrap">
+              <table class="animation-bank-table">
+                <thead>
+                  <tr><th>Materi</th><th>Judul</th><th>File</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="animationBankRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="teacher-note">
+          Video yang berstatus <b>Terbit</b> otomatis muncul pada menu Animasi akun Student. Jika belum ada video yang diterbitkan, Student hanya melihat pemberitahuan bahwa video animasi belum tersedia.
+        </div>
+      </section>
+
+      <section id="teacherViewQuestions" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Kelola Kuis</strong><p>Pilih materi, tambah atau edit soal, pilihan jawaban, kunci dan pembahasan. Tambahkan gambar jika diperlukan. Atur waktu kuis, simpan dan terbitkan soal.</p></div></details>
+        <div class="teacher-dashboard-title">
+          <h1>Kelola Kuis</h1>
+          <p>Buat, edit, simpan draft, dan terbitkan soal langsung dari akun Teacher.</p>
+        </div>
+
+        <section class="question-form-panel" style="padding:18px;margin-bottom:18px"><h2>Pengaturan Waktu Kuis</h2><div class="qm-two"><div class="qm-field"><label>Getaran (menit)</label><input type="number" min="1" max="120" id="qmTime_getaran" value="20"></div><div class="qm-field"><label>Gelombang (menit)</label><input type="number" min="1" max="120" id="qmTime_gelombang" value="20"></div><div class="qm-field"><label>Cahaya (menit)</label><input type="number" min="1" max="120" id="qmTime_cahaya" value="20"></div></div><button class="next-btn" onclick="qmSaveTimes()">Simpan Durasi</button><p id="qmTimeMsg" role="status"></p></section><div class="qm-summary">
+          <div class="qm-stat"><span>Total Soal Buatan Guru</span><b id="qmTotal">0</b></div>
+          <div class="qm-stat published"><span>Sudah Terbit</span><b id="qmPublished">0</b></div>
+          <div class="qm-stat draft"><span>Draft</span><b id="qmDraft">0</b></div>
+        </div>
+
+        <div class="question-manager-grid">
+          <section class="question-form-panel">
+            <div class="question-panel-title">
+              <h2 id="qmFormTitle">Buat Soal Baru</h2>
+              <span id="qmEditBadge" class="qm-edit-badge">Mode Edit</span>
+            </div>
+            <div class="question-form-body">
+              <div class="qm-info">
+                Soal yang berstatus <b>Terbit</b> otomatis ditambahkan ke kuis siswa pada materi yang dipilih. Soal <b>Draft</b> hanya terlihat oleh guru.
+              </div>
+
+              <input type="hidden" id="qmEditId">
+              <input type="hidden" id="qmEditOrigin" value="">
+              <input type="hidden" id="qmBaseIndex" value="">
+              <div id="qmEditNote" class="qm-edit-note"></div>
+
+              <div class="qm-two">
+                <div class="qm-field">
+                  <label>Materi</label>
+                  <select id="qmTopic">
+                    <option value="getaran">Getaran</option>
+                    <option value="gelombang">Gelombang</option>
+                    <option value="cahaya">Cahaya</option>
+                  </select>
+                </div>
+                <div class="qm-field">
+                  <label>Jawaban Benar</label>
+                  <select id="qmCorrect">
+                    <option value="0">A</option>
+                    <option value="1">B</option>
+                    <option value="2">C</option>
+                    <option value="3">D</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="qm-field">
+                <label>Pertanyaan</label>
+                <textarea id="qmQuestion" placeholder="Contoh: Sebuah benda melakukan 40 getaran dalam 10 sekon. Berapakah frekuensinya?"></textarea>
+              </div>
+
+              <div class="qm-field"><label>Gambar soal (opsional)</label><input id="qmImageFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="qmReadImage(this)"><img id="qmImagePreview" alt="Pratinjau gambar" hidden style="max-width:100%;max-height:180px;object-fit:contain"><button type="button" onclick="qmSetImage(null)">Hapus gambar</button><small>Unggah hanya jika diperlukan. PNG, JPG, WebP; maksimal 2 MB sebelum kompresi.</small></div><div class="qm-options">
+                <div class="qm-field"><label>Pilihan A</label><input id="qmA" placeholder="Pilihan A"></div>
+                <div class="qm-field"><label>Pilihan B</label><input id="qmB" placeholder="Pilihan B"></div>
+                <div class="qm-field"><label>Pilihan C</label><input id="qmC" placeholder="Pilihan C"></div>
+                <div class="qm-field"><label>Pilihan D</label><input id="qmD" placeholder="Pilihan D"></div>
+              </div>
+
+              <div class="qm-field">
+                <label>Pembahasan / Rumus / Cara Penyelesaian</label>
+                <textarea id="qmExplanation" placeholder="Contoh: f = n/t = 40/10 = 4 Hz."></textarea>
+              </div>
+
+              <div class="qm-actions">
+                <button id="qmDraftBtn" class="qm-btn draft" onclick="saveTeacherQuestion('draft')">Simpan Draft</button>
+                <button id="qmPublishBtn" class="qm-btn publish" onclick="saveTeacherQuestion('published')">Terbitkan Soal</button>
+                <button id="qmCancelEdit" class="qm-btn cancel hidden" onclick="resetQuestionForm()">Batal Edit</button>
+              </div>
+              <div id="qmMessage" class="qm-msg"></div>
+            </div>
+          </section>
+
+          <section class="question-bank-panel">
+            <div class="question-panel-title"><h2>Bank Soal Buatan Guru</h2></div>
+            <div class="qm-bank-tools">
+              <select id="qmFilterTopic" onchange="renderTeacherQuestionBank()">
+                <option value="all">Semua Materi</option>
+                <option value="getaran">Getaran</option>
+                <option value="gelombang">Gelombang</option>
+                <option value="cahaya">Cahaya</option>
+              </select>
+              <select id="qmFilterStatus" onchange="renderTeacherQuestionBank()">
+                <option value="all">Semua Status</option>
+                <option value="published">Terbit</option>
+                <option value="draft">Draft</option>
+              </select>
+              <input id="qmSearch" placeholder="Cari pertanyaan..." oninput="renderTeacherQuestionBank()">
+            </div>
+            <div class="qm-table-wrap">
+              <table class="qm-table">
+                <thead>
+                  <tr><th>No.</th><th>Materi</th><th>Pertanyaan</th><th>Jawaban</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="qmQuestionRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="teacher-note">
+          Versi HTML ini menyimpan soal guru di <b>localStorage</b> browser. Artinya soal langsung muncul pada akun Student di browser/perangkat yang sama. Untuk penggunaan banyak perangkat siswa, data soal perlu dipindahkan ke database online.
+        </div>
+      </section>
+
+      <section id="teacherViewDetail" class="teacher-subview hidden"><details class="sa-guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Petunjuk<svg class="sa-guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sa-guide-body"><strong>Detail Siswa</strong><p>Periksa ringkasan aktivitas dan hasil belajar siswa. Gunakan tombol Kembali untuk kembali ke Data Siswa.</p></div></details>
+        <div class="teacher-detail-head">
+          <button class="teacher-back-btn" onclick="teacherView('students');closeSide()">← Kembali</button>
+          <div><h1 id="teacherDetailName" class="page-title" style="margin:0"></h1><p id="teacherDetailMeta" class="page-desc" style="margin:4px 0 0"></p></div>
+        </div>
+        <div id="teacherDetailCards" class="teacher-detail-grid"></div>
+        <section class="teacher-panel">
+          <div class="teacher-panel-head"><h2>Aktivitas Siswa</h2></div>
+          <div id="teacherDetailActivity" class="teacher-list"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <main id="pageFriend" class="page hidden">
+    <div class="friend-profile-page">
+      <div class="friend-profile-head">
+        <div>
+          <h1 class="page-title" style="margin:0">Profil Teman</h1>
+          <p class="page-desc" style="margin:5px 0 0">Lihat profil dan aktivitas belajar temanmu di SAINS LAB.</p>
+        </div>
+        <button class="friend-back-btn" onclick="showPage('dashboard')">← Kembali ke Beranda</button>
+      </div>
+
+      <section class="friend-profile-card">
+        <div id="friendProfileAvatar" class="friend-profile-avatar">●</div>
+        <div class="friend-profile-identity">
+          <h2 id="friendProfileName">Nama Teman</h2>
+          <p id="friendProfileUsername">@username</p>
+          <div class="friend-profile-meta">
+            <span id="friendProfileClass">Belum memilih kelas</span>
+            <span>Teman SAINS LAB</span>
+          </div>
+          <p class="friend-private-note">Yang ditampilkan hanya informasi pembelajaran. Kata sandi dan data login tidak pernah ditampilkan.</p>
+        </div>
+      </section>
+
+      <section class="friend-section">
+        <h3>Perkembangan Belajar</h3>
+        <div id="friendProgressGrid" class="friend-progress-grid"></div>
+      </section>
+
+      <section class="friend-section">
+        <h3>Nilai Kuis</h3>
+        <div id="friendScoreGrid" class="friend-score-grid"></div>
+      </section>
+
+      <section class="friend-section">
+        <h3>Aktivitas Terakhir</h3>
+        <div id="friendActivityList" class="friend-activity-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <main id="pageProfile" class="page hidden">
+    <div class="profile-page">
+      <div class="profile-page-head">
+        <h1 class="page-title">Profil Siswa</h1>
+        <button class="profile-home-btn" onclick="showPage('dashboard')">← Kembali ke Beranda</button>
+      </div>
+
+      <div class="profile-box">
+        <div class="profile-avatar-column">
+          <div id="profileAvatarBig" class="profile-big">
+            <img id="profileAvatarImg" alt="Foto profil siswa">
+            <span id="profileAvatarFallback" class="profile-avatar-fallback">●</span>
+          </div>
+          <button class="edit-profile-btn" onclick="openProfileEditor()">Edit Profil</button>
+        </div>
+
+        <div class="profile-info">
+          <h2 id="profName">Ryzka Yuliani</h2>
+
+          <div class="profile-meta-card">
+            <div class="profile-meta-item"><small>Kelas</small><b id="profClass">VIII D</b></div>
+            <div class="profile-meta-item"><small>Username</small><b id="profUser">Ryzka</b></div>
+            <div class="profile-meta-item"><small>Website</small><b>G2C SAINS LAB</b></div>
+          </div>
+
+          <section id="profileEditPanel" class="profile-edit-panel hidden">
+            <h3>Edit Profil</h3>
+
+            <div class="profile-form-grid">
+              <div class="profile-field">
+                <label>Nama Siswa</label>
+                <input id="profileEditName" type="text" placeholder="Nama siswa">
+              </div>
+              <div class="profile-field">
+                <label for="profileEditClass">Kelas (wajib)</label>
+                <select id="profileEditClass" required><option value="" disabled>Pilih kelas</option><option value="Kelas VIII A">VIII A</option><option value="Kelas VIII B">VIII B</option></select><small class="profile-class-hint">Pilih kelas sesuai kelas di sekolah.</small>
+              </div>
+              <div class="profile-field">
+                <label>Username</label>
+                <input id="profileEditUsername" type="text" readonly>
+              </div>
+            </div>
+
+            <div class="avatar-picker-title">Pilih Foto Profil</div>
+            <p class="avatar-picker-note">Pilih salah satu avatar di bawah atau gunakan foto sendiri dari galeri/perangkat.</p>
+            <div id="profileAvatarChoices" class="avatar-grid"></div>
+
+            <div class="gallery-row">
+              <input id="profileGalleryInput" type="file" accept="image/*" hidden onchange="handleProfileGallery(event)">
+              <button class="gallery-btn" onclick="document.getElementById('profileGalleryInput').click()"><img class="gallery-btn-icon" src="./assets/images/images-012.jpg" alt="Galeri">Pilih dari Galeri</button>
+              <span id="profileGalleryStatus" class="gallery-status">Belum memilih foto dari galeri.</span>
+            </div>
+
+            <div class="profile-edit-actions">
+              <button class="profile-save-btn" onclick="saveProfileChanges()">Simpan Perubahan</button>
+              <button class="profile-cancel-btn" onclick="closeProfileEditor()">Batal</button>
+            </div>
+            <div id="profileSaveMessage" class="profile-save-message"></div>
+          </section>
+
+          <button class="primary-pill" style="margin:18px 0 0" onclick="logout()">Logout</button>
+
+          <div class="progress-list">
+            <h3>Perkembangan Belajar</h3>
+            <div id="profileProgress"></div>
+            <h3 style="margin-top:24px">Aktivitas Terakhir</h3>
+            <div id="activityHistory" class="activity-history"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="footer">G2C SAINS LAB • Belajar • Eksplorasi • Pahami • Terapkan</div>
+</div>
+
+<script src="./js/02.js"></script>
+<noscript><p style="padding:24px;text-align:center">Aktifkan JavaScript untuk menjalankan SAINS LAB.</p></noscript>
+<template id="cmMaterialTemplate">
+<div class="wm-root cm-root" id="cmRoot">
+<div class="wm-intro"><div><h2>Belajar Cahaya</h2><p>Geser ke bawah untuk membaca seluruh materi cahaya yang sudah disusun.</p></div><span class="wm-scroll-hint">↓ Gulir untuk belajar</span></div>
+<div class="wm-nav" id="cmNav" aria-label="Pilih submateri cahaya"><div class="wm-nav-label">Pilih materi yang ingin dipelajari:</div><select class="wm-nav-select" aria-label="Pilih submateri cahaya" onchange="cmFilter(this.value)">
+<option value="all">Semua Materi</option>
+<option value="pengertian">Pengertian Cahaya</option>
+<option value="lurus">Cahaya Merambat Lurus</option>
+<option value="pantul">Cahaya Dapat Dipantulkan</option>
+<option value="bias">Cahaya Dapat Dibiaskan</option>
+<option value="urai">Cahaya Dapat Diuraikan</option>
+<option value="pemantulan">Pemantulan Cahaya</option>
+<option value="cermin">Jenis-jenis Cermin</option>
+<option value="lensa">Pembiasan Cahaya dan Lensa</option>
+<option value="optik">Contoh Alat Optik dan Cara Kerjanya</option>
+</select><div class="wm-nav-options">
+<button type="button" class="wm-nav-btn active" data-cm-filter="all" aria-pressed="true" onclick="cmFilter('all')">Semua Materi</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="pengertian" aria-pressed="false" onclick="cmFilter('pengertian')">Pengertian Cahaya</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="lurus" aria-pressed="false" onclick="cmFilter('lurus')">Cahaya Merambat Lurus</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="pantul" aria-pressed="false" onclick="cmFilter('pantul')">Cahaya Dapat Dipantulkan</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="bias" aria-pressed="false" onclick="cmFilter('bias')">Cahaya Dapat Dibiaskan</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="urai" aria-pressed="false" onclick="cmFilter('urai')">Cahaya Dapat Diuraikan</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="pemantulan" aria-pressed="false" onclick="cmFilter('pemantulan')">Pemantulan Cahaya</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="cermin" aria-pressed="false" onclick="cmFilter('cermin')">Jenis-jenis Cermin</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="lensa" aria-pressed="false" onclick="cmFilter('lensa')">Pembiasan Cahaya dan Lensa</button>
+<button type="button" class="wm-nav-btn " data-cm-filter="optik" aria-pressed="false" onclick="cmFilter('optik')">Contoh Alat Optik dan Cara Kerjanya</button>
+</div></div>
+<section class="cm-native-section wm-section" data-cm-section="pengertian"><div class="cm-banner">PENGERTIAN CAHAYA</div><div class="cm-card cm-definition"><h3>Pengertian</h3><p>Cahaya adalah bentuk energi yang berupa gelombang elektromagnetik dan dapat ditangkap oleh mata manusia pada rentang cahaya tampak. Cahaya memungkinkan kita melihat benda-benda di sekitar.</p></div><div class="cm-card "><h3>💡 Tahukah Kamu?</h3><p>Pernahkah kamu mematikan lampu kamar pada malam hari? Mengapa benda-benda di sekitarmu menjadi sulit terlihat? Hal ini terjadi karena mata membutuhkan cahaya yang berasal dari atau dipantulkan oleh benda agar kita dapat melihatnya.</p></div><div class="cm-card "><div class="cm-image-copy"><div><h3>Contoh sumber cahaya</h3><p>Matahari, lampu yang menyala, dan api. Bulan bukan sumber cahaya sendiri, melainkan terlihat terang karena memantulkan cahaya Matahari.</p></div><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Gambar senter sebagai sumber cahaya"><img loading="lazy" src="./assets/images/images-040.webp" alt="Gambar senter sebagai sumber cahaya"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-041.png" alt="Desain asli materi Cahaya: 36.png"><span>▣ Lihat desain gambar asli</span></button></section>
+<section class="cm-native-section wm-section" data-cm-section="lurus"><div class="cm-banner">SIFAT SIFAT CAHAYA</div><div class="cm-pill ">Cahaya Merambat Lurus</div><div class="cm-cols "><div class="cm-col"><div class="cm-card cm-definition"><h3>Pengertian</h3><p>Cahaya Merambat Lurus artinya cahaya bergerak melalui suatu medium (padat, cair, atau gas) dalam garis lurus</p></div><div class="cm-card "><h3>Ayo Amati !!</h3><p>Coba bayangkan tiga karton berlubang yang diletakkan sejajar. Ketika senter diarahkan ke lubang pertama, cahaya dapat melewati ketiga lubang apabila posisinya segaris. Apa yang terjadi jika salah satu karton digeser?</p></div></div><div class="cm-col"><div class="cm-card figure-card"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Percobaan tiga karton berlubang membuktikan cahaya merambat lurus"><img loading="lazy" src="./assets/images/images-042.webp" alt="Percobaan tiga karton berlubang membuktikan cahaya merambat lurus"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div><div class="cm-card cm-note"><h3>Hasil Pengamatan</h3><p>Cahaya dari senter dapat melewati ketiga lubang jika ketiga karton diletakkan sejajar.</p></div><div class="cm-card cm-note"><h3>Kesimpulan</h3><p>Cahaya merambat lurus, dibuktikan dengan cahaya yang hanya dapat melewati lubang-lubang yang sejajar.</p></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-043.png" alt="Desain asli materi Cahaya: 37.png"><span>▣ Lihat desain gambar asli</span></button></section>
+<section class="cm-native-section wm-section" data-cm-section="pantul"><div class="cm-pill ">Cahaya Dapat Dipantulkan</div><div class="cm-cols wide-left"><div class="cm-col"><div class="cm-card cm-definition"><h3>Pengertian</h3><p>Pemantulan Cahaya adalah peristiwa kembalinya cahaya ke medium asal, setelah mengenai suatu permukaan</p></div><div class="cm-card figure-card"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram sinar datang, garis normal, sudut datang dan sinar pantul pada cermin datar"><img loading="lazy" src="./assets/images/images-044.webp" alt="Diagram sinar datang, garis normal, sudut datang dan sinar pantul pada cermin datar"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div></div><div class="cm-col"><div class="cm-card "><h3>Contoh Pemantulan Cahaya</h3><div class="cm-example-list"><div class="cm-example"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Anak melihat bayangan diri di cermin"><img loading="lazy" src="./assets/images/images-045.webp" alt="Anak melihat bayangan diri di cermin"><span class="cm-zoom-mark">⌕ Perbesar</span></button><p>Cermin di rumah untuk melihat bayangan diri</p></div><div class="cm-example"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Cermin spion kendaraan"><img loading="lazy" src="./assets/images/images-046.webp" alt="Cermin spion kendaraan"><span class="cm-zoom-mark">⌕ Perbesar</span></button><p>Cermin di rumah untuk melihat bayangan diri</p></div></div></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-047.png" alt="Desain asli materi Cahaya: 38.png"><span>▣ Lihat desain gambar asli</span></button></section>
+<section class="cm-native-section wm-section" data-cm-section="bias"><div class="cm-pill ">Cahaya Dapat Dibiaskan</div><div class="cm-cols "><div class="cm-col"><div class="cm-card cm-definition"><h3>Pengertian</h3><p>Pembiasan cahaya adalah peristiwa perubahan arah rambat cahaya ketika melewati batas dua medium yang berbeda kerapatannya secara miring</p></div><div class="cm-card figure-card"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram pembiasan cahaya dari udara ke air"><img loading="lazy" src="./assets/images/images-048.webp" alt="Diagram pembiasan cahaya dari udara ke air"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div></div><div class="cm-col"><div class="cm-card "><h3>Contoh Peristiwa Pembiasan</h3><div class="cm-example-list"><div class="cm-example"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Pensil tampak bengkok di dalam air"><img loading="lazy" src="./assets/images/images-049.webp" alt="Pensil tampak bengkok di dalam air"><span class="cm-zoom-mark">⌕ Perbesar</span></button><p>Pensil tampak bengkok karena cahaya dari bagian pensil di dalam air dibiaskan (berubah arah) saat berpindah dari air ke udara</p></div><div class="cm-example"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Dasar kolam renang terlihat dangkal"><img loading="lazy" src="./assets/images/images-050.webp" alt="Dasar kolam renang terlihat dangkal"><span class="cm-zoom-mark">⌕ Perbesar</span></button><p>Dasar kolam renang tampak lebih dangkal dari kedalaman sebenarnya</p></div></div></div><div class="cm-card "><h3>Kesimpulan</h3><p>Cahaya dapat dibiaskan karena kecepatan rambat cahaya berbeda pada setiap medium</p></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-051.png" alt="Desain asli materi Cahaya: 39.png"><span>▣ Lihat desain gambar asli</span></button><div class="cm-card" id="rainCard"><h3>Misteri Warna Pelangi</h3><button type="button" class="rain-open" onclick="rainOpen()">🌈 Pelangi — Mulai tantangan</button><div id="rainPanel" hidden><video id="rainVideo" playsinline preload="none" style="width:100%;max-width:640px;display:block;margin:12px auto;border-radius:12px" src="./assets/video/video-052.mp4"></video><div class="rain-actions"><button onclick="rainOpen()">Putar ulang</button><button type="button" id="rainStartQuiz" onclick="rainBegin()">Mulai Tantangan</button><button onclick="rainClose()">Tutup</button></div><p id="rainStatus" role="status"></p><div id="rainQuiz" hidden></div></div></div></section>
+<section class="cm-native-section wm-section" data-cm-section="urai"><div class="cm-pill ">Cahaya Dapat Diuraikan</div><div class="cm-cols "><div class="cm-col"><div class="cm-card cm-definition"><h3>Pengertian</h3><p>Cahaya dapat diuraikan adalah peristiwa terurainya cahaya putih menjadi beberapa warna penyusunnya</p></div><div class="cm-card "><h3>Proses Penguraian Cahaya</h3><ul><li>Cahaya putih. mengenai prisma</li><li>Cahaya dibiaskan saat masuk ke prisma</li><li>setiap warna mengalami pembiasan yang berbeda</li><li>Setiap warna mengalami pembiasan yang berbeda</li><li>Cahaya keluar dari prisma dalam bentuk spektrum warna</li></ul></div></div><div class="cm-col"><div class="cm-card figure-card"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Prisma menguraikan cahaya putih menjadi tujuh warna spektrum"><img loading="lazy" src="./assets/images/images-053.webp" alt="Prisma menguraikan cahaya putih menjadi tujuh warna spektrum"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div><div class="cm-card "><h3>Hasil Penguraian</h3><div class="cm-spectrum" aria-label="Spektrum merah, jingga, kuning, hijau, biru, nila dan ungu"></div><p>Cahaya putih tersusun atas tujuh warna, yaitu :</p><p class="cm-color-list"><strong class="red">Merah</strong>, <strong class="orange">Jingga</strong>, <strong class="yellow">Kuning</strong>, <strong class="green">Hijau</strong>, <strong class="blue">Biru</strong>, <strong class="indigo">Nila</strong>, dan <strong class="purple">Ungu</strong></p></div><div class="cm-card "><h3>Hasil Penguraian</h3><p><strong>Pelangi</strong> (Penguraian cahaya matahari oleh tetesan air)</p><p><strong>Warna Pelangi pada permukaan CD/DVD</strong> (akibat pembiasan dan pemantulan)</p></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-054.png" alt="Desain asli materi Cahaya: pelangi.png"><span>▣ Lihat desain gambar asli</span></button></section>
+<section class="cm-native-section wm-section" data-cm-section="pemantulan"><div class="cm-pill ">Pemantulan Cahaya</div><div class="cm-cols "><div class="cm-col"><div class="cm-card "><div class="cm-image-copy"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram pemantulan teratur pada permukaan halus"><img loading="lazy" src="./assets/images/images-055.webp" alt="Diagram pemantulan teratur pada permukaan halus"><span class="cm-zoom-mark">⌕ Perbesar</span></button><div><h3>Pemantulan teratur</h3><p>Terjadi pada permukaan yang halus, seperti cermin datar. Berkas cahaya sejajar dipantulkan dengan arah yang teratur.</p></div></div></div><div class="cm-card "><div class="cm-image-copy"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram pemantulan baur pada permukaan kasar"><img loading="lazy" src="./assets/images/images-056.webp" alt="Diagram pemantulan baur pada permukaan kasar"><span class="cm-zoom-mark">⌕ Perbesar</span></button><div><h3>Pemantulan baur</h3><p>Terjadi pada permukaan yang tidak rata, seperti tembok atau kertas. Cahaya dipantulkan ke berbagai arah.</p></div></div></div></div><div class="cm-col"><div class="cm-card "><h3>Hukum Pemantulan Cahaya</h3><p>Hukum pemantulan menyatakan:</p><ol><li>Sinar datang, garis normal, dan sinar pantul terletak pada satu bidang.</li><li>Sudut datang sama dengan sudut pantul.</li></ol><span class="cm-formula">θᵢ = θᵣ</span><p>Sudut datang dan sudut pantul diukur terhadap garis normal, yaitu garis yang tegak lurus permukaan cermin.</p></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-057.png" alt="Desain asli materi Cahaya: 40.png"><span>▣ Lihat desain gambar asli</span></button></section>
+<section class="cm-native-section wm-section" data-cm-section="cermin"><div class="cm-pill ">Jenis-jenis Cermin</div><div class="cm-mirror-quicknav" aria-label="Pilih jenis cermin"><button type="button" class="active" data-cm-mirror="cmMirrorDatar" aria-controls="cmMirrorDatar" aria-pressed="true" onclick="cmJumpMirror('cmMirrorDatar')">Cermin Datar</button><button type="button" data-cm-mirror="cmMirrorCembung" aria-controls="cmMirrorCembung" aria-pressed="false" onclick="cmJumpMirror('cmMirrorCembung')">Cermin Cembung</button><button type="button" data-cm-mirror="cmMirrorCekung" aria-controls="cmMirrorCekung" aria-pressed="false" onclick="cmJumpMirror('cmMirrorCekung')">Cermin Cekung</button></div>
+<div class="cm-mirror-panel" id="cmMirrorDatar"><div class="cm-pill orange">Cermin Datar</div><div class="cm-mirror-grid"><div class="cm-col"><div class="cm-card "><h3>Pengertian</h3><p>Cermin datar adalah cermin yang permukaan pemantulnya datar dan halus.</p></div><div class="cm-card "><h3>Sifat Bayangan</h3><ul class="cm-checks"><li>Maya (tidak dapat ditangkap layar)</li><li>Tegak</li><li>Sama besar dengan benda</li><li>Jarak bayangan ke cermin sama dengan jarak benda ke cermin.</li></ul></div><div class="cm-card "><h3>Kegunaan</h3><p>Digunakan untuk melihat bayangan diri, misalnya pada cermin di rumah, sekolah, atau kendaraan.</p></div></div><div class="cm-col"><div class="cm-card figure-card"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram pembentukan bayangan pada Cermin Datar"><img loading="lazy" src="./assets/images/images-058.webp" alt="Diagram pembentukan bayangan pada Cermin Datar"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div><div class="cm-card "><h3>Hukum dan Persamaan Cermin Datar</h3><p>Sudut datang sama dengan sudut pantul (θᵢ = θᵣ). Jarak bayangan sama dengan jarak benda (s = s’).</p></div><div class="cm-card "><h3>Contoh Penggunaan</h3><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Contoh penggunaan Cermin Datar"><img loading="lazy" src="./assets/images/images-059.webp" alt="Contoh penggunaan Cermin Datar"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-060.png" alt="Desain asli materi Cahaya: 41.png"><span>▣ Lihat desain gambar asli</span></button></div>
+<div class="cm-mirror-panel" id="cmMirrorCembung" hidden><div class="cm-pill orange">Cermin Cembung</div><div class="cm-mirror-grid"><div class="cm-col"><div class="cm-card "><h3>Pengertian</h3><p>Cermin cembung adalah cermin yang permukaan pemantulnya melengkung ke luar.</p></div><div class="cm-card "><h3>Sifat Bayangan</h3><ul class="cm-checks"><li>Maya (tidak dapat ditangkap layar)</li><li>Tegak</li><li>Diperkecil</li></ul></div><div class="cm-card "><h3>Kegunaan</h3><p>Memberikan bidang pandang yang lebih luas.</p></div></div><div class="cm-col"><div class="cm-card figure-card"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram pembentukan bayangan pada Cermin Cembung"><img loading="lazy" src="./assets/images/images-061.webp" alt="Diagram pembentukan bayangan pada Cermin Cembung"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div><div class="cm-card "><h3>Contoh Penggunaan</h3><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Contoh penggunaan Cermin Cembung"><img loading="lazy" src="./assets/images/images-062.webp" alt="Contoh penggunaan Cermin Cembung"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-063.png" alt="Desain asli materi Cahaya: 42.png"><span>▣ Lihat desain gambar asli</span></button></div>
+<div class="cm-mirror-panel" id="cmMirrorCekung" hidden><div class="cm-pill orange">Cermin Cekung</div><div class="cm-mirror-grid"><div class="cm-col"><div class="cm-card "><h3>Pengertian</h3><p>Cermin cekung adalah cermin yang permukaan pemantulnya melengkung ke dalam.</p></div><div class="cm-card "><h3>Sifat Bayangan</h3><ul class="cm-checks"><li>Dapat nyata atau maya (bergantung pada posisi benda).</li><li>Dapat terbalik atau tegak.</li><li>Dapat diperbesar, diperkecil, atau sama besar.</li></ul></div><div class="cm-card "><h3>Kegunaan</h3><p>Mengumpulkan berkas cahaya (sifat konvergen) dan membentuk bayangan.</p></div></div><div class="cm-col"><div class="cm-card figure-card"><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram pembentukan bayangan pada Cermin Cekung"><img loading="lazy" src="./assets/images/images-064.webp" alt="Diagram pembentukan bayangan pada Cermin Cekung"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div><div class="cm-card "><h3>Contoh Penggunaan</h3><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Contoh penggunaan Cermin Cekung"><img loading="lazy" src="./assets/images/images-065.webp" alt="Contoh penggunaan Cermin Cekung"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-066.png" alt="Desain asli materi Cahaya: 43.png"><span>▣ Lihat desain gambar asli</span></button></div>
+</section>
+<section class="cm-native-section wm-section" data-cm-section="lensa"><div class="cm-banner">PEMBIASAN CAHAYA DAN LENSA</div><div class="cm-lenses"><div class="cm-lens-panel cekung"><div class="cm-pill ">Lensa Cekung</div><div class="cm-card "><div class="cm-lens-intro"><div><h3>Pengertian</h3><p>Lensa cekung adalah lensa yang bagian tengahnya lebih tipis daripada bagian tepinya.</p></div><img src="./assets/images/images-067.webp" alt="Bentuk Lensa Cekung (cekung dua sisi)"></div></div><div class="cm-card "><h3>Sifat dan Cara Kerja</h3><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram sifat dan cara kerja Lensa Cekung"><img loading="lazy" src="./assets/images/images-068.webp" alt="Diagram sifat dan cara kerja Lensa Cekung"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div><div class="cm-card "><h3>Sifat Lensa Cekung</h3><ul><li>Bersifat divergen (menyebarkan cahaya).</li><li>Memiliki titik fokus maya.</li></ul></div><div class="cm-card "><h3>Contoh Penggunaan</h3><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Contoh penggunaan Lensa Cekung"><img loading="lazy" src="./assets/images/images-069.webp" alt="Contoh penggunaan Lensa Cekung"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div></div><div class="cm-lens-panel convex"><div class="cm-pill ">Lensa Cembung</div><div class="cm-card "><div class="cm-lens-intro"><div><h3>Pengertian</h3><p>Lensa cembung adalah lensa yang bagian tengahnya lebih tebal daripada bagian tepinya.</p></div><img src="./assets/images/images-070.webp" alt="Bentuk Lensa Cembung (cembung dua sisi)"></div></div><div class="cm-card "><h3>Sifat dan Cara Kerja</h3><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Diagram sifat dan cara kerja Lensa Cembung"><img loading="lazy" src="./assets/images/images-071.webp" alt="Diagram sifat dan cara kerja Lensa Cembung"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div><div class="cm-card "><h3>Sifat Lensa Cembung</h3><ul><li>Bersifat konvergen (mengumpulkan cahaya).</li><li>Memiliki titik fokus nyata.</li></ul></div><div class="cm-card "><h3>Contoh Penggunaan</h3><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Contoh penggunaan Lensa Cembung"><img loading="lazy" src="./assets/images/images-072.webp" alt="Contoh penggunaan Lensa Cembung"><span class="cm-zoom-mark">⌕ Perbesar</span></button></div></div></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-073.png" alt="Desain asli materi Cahaya: 44.png"><span>▣ Lihat desain gambar asli</span></button></section>
+<section class="cm-native-section wm-section" data-cm-section="optik"><div class="cm-banner">CONTOH ALAT OPTIK DAN CARA KERJANYA</div><div class="cm-optic-grid"><article class="cm-optic-item"><div class="cm-pill ">Lup (Kaca Pembesar)</div><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Ilustrasi dan diagram cara kerja Lup (Kaca Pembesar)"><img loading="lazy" src="./assets/images/images-074.webp" alt="Ilustrasi dan diagram cara kerja Lup (Kaca Pembesar)"><span class="cm-zoom-mark">⌕ Perbesar</span></button><div class="cm-card "><h3>Pengertian:</h3><p>Lup adalah alat optik sederhana berupa lensa cembung yang digunakan untuk memperbesar benda kecil.</p></div><div class="cm-card "><h3>Prinsip Kerja:</h3><p>Pembiasan cahaya oleh lensa cembung sehingga terbentuk bayangan maya, tegak, dan diperbesar.</p></div></article><article class="cm-optic-item"><div class="cm-pill ">Periskop</div><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Ilustrasi dan diagram cara kerja Periskop"><img loading="lazy" src="./assets/images/images-075.webp" alt="Ilustrasi dan diagram cara kerja Periskop"><span class="cm-zoom-mark">⌕ Perbesar</span></button><div class="cm-card "><h3>Pengertian:</h3><p>Periskop adalah alat optik yang menggunakan dua cermin datar untuk melihat benda yang terhalang.</p></div><div class="cm-card "><h3>Prinsip Kerja:</h3><p>Pemantulan cahaya oleh dua cermin datar sehingga arah cahaya berubah dan benda dapat terlihat.</p></div></article><article class="cm-optic-item"><div class="cm-pill ">Kamera Lubang Jarum</div><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Ilustrasi dan diagram cara kerja Kamera Lubang Jarum"><img loading="lazy" src="./assets/images/images-076.webp" alt="Ilustrasi dan diagram cara kerja Kamera Lubang Jarum"><span class="cm-zoom-mark">⌕ Perbesar</span></button><div class="cm-card "><h3>Pengertian:</h3><p>Kamera lubang jarum adalah alat optik sederhana yang menggunakan lubang kecil untuk membentuk bayangan.</p></div><div class="cm-card "><h3>Prinsip Kerja:</h3><p>Perambatan lurus cahaya melalui lubang kecil sehingga terbentuk bayangan nyata dan terbalik pada layar.</p></div></article></div><div class="cm-optic-grid two"><article class="cm-optic-item"><div class="cm-pill ">Mikroskop</div><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Ilustrasi dan diagram cara kerja Mikroskop"><img loading="lazy" src="./assets/images/images-077.webp" alt="Ilustrasi dan diagram cara kerja Mikroskop"><span class="cm-zoom-mark">⌕ Perbesar</span></button><div class="cm-card "><h3>Pengertian:</h3><p>Mikroskop adalah alat optik yang menggunakan dua lensa (lensa objektif dan lensa okuler) untuk melihat benda sangat kecil.</p></div><div class="cm-card "><h3>Prinsip Kerja:</h3><p>Pembiasan cahaya oleh dua lensa cembung. Lensa objektif membentuk bayangan nyata, terbalik, dan diperbesar, kemudian lensa okuler memperbesar kembali bayangan tersebut.</p></div></article><article class="cm-optic-item"><div class="cm-pill ">Mata Manusia</div><button type="button" class="cm-figure " onclick="cmOpenViewer(this)" aria-label="Perbesar: Ilustrasi dan diagram cara kerja Mata Manusia"><img loading="lazy" src="./assets/images/images-078.webp" alt="Ilustrasi dan diagram cara kerja Mata Manusia"><span class="cm-zoom-mark">⌕ Perbesar</span></button><div class="cm-card "><h3>Pengertian:</h3><p>Mata adalah alat optik alami pada manusia yang berfungsi menerima cahaya dan membentuk bayangan pada retina.</p></div><div class="cm-card "><h3>Prinsip Kerja:</h3><p>Cahaya masuk melalui kornea, melewati pupil dan lensa, kemudian difokuskan pada retina. Bayangan yang terbentuk di retina lalu diteruskan ke otak melalui saraf optik.</p></div></article></div><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-079.png" alt="Desain asli materi Cahaya: 45.png"><span>▣ Lihat desain gambar asli</span></button><button type="button" class="cm-original-btn" onclick="cmOpenViewer(this)"><img src="./assets/images/images-080.png" alt="Desain asli materi Cahaya: 46.png"><span>▣ Lihat desain gambar asli</span></button></section>
+<div aria-label="Perbesar gambar materi Cahaya" aria-modal="true" class="cm-viewer" hidden="" id="cmViewer" role="dialog">
+<div class="cm-viewer-toolbar">
+<span class="cm-viewer-title" id="cmViewerTitle">Materi Cahaya</span>
+<div class="cm-viewer-actions">
+<button aria-label="Perkecil gambar" onclick="cmSetViewerZoom(cmViewerZoom-.2)" type="button">−</button>
+<span id="cmViewerZoomLabel" style="font-weight:800;min-width:46px;text-align:center">100%</span>
+<button aria-label="Perbesar gambar" onclick="cmSetViewerZoom(cmViewerZoom+.2)" type="button">+</button>
+<button id="cmCloseViewer" onclick="cmCloseViewer()" type="button">Tutup ✕</button>
+</div>
+</div>
+<div class="cm-viewer-scroll"><img alt="Gambar materi Cahaya ukuran penuh" id="cmViewerImage"/></div>
+<div class="cm-viewer-help">Gambar asli tanpa perubahan · Geser ke samping untuk membaca · Tekan Esc untuk menutup</div>
+</div>
+</div>
+</template>
+
+
+<script src="./js/03.js"></script>
+
+<script src="./js/04.js"></script>
+<script src="./js/05.js"></script>
+
+<script id="sainsBattlePayload" type="application/json">"\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"id\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"utf-8\"\u003e\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"\u003e\n\u003ctitle\u003eSAINSLAB \u2014 Battle Quiz Kelompok\u003c/title\u003e\n\u003cstyle\u003e\n:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif;color:#ecf7ff;background:#080f24;--cyan:#48dcff;--muted:#9eb4d2;--border:#28466d;--ink:#f4f8ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 5%,#24365f 0%,transparent 38%),radial-gradient(ellipse at 0% 70%,#132f56 0%,transparent 35%),#080f24}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}.hidden{display:none!important}.wrap{width:min(1340px,96%);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 16px;border-bottom:1px solid #294569}.brand{font-size:13px;letter-spacing:2.4px;color:var(--cyan);font-weight:900}.main-title{font-weight:900;font-size:clamp(25px,3.2vw,44px);margin:4px 0}.muted{color:var(--muted)}.pill{border:1px solid #3277a1;background:#122848;padding:11px 17px;border-radius:15px;color:#d9f6ff}.clock{font-size:27px;font-weight:900;letter-spacing:1px;text-align:center}.tiny{font-size:10px;letter-spacing:1.6px;color:#9ecae4;font-weight:800}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{background:#18345a;border:1px solid #4178a7;color:#fff;padding:12px 17px;border-radius:12px;font-weight:800;transition:.15s}.btn:hover:not(:disabled){filter:brightness(1.18);transform:translateY(-1px)}.primary{color:#061329;background:linear-gradient(130deg,#52e1fa,#67aaff);border-color:#7ee5ff}.gold{color:#292009;background:linear-gradient(130deg,#ffe68c,#f4b943);border-color:#ffda65}.danger{background:#4b2035;border-color:#b9566d}.outline{background:transparent}.panel{background:linear-gradient(140deg,#152544ee,#101d37ee);border:1px solid #31567b;border-radius:22px;padding:24px;box-shadow:0 14px 40px #0004}.setup{max-width:850px;margin:32px auto}.setup h2{font-size:27px;margin:0 0 8px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:25px 0}.field{display:grid;gap:9px}.field label{font-weight:800;color:#d8eaff}input,select{width:100%;border:1px solid #4a6d9b;background:#0c1933;color:#fff;border-radius:12px;padding:14px;outline:none}input:focus,select:focus{border-color:#5ee2fc;box-shadow:0 0 0 3px #4ddaff22}.team-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}.note{color:#bbd1eb;font-size:13px;line-height:1.6}.legend{display:flex;flex-wrap:wrap;gap:10px;color:#b3c4df;font-size:12px;margin:14px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:5px}.scoreboard{margin:22px 0 20px}.score-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px}.score-head h2{font-size:16px;letter-spacing:1px;margin:0}.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.team-score{position:relative;border:1px solid #406a92;background:#112743;border-radius:13px;padding:13px 15px;min-height:111px;overflow:hidden}.team-score:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--team-color)}.ranklabel{font-size:10px;font-weight:850;letter-spacing:1px;color:#a4eafa}.team-name{font-weight:900;margin:4px 0;overflow-wrap:anywhere}.points{font-size:25px;font-weight:950}.points small{font-size:11px;color:#b8d6ed}.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:13px 0 26px}.tile{position:relative;min-height:83px;padding:10px 7px;text-align:left;border:2px solid #2c91df;border-radius:13px;background:linear-gradient(155deg,#11396e,#142a53);color:#fff;box-shadow:inset 0 0 12px #2970c72b;transition:.16s}.tile:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 0 22px #27c9ff45;border-color:#64e8ff}.tile .number{display:block;font-size:13px;font-weight:950}.tile .pts{display:block;font-size:12px;margin-top:16px;color:#cde4ff}.tile .subject{font-size:9px;font-weight:800;position:absolute;top:9px;right:8px;opacity:.84}.tile.medium{border-color:#a89cff;background:linear-gradient(145deg,#29357c,#222453)}.tile.hard{border-color:#e0b876;background:linear-gradient(145deg,#544062,#30264b)}.tile.claimed{border-color:#627687;background:#172238;opacity:.84}.tile.claimed .pts{color:#93cbaa}.tile.claimed.wrong .pts{color:#f2aab4}.tile:disabled{opacity:1;cursor:default}.tile .owner{font-size:10px;display:block;margin-top:2px;color:#d5e9f6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}.progress{height:9px;background:#1a3252;border-radius:8px;overflow:hidden;margin-top:6px}.progress\u003ediv{height:100%;background:linear-gradient(90deg,#2c95e6,#70f3d3);transition:width .3s}.modalback{position:fixed;z-index:10;inset:0;background:#020817dc;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto;backdrop-filter:blur(6px)}.modal{width:min(730px,100%);max-height:calc(100dvh - 26px);overflow-y:auto;border:1px solid #50add8;border-radius:24px;background:linear-gradient(145deg,#18345c,#0e1b36);padding:clamp(16px,3vw,30px);box-shadow:0 26px 100px #000a}.modal h2{font-size:clamp(21px,3vw,29px);line-height:1.35;margin:12px 0 17px}.question-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.questionscore{background:#283957;border:1px solid #6a87b2;padding:7px 12px;border-radius:10px;font-weight:900}.team-select{margin:15px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:20px 0}.answer{border:1px solid #4f7eaa;border-radius:13px;background:#142a4d;color:#eef6ff;padding:16px;text-align:left;font-weight:750;min-height:74px}.answer:hover:not(:disabled){border-color:#69e5ff;background:#23496c}.answer.correct{border-color:#73f3b6;background:#155943}.answer.incorrect{border-color:#ff858d;background:#6a2435}.answer:disabled{opacity:1}.result-box{border:1px solid #426789;background:#102441;border-radius:15px;padding:18px;margin:14px 0}.result-title{font-size:22px;font-weight:950}.result-box p{line-height:1.6}.qcounter{height:8px;border-radius:8px;background:#30415c;overflow:hidden}.qcounter\u003ediv{height:100%;background:linear-gradient(90deg,#80e9ff,#65ebcb)}.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin:26px 0 18px}.podium-item{min-height:155px;border:1px solid #7299d1;border-radius:16px;background:linear-gradient(#365ab1,#244078);padding:20px 9px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:7px}.podium-item.first{min-height:203px;background:linear-gradient(#d9a839,#937221);border-color:#ffe290}.podium-item.third{min-height:135px;background:linear-gradient(#a55e6b,#6d364b);border-color:#e7a1a6}.podium-item .medal{font-size:35px}.podium-item b{font-size:clamp(13px,2vw,20px);overflow-wrap:anywhere}.podium-item strong{font-size:clamp(14px,2vw,20px)}.finish-list{display:grid;gap:8px}.finish-row{display:flex;justify-content:space-between;gap:10px;padding:13px;border:1px solid #355f87;border-radius:9px;background:#102745}.rule{background:#10213e;border:1px solid #38547d;padding:14px;border-radius:13px;margin:20px 0}.rule li{margin:6px 0}.banner{background:#25486a;border:1px solid #77cce1;padding:10px 15px;border-radius:12px;margin-bottom:16px}.sound{font-size:13px}.footer{font-size:11px;color:#8ea9c7;text-align:center;padding-bottom:20px}@media(max-width:830px){.board{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.tile{min-height:74px}.topbar{flex-wrap:wrap}.form-grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.scoreboard{margin-top:18px}}@media(max-width:480px){.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tile{min-height:76px;padding:8px 5px}.tile .number{font-size:12px}.tile .subject{font-size:8px}.tile .pts{font-size:11px}.scores{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:17px}.btn{padding:11px 12px;font-size:13px}.modal{padding:16px}.podium{gap:5px}.podium-item{padding:13px 3px;min-height:127px}.podium-item.first{min-height:165px}.podium-item.third{min-height:115px}}\n.music-volume{display:flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border:1px solid #3277a1;background:#122848;border-radius:12px}.music-volume input{width:90px;padding:0;margin:0;accent-color:#5ce5ef;box-shadow:none}.music-volume input:focus{box-shadow:none}@media(max-width:480px){.music-volume input{width:65px}}\n\n.tile.reserved{border-color:#f4c65d;background:linear-gradient(135deg,#493a2b,#292d48)}\n.tile.reserved .owner{color:#ffe4a6}.code-panel{text-align:center;border:1px solid #4f719a;border-radius:16px;background:#0a1d38;padding:20px;margin-top:12px}.code-digits{font-size:clamp(32px,7vw,57px);font-weight:950;letter-spacing:12px;color:#ffdd82;text-shadow:0 0 18px #ffbf5870;padding:12px 0}.code-owner{font-weight:850;margin-top:8px;color:#a5f0ff}.subject-banner{color:#93e4fa;font-weight:800}\n\n.close-modal{width:38px;height:38px;border:1px solid #6287aa;background:#162b4c;color:#e8f7ff;border-radius:10px;font-size:24px;font-weight:700;line-height:1;flex-shrink:0}\n.close-modal:hover{background:#2a5078}.question-header{gap:8px}.question-header .brand{flex:1}.code-preview{border:1px solid #6b88b2;border-radius:14px;background:#0c2340;padding:17px;text-align:center;margin:18px 0}.code-preview strong{display:block;letter-spacing:9px;font-size:clamp(30px,7vw,49px);color:#ffdc7e;margin-top:7px}.locked-note{font-size:13px;color:#b7cbe6;margin:10px 0}.modal .note{line-height:1.5}\n\n/* Penyempurnaan arena: hierarki lebih ringkas dan nyaman di desktop maupun HP. */\n:root{--cyan:#59e0ff;--muted:#abc3df;--border:#365b7d}\nbody{background:radial-gradient(ellipse at 78% 3%,#1d3459 0%,transparent 43%),radial-gradient(ellipse at 0% 70%,#112b4b 0%,transparent 39%),#080f24}\n.wrap{width:min(1480px,calc(100% - 44px))}\n.setup{margin:22px auto;padding:22px}\n.setup h2{font-size:25px}\n.setup\u003e.muted{font-size:14px;line-height:1.45}\n.setup .form-grid{margin:15px 0;gap:12px}\n.setup .field[style*=\"margin:20px\"]{margin:14px 0 10px!important}\n.setup input,.setup select{padding:11px 12px}\n.setup .team-inputs{gap:8px}\n.setup #startBtn{margin-top:15px;padding:14px 16px}\n.battle-rules{margin:12px 0 8px;padding:12px 15px}\n.battle-rules summary{cursor:pointer;font-weight:800;color:#c6edff;list-style-position:inside}\n.battle-rules[open] summary{margin-bottom:10px}\n.topbar{padding:13px 0 12px;gap:14px}\n.brand{font-size:11px;letter-spacing:2px}\n.main-title{font-size:clamp(23px,2.35vw,34px);line-height:1.08;margin:4px 0}\n.topbar .muted{font-size:13px}\n.controls{gap:7px}\n.controls .btn{padding:9px 12px;border-radius:10px;font-size:12px}\n.pill{padding:7px 12px;border-radius:12px}\n.clock{font-size:24px}\n.music-volume{padding:3px 9px;font-size:12px}\n.scoreboard{margin:15px 0 14px}\n.score-head{margin-bottom:9px}\n.scores{gap:9px}\n.team-score{min-height:94px;padding:10px 13px}\n.team-name{margin:3px 0;font-size:14px}\n.points{font-size:23px}\n.board{gap:9px;margin:11px 0 20px}\n.tile{min-height:76px;border-radius:11px}\n.tile .pts{margin-top:13px}\n.legend{margin:10px 0 12px}\n@media(max-width:830px){\n .wrap{width:calc(100% - 28px)}\n .topbar{padding:12px 0 11px;gap:9px}\n .main-title{font-size:clamp(21px,4vw,28px)}\n .scoreboard{margin:13px 0}\n .scores{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}\n .team-score{min-height:89px}\n}\n@media(max-width:480px){\n .wrap{width:calc(100% - 20px)}\n .setup{padding:16px;margin:14px auto}\n .setup h2{font-size:22px}\n .setup\u003e.muted{font-size:12px;line-height:1.4}\n .setup .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}\n .setup .team-inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}\n .setup .field label{font-size:12px}\n .setup input,.setup select{padding:10px}\n .setup .field[style*=\"margin:20px\"]{margin:10px 0 8px!important}\n .setup #startBtn{margin-top:12px;padding:12px}\n .battle-rules{margin:9px 0 6px}\n .battle-rules summary{font-size:12px}\n .setup\u003e.note{font-size:11px}\n\n .topbar{padding:10px 0 9px}\n .brand{font-size:10px;letter-spacing:1.3px}\n .main-title{font-size:22px}\n .topbar .muted{font-size:11px}\n .controls{width:100%;gap:6px}\n .controls .btn{padding:7px 9px;font-size:11px}\n .pill{padding:5px 9px}\n .clock{font-size:20px}\n .music-volume{padding:2px 7px;font-size:11px}\n .music-volume input{width:58px}\n .scoreboard{margin:11px 0}\n .scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}\n .team-score{min-height:82px;padding:9px 10px}\n .points{font-size:21px}\n .board{gap:6px;margin:10px 0 18px}\n .tile{min-height:73px;padding:8px 5px}\n}\n/* Header ringkas: timer tepat di sisi kanan, di bawah tombol kembali. */\n.topbar{flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;min-height:58px}\n.topbar .main-title{min-width:0;overflow-wrap:anywhere}\n.topbar #clockBox{flex:0 0 auto;margin-left:auto;text-align:center;min-width:120px}\n@media(max-width:480px){.topbar{gap:8px;min-height:48px}.topbar .main-title{font-size:clamp(17px,4.5vw,22px)}.topbar #clockBox{min-width:86px}.topbar #clockBox .tiny{font-size:9px;letter-spacing:.6px}}\n\n/* Kartu arena ringkas: peringkat, nama, poin; nomor soal dan poin. */\n.ranklabel{font-size:12px;font-weight:500;letter-spacing:.35px;color:#8be1f8}\n.team-name{font-weight:700;font-size:16px;margin:6px 0 8px;line-height:1.25}\n.points{font-size:25px;font-weight:700;line-height:1.1}\n.points small{font-size:12px;font-weight:500;color:#d7e9f8}\n.team-score{min-height:100px;padding:12px 14px}\n.tile .number{font-size:16px;font-weight:700;line-height:1.2}\n.tile .pts{font-size:14px;font-weight:400;margin-top:10px;line-height:1.2}\n.tile .owner{margin-top:5px;font-size:10px;line-height:1.2}\n@media(max-width:480px){.team-score{min-height:90px;padding:10px}.team-name{font-size:14px}.points{font-size:23px}.tile .number{font-size:14px}.tile .pts{font-size:12px}.tile .owner{font-size:9px}}\n\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003caudio id=\"battleMusic\" loop preload=\"none\" src=\"./assets/audio/audio-081.mp3\"\u003e\u003c/audio\u003e\n\u003cdiv class=\"wrap\"\u003e\n\u003cheader class=\"topbar\"\u003e\u003ch1 class=\"main-title\"\u003eGAME BATTLE SAINSLAB\u003c/h1\u003e\u003cdiv id=\"clockBox\" class=\"pill hidden\"\u003e\u003cdiv class=\"tiny\"\u003eSISA WAKTU\u003c/div\u003e\u003cdiv class=\"clock\" id=\"clock\"\u003e15:00\u003c/div\u003e\u003c/div\u003e\u003c/header\u003e\n\u003csection id=\"setup\" class=\"panel setup\"\u003e\u003ch2\u003eSiapkan Pertandingan\u003c/h2\u003e\u003cp class=\"muted\"\u003eBentuk kelompok, diskusikan setiap soal bersama anggota tim, lalu tentukan jawaban. Pilih materi, jumlah tim, dan waktu pertandingan.\u003c/p\u003e\u003cdiv class=\"field\" style=\"margin:20px 0 12px\"\u003e\u003clabel for=\"subjectSelect\"\u003ePILIH MATERI BATTLE QUIZ\u003c/label\u003e\u003cselect id=\"subjectSelect\"\u003e\u003coption value=\"Getaran\"\u003eGetaran \u2014 25 soal\u003c/option\u003e\u003coption value=\"Gelombang\"\u003eGelombang \u2014 25 soal\u003c/option\u003e\u003coption value=\"Cahaya\"\u003eCahaya \u2014 25 soal\u003c/option\u003e\u003c/select\u003e\u003c/div\u003e\u003cdiv class=\"form-grid\"\u003e\u003cdiv class=\"field\"\u003e\u003clabel for=\"teamCount\"\u003eJumlah tim (2\u20138)\u003c/label\u003e\u003cselect id=\"teamCount\"\u003e\u003coption\u003e2\u003c/option\u003e\u003coption\u003e3\u003c/option\u003e\u003coption\u003e4\u003c/option\u003e\u003coption selected\u003e5\u003c/option\u003e\u003coption\u003e6\u003c/option\u003e\u003coption\u003e7\u003c/option\u003e\u003coption\u003e8\u003c/option\u003e\u003c/select\u003e\u003c/div\u003e\u003cdiv class=\"field\"\u003e\u003clabel for=\"duration\"\u003eWaktu pertandingan\u003c/label\u003e\u003cselect id=\"duration\"\u003e\u003coption value=\"180\"\u003e3 menit\u003c/option\u003e\u003coption value=\"300\"\u003e5 menit\u003c/option\u003e\u003coption value=\"480\"\u003e8 menit\u003c/option\u003e\u003coption value=\"600\"\u003e10 menit\u003c/option\u003e\u003coption value=\"900\" selected\u003e15 menit\u003c/option\u003e\u003coption value=\"0\"\u003eTanpa batas waktu\u003c/option\u003e\u003c/select\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"field\"\u003e\u003clabel\u003eNama masing-masing tim\u003c/label\u003e\u003cdiv id=\"teamInputs\" class=\"team-inputs\"\u003e\u003c/div\u003e\u003c/div\u003e\u003cbutton id=\"startBtn\" class=\"btn primary\" style=\"width:100%;font-size:17px\"\u003eMULAI BATTLE QUIZ\u003c/button\u003e\u003cdetails class=\"rule battle-rules\"\u003e\u003csummary\u003eAturan permainan \u00b7 klik untuk membaca\u003c/summary\u003e\u003col\u003e\u003cli\u003eSetiap tim bebas memilih nomor soal dari \u003cb\u003e25 vault\u003c/b\u003e.\u003c/li\u003e\u003cli\u003eKlik nomor soal: \u003cb\u003ekode 4 angka langsung muncul\u003c/b\u003e. Memilih tim akan langsung mengunci nomor itu untuk tim tersebut.\u003c/li\u003e\u003cli\u003eMasukkan kode untuk membuka pertanyaan. Tekan tombol \u003cb\u003e\u00d7\u003c/b\u003e untuk kembali ke arena agar tim bisa berdiskusi atau menghitung; soal bisa dilanjutkan dengan kode yang sama.\u003c/li\u003e\u003cli\u003eSoal yang sudah diklaim \u003cb\u003etidak dapat diambil tim lain\u003c/b\u003e, walaupun belum dijawab.\u003c/li\u003e\u003cli\u003eTim memilih salah satu dari empat jawaban. \u003cb\u003eBenar mendapat poin\u003c/b\u003e + bonus kecepatan; salah 0 poin.\u003c/li\u003e\u003cli\u003eSetiap soal hanya bisa dimainkan \u003cb\u003esekali\u003c/b\u003e. Skor dan peringkat diperbarui langsung.\u003c/li\u003e\u003cli\u003ePermainan berakhir ketika waktu habis, semua soal terjawab, atau guru mengakhiri pertandingan.\u003c/li\u003e\u003c/ol\u003e\u003c/details\u003e\u003cp class=\"note\"\u003ePrototipe dimainkan bergiliran pada satu layar (guru/proyektor). Untuk menjawab dari HP setiap kelompok dan melihat skor langsung di perangkat berbeda, perlu server dan database SAINSLAB.\u003c/p\u003e\u003c/section\u003e\n\u003cmain id=\"game\" class=\"hidden\"\u003e\u003cdiv id=\"banner\" class=\"banner hidden\"\u003e\u003c/div\u003e\u003csection class=\"scoreboard\"\u003e\u003cdiv class=\"score-head\"\u003e\u003ch2\u003eLEADERBOARD SKOR REAL-TIME\u003c/h2\u003e\u003cspan class=\"muted\" id=\"roundStatus\"\u003e0 dari 25 soal selesai\u003c/span\u003e\u003c/div\u003e\u003cdiv id=\"scores\" class=\"scores\"\u003e\u003c/div\u003e\u003c/section\u003e\u003cdiv class=\"score-head\"\u003e\u003ch2 style=\"margin:0\"\u003ePILIH NOMOR SOAL\u003c/h2\u003e\u003cdiv class=\"controls\"\u003e\u003cbutton id=\"pauseBtn\" class=\"btn outline\"\u003eJeda\u003c/button\u003e\u003cbutton id=\"finishBtn\" class=\"btn danger\"\u003eAkhiri Battle\u003c/button\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"legend\"\u003e\u003cspan\u003e\u003ci class=\"dot\" style=\"background:#399bec\"\u003e\u003c/i\u003eMudah \u00b7 100\u003c/span\u003e\u003cspan\u003e\u003ci class=\"dot\" style=\"background:#a89cff\"\u003e\u003c/i\u003eSedang \u00b7 200\u003c/span\u003e\u003cspan\u003e\u003ci class=\"dot\" style=\"background:#e3b571\"\u003e\u003c/i\u003eSulit \u00b7 300\u003c/span\u003e\u003cspan\u003e\u003ci class=\"dot\" style=\"background:#66758b\"\u003e\u003c/i\u003eSudah dijawab\u003c/span\u003e\u003cspan\u003e\u003ci class=\"dot\" style=\"background:#f9ca5e\"\u003e\u003c/i\u003eDiklaim tim / menunggu kode\u003c/span\u003e\u003c/div\u003e\u003cdiv id=\"board\" class=\"board\"\u003e\u003c/div\u003e\u003cdiv class=\"bottom\" style=\"width:100%\"\u003e\u003cdiv style=\"min-width:min(400px,100%);flex:1\"\u003e\u003cdiv class=\"muted\" id=\"progressLabel\"\u003e0% tantangan terselesaikan\u003c/div\u003e\u003cdiv class=\"progress\"\u003e\u003cdiv id=\"progressFill\" style=\"width:0\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003cbutton id=\"resetBtn\" class=\"btn outline\"\u003ePertandingan baru\u003c/button\u003e\u003c/div\u003e\u003c/main\u003e\n\u003csection id=\"endScreen\" class=\"panel setup hidden\" style=\"max-width:910px\"\u003e\u003cp class=\"brand\" style=\"text-align:center\"\u003eMATCH COMPLETE\u003c/p\u003e\u003ch2 style=\"text-align:center;font-size:clamp(25px,4vw,39px)\"\u003eBATTLE QUIZ SELESAI!\u003c/h2\u003e\u003cp style=\"text-align:center\" class=\"muted\"\u003eSelamat kepada para juara SAINSLAB!\u003c/p\u003e\u003cdiv id=\"podium\" class=\"podium\"\u003e\u003c/div\u003e\u003ch3\u003eKLASEMEN AKHIR\u003c/h3\u003e\u003cdiv id=\"finishList\" class=\"finish-list\"\u003e\u003c/div\u003e\u003cdiv id=\"stats\" class=\"rule\"\u003e\u003c/div\u003e\u003cdiv class=\"controls\" style=\"justify-content:center\"\u003e\u003cbutton class=\"btn gold\" id=\"exportBtn\"\u003e\u2193 Ekspor Rekap CSV\u003c/button\u003e\u003cbutton class=\"btn primary\" id=\"restartBtn\"\u003e\u21bb Main Lagi\u003c/button\u003e\u003c/div\u003e\u003c/section\u003e\u003cfooter class=\"footer\"\u003eSAINSLAB \u2022 Media Pembelajaran IPA \u2022 Battle Quiz Kelompok\u003c/footer\u003e\u003c/div\u003e\n\u003cdiv id=\"questionOverlay\" class=\"modalback hidden\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"questionTitle\"\u003e\u003cdiv class=\"modal\"\u003e\u003cdiv class=\"question-header\"\u003e\u003cspan class=\"brand\" id=\"questionLabel\"\u003eSOAL #01\u003c/span\u003e\u003cspan class=\"questionscore\" id=\"pointLabel\"\u003e100 PTS\u003c/span\u003e\u003cbutton type=\"button\" id=\"closeModalX\" class=\"close-modal\" aria-label=\"Tutup dan kembali ke arena\" title=\"Tutup dan kembali ke arena\"\u003e\u00d7\u003c/button\u003e\u003c/div\u003e\u003ch2 id=\"questionTitle\"\u003eSoal terkunci\u003c/h2\u003e\n\u003cdiv id=\"teamPickArea\"\u003e\u003cdiv class=\"code-preview\"\u003e\u003cspan class=\"tiny\"\u003eKODE 4 ANGKA VAULT INI\u003c/span\u003e\u003cstrong id=\"previewCode\"\u003e----\u003c/strong\u003e\u003c/div\u003e\u003cp class=\"note\"\u003eKode terlihat ketika nomor dipilih. Pilih tim di bawah untuk langsung mengunci nomor ini sebagai milik tim tersebut.\u003c/p\u003e\u003cdiv class=\"field team-select\"\u003e\u003clabel for=\"answerTeam\"\u003ePILIH TIM PEMILIK SOAL\u003c/label\u003e\u003cselect id=\"answerTeam\"\u003e\u003c/select\u003e\u003c/div\u003e\u003cp class=\"note\"\u003eSetelah memilih tim, klaim langsung terverifikasi. Tidak ada tombol klaim tambahan.\u003c/p\u003e\u003cdiv class=\"controls\"\u003e\u003cbutton class=\"btn outline\" id=\"cancelQuestion\"\u003eKembali (belum diklaim)\u003c/button\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv id=\"codeArea\" class=\"hidden\"\u003e\u003cdiv class=\"code-panel\"\u003e\u003cdiv class=\"tiny\"\u003eAKSES SOAL MILIK TIM\u003c/div\u003e\u003cdiv id=\"codeOwner\" class=\"code-owner\"\u003e\u003c/div\u003e\u003cdiv id=\"codeDisplay\" class=\"code-digits\" aria-label=\"Kode empat angka\"\u003e\u2022\u2022\u2022\u2022\u003c/div\u003e\u003cp class=\"note\" id=\"codeHelp\"\u003eMasukkan kode untuk membuka pertanyaan. Tim lain tidak dapat mengklaim nomor ini.\u003c/p\u003e\u003cdiv class=\"field\" style=\"max-width:260px;margin:14px auto\"\u003e\u003clabel for=\"codeInput\"\u003eMasukkan kode 4 angka\u003c/label\u003e\u003cinput id=\"codeInput\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" maxlength=\"4\" autocomplete=\"off\" placeholder=\"0000\" style=\"text-align:center;letter-spacing:6px;font-size:23px\"\u003e\u003c/div\u003e\u003cp id=\"codeError\" class=\"note\" role=\"status\" style=\"color:#ffb5bd;min-height:20px\"\u003e\u003c/p\u003e\u003cbutton class=\"btn primary\" id=\"unlockQuestion\" style=\"width:100%\"\u003eBuka Pertanyaan\u003c/button\u003e\u003c/div\u003e\u003cbutton class=\"btn outline\" id=\"closeCode\" style=\"width:100%;margin-top:10px\"\u003eKembali ke arena (soal tetap milik tim)\u003c/button\u003e\u003c/div\u003e\n\u003cdiv id=\"answerArea\" class=\"hidden\"\u003e\u003cp class=\"locked-note\"\u003ePertanyaan sudah dibuka. Tekan \u00d7 di kanan atas untuk menutup soal dan berdiskusi. Soal ini tetap menjadi milik tim Anda, dan dapat dibuka lagi memakai kode yang sama.\u003c/p\u003e\u003cdiv class=\"controls\" style=\"justify-content:space-between;margin:12px 0\"\u003e\u003cstrong id=\"activeTeamName\"\u003e\u003c/strong\u003e\u003cspan class=\"pill\"\u003eSisa waktu jawab: \u003cb id=\"answerClock\"\u003e20\u003c/b\u003e detik\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"qcounter\"\u003e\u003cdiv id=\"answerBar\" style=\"width:100%\"\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv id=\"answerButtons\" class=\"answers\"\u003e\u003c/div\u003e\u003cp class=\"note\"\u003eJawaban terkunci setelah dipilih. Bonus kecepatan maksimal 50 poin.\u003c/p\u003e\u003c/div\u003e\n\u003cdiv id=\"answerResult\" class=\"hidden\"\u003e\u003cdiv class=\"result-box\"\u003e\u003cdiv id=\"resultTitle\" class=\"result-title\"\u003e\u003c/div\u003e\u003cp id=\"resultDetail\"\u003e\u003c/p\u003e\u003cp id=\"explanation\"\u003e\u003c/p\u003e\u003c/div\u003e\u003cbutton id=\"backBoard\" class=\"btn primary\" style=\"width:100%\"\u003e\u21aa Kembali ke Arena\u003c/button\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\n\n\u003cscript\u003e\n'use strict';\n// [Kategori, tingkat 1/2/3, pertanyaan, pilihan jawaban (4), indeks benar, penjelasan]\nconst questionBank=[\n['Getaran',1,'Apa yang dimaksud dengan satu getaran lengkap pada bandul?',['Gerak dari titik tengah ke kanan','Gerak dari satu titik ekstrem kembali ke titik ekstrem semula','Gerak dari kanan ke kiri saja','Gerak tanpa melalui titik setimbang'],1,'Satu getaran adalah gerakan bolak-balik lengkap hingga benda kembali ke posisi awal dengan arah gerak yang sama.'],\n['Getaran',1,'Simpangan terjauh dari titik keseimbangan disebut ...',['Frekuensi','Periode','Amplitudo','Cepat rambat'],2,'Amplitudo adalah simpangan maksimum terhadap posisi setimbang.'],\n['Getaran',1,'Satuan frekuensi dalam SI adalah ...',['Sekon','Hertz','Meter','Newton'],1,'Frekuensi dinyatakan dalam hertz (Hz), artinya getaran per sekon.'],\n['Getaran',1,'Simbol periode getaran adalah ...',['T','f','v','\u03bb'],0,'Periode dilambangkan T, yaitu waktu untuk satu getaran.'],\n['Gelombang',1,'Gelombang yang arah getarnya tegak lurus arah rambatnya disebut ...',['Longitudinal','Transversal','Bunyi','Stasioner'],1,'Pada gelombang transversal, arah getar tegak lurus terhadap arah rambat.'],\n['Gelombang',1,'Satuan panjang gelombang adalah ...',['Hertz','Sekon','Meter','Meter per sekon'],2,'Panjang gelombang adalah jarak satu siklus gelombang dan satuan SI-nya meter.'],\n['Gelombang',1,'Puncak dan lembah merupakan bagian dari gelombang ...',['Longitudinal','Transversal','Bunyi di udara','Tekanan'],1,'Gelombang transversal memiliki puncak dan lembah.'],\n['Gelombang',1,'Satu panjang gelombang transversal dapat diukur dari ...',['Puncak ke puncak berikutnya','Puncak ke lembah terdekat','Titik setimbang ke puncak','Dua titik acak'],0,'Jarak dari puncak ke puncak berikutnya adalah satu panjang gelombang.'],\n['Cahaya',1,'Cahaya merambat lurus pada medium ...',['Homogen','Selalu keruh','Selalu berubah','Berpori'],0,'Dalam medium homogen, cahaya merambat lurus.'],\n['Cahaya',1,'Peristiwa kembalinya cahaya setelah mengenai permukaan disebut ...',['Pembiasan','Pemantulan','Dispersi','Difraksi'],1,'Pemantulan adalah peristiwa kembalinya cahaya setelah mengenai suatu permukaan.'],\n['Cahaya',1,'Alat yang digunakan untuk menguraikan cahaya putih menjadi spektrum warna adalah ...',['Lup','Prisma','Cermin datar','Magnet'],1,'Prisma dapat menyebabkan dispersi cahaya putih menjadi spektrum warna.'],\n['Cahaya',1,'Bayangan pada cermin datar bersifat ...',['Maya, tegak, sama besar','Nyata, terbalik, diperbesar','Nyata, tegak, diperkecil','Maya, terbalik, diperbesar'],0,'Cermin datar menghasilkan bayangan maya, tegak, sama besar.'],\n['Getaran',1,'Banyaknya getaran setiap sekon disebut ...',['Periode','Amplitudo','Frekuensi','Simpangan'],2,'Frekuensi menunjukkan jumlah getaran per satuan waktu.'],\n['Gelombang',1,'Gelombang memindahkan ... dari satu tempat ke tempat lain.',['Materi secara keseluruhan','Energi','Massa sumber secara permanen','Warna benda'],1,'Gelombang merambat dengan membawa energi tanpa perpindahan bersih materi secara keseluruhan.'],\n['Getaran',2,'Bandul melakukan 20 getaran dalam 10 detik. Berapa frekuensinya?',['0,5 Hz','2 Hz','10 Hz','200 Hz'],1,'f = n/t = 20/10 = 2 Hz.'],\n['Getaran',2,'Frekuensi suatu getaran 5 Hz. Periodenya adalah ...',['5 s','2 s','0,2 s','0,5 s'],2,'T = 1/f = 1/5 = 0,2 sekon.'],\n['Getaran',2,'Dalam 3 sekon terjadi 6 getaran. Periodenya ...',['0,5 s','2 s','3 s','18 s'],0,'T = t/n = 3/6 = 0,5 sekon.'],\n['Getaran',2,'Jika frekuensi getaran meningkat menjadi dua kali semula, periodenya ...',['Ikut menjadi dua kali','Tetap','Menjadi setengah','Menjadi empat kali'],2,'Karena T = 1/f, jika frekuensi dua kali maka periode setengahnya.'],\n['Gelombang',2,'Gelombang memiliki frekuensi 4 Hz dan panjang gelombang 2 m. Cepat rambatnya ...',['2 m/s','6 m/s','8 m/s','0,5 m/s'],2,'v = f \u00d7 \u03bb = 4 \u00d7 2 = 8 m/s.'],\n['Gelombang',2,'Gelombang merambat 12 m/s dengan frekuensi 3 Hz. Panjang gelombangnya ...',['4 m','9 m','15 m','36 m'],0,'\u03bb = v/f = 12/3 = 4 m.'],\n['Gelombang',2,'Pada gelombang longitudinal terdapat ...',['Puncak dan lembah','Rapatan dan renggangan','Bayangan dan benda','Kutub utara dan selatan'],1,'Gelombang longitudinal tersusun atas rapatan dan renggangan.'],\n['Gelombang',2,'Jarak antara dua lembah berurutan adalah 80 cm. Panjang gelombangnya ...',['40 cm','80 cm','160 cm','20 cm'],1,'Dua lembah berurutan berjarak satu panjang gelombang, yaitu 80 cm.'],\n['Cahaya',2,'Jika sudut datang 35\u00b0 terhadap garis normal, sudut pantulnya ...',['55\u00b0','70\u00b0','35\u00b0','25\u00b0'],2,'Hukum pemantulan: sudut datang sama dengan sudut pantul.'],\n['Cahaya',2,'Sendok di dalam gelas air tampak bengkok akibat ...',['Pemantulan','Pembiasan','Dispersi','Penguapan'],1,'Cahaya berubah arah saat melewati air dan udara karena pembiasan.'],\n['Cahaya',2,'Cermin cembung umumnya menghasilkan bayangan ...',['Nyata dan diperbesar','Maya, tegak, diperkecil','Nyata dan terbalik','Maya, terbalik, sama besar'],1,'Cermin cembung menghasilkan bayangan maya, tegak, dan diperkecil untuk benda nyata.'],\n['Cahaya',2,'Mengapa kaca pembesar dapat membuat tulisan tampak lebih besar?',['Menggunakan cermin datar','Menggunakan lensa cembung','Memancarkan sinar sendiri','Menggunakan prisma'],1,'Lensa cembung dapat membentuk bayangan maya diperbesar apabila objek berada di dalam jarak fokus.'],\n['Getaran',2,'Sebuah benda bergetar dengan periode 0,25 s. Frekuensinya ...',['0,25 Hz','2 Hz','4 Hz','8 Hz'],2,'f = 1/T = 1/0,25 = 4 Hz.'],\n['Cahaya',2,'Pelangi terbentuk karena cahaya matahari mengalami ... di tetes air.',['Hanya pemantulan datar','Pembiasan, pemantulan internal, dan dispersi','Hanya penyerapan','Gerak melingkar'],1,'Tetes air membiaskan dan menguraikan cahaya, dengan pemantulan internal yang berperan dalam pembentukan pelangi.'],\n['Getaran',3,'Sebuah bandul bergetar 90 kali dalam 30 detik. Tentukan periode getarannya.',['3 s','1/3 s','30 s','0,03 s'],1,'f = 90/30 = 3 Hz sehingga T = 1/3 sekon.'],\n['Getaran',3,'Dua bandul di lokasi sama memiliki panjang L dan 4L (simpangan kecil). Periode bandul kedua adalah ...',['Setengah kali','Sama','Dua kali','Empat kali'],2,'Untuk simpangan kecil, T \u221d \u221aL. Jika panjang menjadi 4L, periode menjadi 2T.'],\n['Getaran',3,'Getaran A berfrekuensi 8 Hz dan B berfrekuensi 2 Hz. Perbandingan periode A : B adalah ...',['4 : 1','1 : 4','2 : 1','1 : 2'],1,'T_A/T_B = f_B/f_A = 2/8 = 1/4.'],\n['Getaran',3,'Sebuah pegas bergetar 120 kali dalam 1 menit. Berapa periode getarannya?',['0,5 s','2 s','1 s','120 s'],0,'Satu menit = 60 sekon; T = 60/120 = 0,5 sekon.'],\n['Gelombang',3,'Gelombang memiliki cepat rambat 24 m/s dan periode 0,25 s. Panjang gelombangnya ...',['96 m','6 m','24 m','0,0104 m'],1,'\u03bb = vT = 24 \u00d7 0,25 = 6 m.'],\n['Gelombang',3,'Dalam 5 sekon terbentuk 20 gelombang, dengan panjang gelombang 1,5 m. Cepat rambatnya ...',['3 m/s','6 m/s','7,5 m/s','30 m/s'],1,'f = 20/5 = 4 Hz dan v = f\u03bb = 4 \u00d7 1,5 = 6 m/s.'],\n['Gelombang',3,'Saat gelombang memasuki medium baru, frekuensinya tetap, tetapi cepat rambat menjadi setengah. Panjang gelombang ...',['Menjadi dua kali','Menjadi setengah','Tetap','Menjadi empat kali'],1,'\u03bb = v/f. Bila f tetap dan v menjadi setengah maka \u03bb juga menjadi setengah.'],\n['Gelombang',3,'Jarak 3 puncak berurutan dari puncak pertama ke ketiga adalah 10 m. Panjang gelombangnya ...',['10 m','3,3 m','5 m','20 m'],2,'Jarak dari puncak pertama ke ketiga adalah 2\u03bb, maka \u03bb = 10/2 = 5 m.'],\n['Cahaya',3,'Sinar datang membentuk sudut 20\u00b0 terhadap permukaan cermin datar. Sudut pantul terhadap garis normal ...',['20\u00b0','40\u00b0','70\u00b0','80\u00b0'],2,'Garis normal tegak lurus permukaan; sudut datang terhadap normal = 90\u00b0\u221220\u00b0 = 70\u00b0.'],\n['Cahaya',3,'Benda diletakkan 30 cm di depan cermin datar. Jarak benda ke bayangannya ...',['15 cm','30 cm','45 cm','60 cm'],3,'Bayangan 30 cm di belakang cermin; jarak benda-bayangan = 30 + 30 = 60 cm.'],\n['Cahaya',3,'Sinar dari udara ke kaca biasanya membelok ...',['Menjauhi garis normal','Mendekati garis normal','Tidak pernah membelok','Selalu dipantulkan sepenuhnya'],1,'Ketika masuk ke kaca dari udara secara miring, sinar dibiaskan mendekati garis normal.'],\n['Cahaya',3,'Sebuah benda berada di depan lensa cembung pada jarak kurang dari fokus. Bayangannya bersifat ...',['Nyata, terbalik, diperkecil','Nyata, tegak, diperbesar','Maya, tegak, diperbesar','Maya, terbalik, diperkecil'],2,'Lensa cembung membentuk bayangan maya, tegak, diperbesar bila benda berada di dalam jarak fokus.']\n];\nif(questionBank.length!==40)throw Error('Harus ada 40 soal');\nconst $=id=\u003edocument.getElementById(id);// Sebanyak 25 soal ditampilkan per pilihan materi. Varian tambahan disiapkan di bawah.\nconst extraQuestions={\nGetaran:[\n[1,'Satu getaran pegas adalah ...',['Pergerakan dari titik awal kembali ke titik awal dengan arah gerak sama','Gerak ke kanan saja','Gerak tanpa titik setimbang','Gerak satu arah'],0,'Getaran lengkap kembali ke keadaan awal dengan arah yang sama.'],\n[1,'Simpangan suatu bandul di titik setimbang adalah ...',['Maksimum','Nol','Sama dengan frekuensi','Sama dengan periode'],1,'Pada titik keseimbangan, simpangan bernilai nol.'],\n[1,'Frekuensi 1 Hz berarti ...',['1 getaran dalam 1 detik','1 getaran dalam 1 menit','1 meter per detik','1 detik untuk 10 getaran'],0,'Hertz berarti banyaknya getaran tiap detik.'],\n[1,'Besaran yang memiliki satuan sekon pada getaran adalah ...',['Frekuensi','Amplitudo','Periode','Jumlah getaran'],2,'Periode merupakan waktu per satu getaran.'],\n[1,'Amplitudo getaran dinyatakan dalam satuan SI ...',['Meter','Hertz','Sekon','Newton per meter'],0,'Amplitudo adalah panjang simpangan maksimum.'],\n[1,'Peristiwa berulang di sekitar titik keseimbangan disebut ...',['Pemantulan','Getaran','Pembiasan','Dispersi'],1,'Getaran adalah gerak bolak-balik secara periodik.'],\n[1,'Saat bandul mencapai simpangan terjauh, bandul berada pada ...',['Titik setimbang','Titik ekstrem','Titik rambat','Titik fokus'],1,'Titik ekstrem adalah posisi simpangan maksimum.'],\n[1,'Hubungan periode T dan frekuensi f adalah ...',['T=f','T=1/f','T=f\u00b2','T=2f'],1,'Periode berbanding terbalik dengan frekuensi.'],\n[2,'Bandul bergetar 12 kali dalam 6 sekon. Frekuensinya ...',['2 Hz','6 Hz','12 Hz','0,5 Hz'],0,'f=12/6=2 Hz.'],\n[2,'Sebuah pegas bergetar 8 kali dalam 4 sekon. Periodenya ...',['2 s','0,5 s','4 s','8 s'],1,'T=t/n=4/8=0,5 s.'],\n[2,'Frekuensi 10 Hz memiliki periode ...',['10 s','1 s','0,1 s','0,01 s'],2,'T=1/10=0,1 s.'],\n[2,'Waktu 15 s untuk 5 getaran berarti periode ...',['3 s','5 s','10 s','75 s'],0,'T=15/5=3 s.'],\n[2,'Bandul melakukan 30 getaran dengan frekuensi 3 Hz. Waktu yang diperlukan ...',['10 s','30 s','90 s','3 s'],0,'t=n/f=30/3=10 s.'],\n[2,'Getaran dengan periode 0,25 s mempunyai frekuensi ...',['0,25 Hz','2 Hz','4 Hz','25 Hz'],2,'f=1/0,25=4 Hz.'],\n[2,'Pegas bergetar 25 kali dalam 5 s. Frekuensinya ...',['125 Hz','5 Hz','0,2 Hz','20 Hz'],1,'f=25/5=5 Hz.'],\n[2,'Jika frekuensi naik dua kali lipat, periode menjadi ...',['Dua kali','Setengah','Tetap','Empat kali'],1,'T=1/f, sehingga periode berkurang setengah.'],\n[2,'Frekuensi 0,5 Hz berarti periode ...',['0,5 s','1 s','2 s','5 s'],2,'T=1/0,5=2 s.'],\n[3,'Dalam 2 menit terjadi 240 getaran. Frekuensinya ...',['1 Hz','2 Hz','4 Hz','120 Hz'],1,'2 menit=120 s; f=240/120=2 Hz.'],\n[3,'Getaran berperiode 0,04 s memiliki frekuensi ...',['4 Hz','25 Hz','40 Hz','0,04 Hz'],1,'f=1/0,04=25 Hz.'],\n[3,'Sebuah bandul melakukan 45 getaran dalam 15 s. Untuk 90 getaran dibutuhkan ...',['15 s','30 s','45 s','90 s'],1,'Frekuensi=3 Hz; waktu=90/3=30 s.'],\n[3,'Frekuensi naik dari 4 Hz ke 8 Hz. Perubahan periode ...',['0,25 s menjadi 0,125 s','0,125 s menjadi 0,25 s','4 s menjadi 8 s','Tetap 0,25 s'],0,'T mula-mula=1/4; T akhir=1/8.'],\n[3,'Bandul melakukan 75 getaran dalam 25 s. Waktu 1 getarannya ...',['3 s','0,33 s','25 s','0,03 s'],1,'T=t/n=25/75\u22480,33 s.'],\n[3,'Jika satu getaran memerlukan 0,2 detik, jumlah getaran selama 1 menit adalah ...',['12','60','300','120'],2,'n=t/T=60/0,2=300 getaran.'],\n[3,'Sebuah alat bergetar pada 50 Hz selama 8 sekon. Jumlah getaran ...',['58','400','6,25','250'],1,'n=f\u00d7t=50\u00d78=400 getaran.'],\n[3,'Sebuah benda bergetar 360 kali dalam 3 menit. Periodenya ...',['0,5 s','2 s','3 s','120 s'],0,'3 menit=180 s; T=180/360=0,5 s.'],\n[3,'Periode A = 0,1 s dan B = 0,2 s. Perbandingan frekuensi A:B adalah ...',['1:2','2:1','1:1','4:1'],1,'fA=10 Hz dan fB=5 Hz, jadi 2:1.']\n],\nGelombang:[\n[1,'Gelombang longitudinal memiliki arah getar ...',['Sejajar arah rambat','Tegak lurus arah rambat','Selalu melingkar','Tidak bergetar'],0,'Gelombang longitudinal bergetar sejajar arah rambat.'],\n[1,'Rapatan dan renggangan terdapat pada gelombang ...',['Transversal','Longitudinal','Cahaya','Permukaan saja'],1,'Gelombang longitudinal memiliki rapatan dan renggangan.'],\n[1,'Contoh gelombang mekanik adalah ...',['Cahaya tampak','Gelombang tali','Gelombang radio','Sinar X'],1,'Gelombang tali memerlukan medium.'],\n[1,'Gelombang cahaya tergolong gelombang ...',['Mekanik','Elektromagnetik','Bunyi','Pada pegas'],1,'Cahaya tidak memerlukan medium untuk merambat.'],\n[1,'Jarak antara dua lembah berurutan disebut ...',['Amplitudo','Periode','Panjang gelombang','Frekuensi'],2,'Dua lembah berturut-turut berjarak satu panjang gelombang.'],\n[1,'Titik tertinggi gelombang transversal disebut ...',['Lembah','Puncak','Rapatan','Sumber'],1,'Puncak adalah titik maksimum di atas titik keseimbangan.'],\n[1,'Satuan cepat rambat gelombang adalah ...',['Hertz','Sekon','Meter per sekon','Newton'],2,'Cepat rambat memiliki satuan m/s.'],\n[1,'Simbol panjang gelombang adalah ...',['\u03bb','f','T','n'],0,'Lambda (\u03bb) menyatakan panjang gelombang.'],\n[2,'Gelombang memiliki f=5 Hz dan \u03bb=2 m. Cepat rambatnya ...',['2,5 m/s','10 m/s','7 m/s','0,4 m/s'],1,'v=f\u03bb=5\u00d72=10 m/s.'],\n[2,'Gelombang dengan v=12 m/s dan f=3 Hz memiliki \u03bb ...',['4 m','36 m','9 m','0,25 m'],0,'\u03bb=v/f=12/3=4 m.'],\n[2,'Frekuensi gelombang 8 Hz. Periodenya ...',['8 s','0,125 s','0,8 s','1,25 s'],1,'T=1/8=0,125 s.'],\n[2,'Jika 20 gelombang melewati suatu titik dalam 5 s, frekuensi ...',['4 Hz','0,25 Hz','25 Hz','100 Hz'],0,'f=20/5=4 Hz.'],\n[2,'Jarak dua puncak berurutan 0,5 m, maka panjang gelombang ...',['1 m','0,25 m','0,5 m','2 m'],2,'Jarak antarpuncak berturutan adalah \u03bb.'],\n[2,'Gelombang berperiode 2 s dan \u03bb=6 m. Cepat rambat ...',['3 m/s','12 m/s','8 m/s','0,33 m/s'],0,'v=\u03bb/T=6/2=3 m/s.'],\n[2,'Dalam 4 detik gelombang merambat 20 m. Cepat rambat rata-ratanya ...',['80 m/s','5 m/s','16 m/s','0,2 m/s'],1,'v=s/t=20/4=5 m/s.'],\n[2,'Ketika frekuensi naik dengan cepat rambat tetap, panjang gelombang ...',['Bertambah','Berkurang','Tetap','Menjadi nol'],1,'\u03bb=v/f, berbanding terbalik dengan f.'],\n[2,'Suatu gelombang memiliki f=2 Hz dan v=6 m/s, panjang gelombangnya ...',['12 m','4 m','3 m','0,33 m'],2,'\u03bb=v/f=6/2=3 m.'],\n[3,'Gelombang melewati 60 m dalam 5 s dan f=4 Hz. Panjang gelombang ...',['3 m','12 m','15 m','0,3 m'],0,'v=60/5=12 m/s; \u03bb=12/4=3 m.'],\n[3,'Frekuensi 25 Hz, cepat rambat 100 m/s. Dalam 2 s jumlah gelombang ...',['25','50','100','200'],1,'n=f\u00d7t=25\u00d72=50.'],\n[3,'Panjang gelombang 0,8 m dan periode 0,2 s. Cepat rambat ...',['0,16 m/s','4 m/s','1 m/s','8 m/s'],1,'v=\u03bb/T=0,8/0,2=4 m/s.'],\n[3,'Kecepatan gelombang 15 m/s, panjang gelombang 0,75 m. Frekuensi ...',['20 Hz','11,25 Hz','0,05 Hz','15,75 Hz'],0,'f=v/\u03bb=15/0,75=20 Hz.'],\n[3,'Gelombang frekuensi 10 Hz merambat dengan 30 m/s. Jarak ditempuh selama 0,5 s ...',['3 m','5 m','15 m','30 m'],2,'s=v\u00d7t=30\u00d70,5=15 m.'],\n[3,'Saat v tetap, f naik dari 5 Hz menjadi 10 Hz. \u03bb berubah dari 4 m menjadi ...',['8 m','4 m','2 m','1 m'],2,'v=5\u00d74=20 m/s; \u03bb baru=20/10=2 m.'],\n[3,'Gelombang panjang 3 m dan frekuensi 4 Hz berjalan 5 s. Jarak tempuh ...',['12 m','20 m','60 m','15 m'],2,'v=3\u00d74=12 m/s; s=12\u00d75=60 m.'],\n[3,'Jika 8 gelombang menempati panjang 24 meter, panjang satu gelombang ...',['3 m','8 m','16 m','192 m'],0,'\u03bb=24/8=3 m.'],\n[3,'Gelombang f=2 Hz dan \u03bb=1,5 m. Perjalanan 12 m memerlukan ...',['2 s','4 s','6 s','8 s'],1,'v=3 m/s; t=12/3=4 s.'],\n[3,'Periode 0,05 s dan panjang gelombang 2 m. Cepat rambat ...',['0,1 m/s','10 m/s','40 m/s','100 m/s'],2,'v=\u03bb/T=2/0,05=40 m/s.']\n],\nCahaya:[\n[1,'Benda bening memungkinkan cahaya ...',['Lewat','Selalu dipantulkan seluruhnya','Hilang','Menjadi bunyi'],0,'Benda transparan meneruskan sebagian besar cahaya.'],\n[1,'Cermin yang memiliki permukaan pemantul datar adalah ...',['Cermin cembung','Cermin cekung','Cermin datar','Lensa cekung'],2,'Cermin datar memiliki permukaan rata.'],\n[1,'Cermin cembung menghasilkan bayangan yang umumnya ...',['Maya tegak diperkecil','Nyata terbalik diperbesar','Nyata tegak sama besar','Maya terbalik'],0,'Cermin cembung menghasilkan bayangan maya, tegak, diperkecil.'],\n[1,'Cahaya putih yang terurai menjadi banyak warna mengalami ...',['Pemantulan','Dispersi','Difusi','Getaran'],1,'Dispersi memisahkan cahaya putih menjadi spektrum warna.'],\n[1,'Alat yang menggunakan lensa cembung untuk memperbesar objek dekat ialah ...',['Lup','Cermin datar','Prisma','Magnet'],0,'Lup menggunakan lensa cembung.'],\n[1,'Garis tegak lurus permukaan pada titik datang disebut ...',['Garis normal','Sinar bias','Sumbu utama','Bayangan'],0,'Garis normal membantu mengukur sudut datang dan pantul.'],\n[1,'Pada pemantulan, sudut datang ... sudut pantul.',['Lebih kecil selalu','Sama dengan','Selalu dua kali','Tidak berhubungan'],1,'Hukum pemantulan: sudut datang sama dengan sudut pantul.'],\n[1,'Perubahan arah cahaya ketika melintasi dua medium berbeda disebut ...',['Pembiasan','Getaran','Periode','Resonansi'],0,'Pembiasan adalah pembelokan cahaya akibat perubahan cepat rambat.'],\n[2,'Sudut datang cahaya 35\u00b0. Sudut pantul ...',['55\u00b0','70\u00b0','35\u00b0','17,5\u00b0'],2,'Sudut datang sama dengan sudut pantul.'],\n[2,'Jika sudut antara sinar datang dan garis normal 20\u00b0, sudut pantul ...',['20\u00b0','40\u00b0','70\u00b0','90\u00b0'],0,'Sudut pantul sama dengan sudut datang terhadap normal.'],\n[2,'Bayangan pada cermin datar terletak ...',['Di depan cermin saja','Di belakang cermin sejauh jarak benda','Pada permukaan saja','Tidak terlihat'],1,'Jarak bayangan di belakang cermin sama dengan jarak benda di depan.'],\n[2,'Benda 2 m di depan cermin datar. Jarak benda ke bayangannya ...',['1 m','2 m','4 m','8 m'],2,'Jarak benda-bayangan = 2\u00d72=4 m.'],\n[2,'Kaca pembesar menggunakan lensa ...',['Cembung','Cekung','Datar tanpa kelengkungan','Prisma saja'],0,'Lup memakai lensa cembung.'],\n[2,'Bayangan maya pada cermin datar berarti ...',['Bisa ditangkap layar','Tidak bisa ditangkap layar','Pasti terbalik','Selalu diperkecil'],1,'Bayangan maya tidak dapat ditangkap pada layar.'],\n[2,'Saat cahaya dari udara masuk ke kaca secara miring, arah sinar umumnya ...',['Mendekati normal','Menjauhi normal','Tidak dapat melewati kaca','Kembali seluruhnya'],0,'Cahaya dari udara ke kaca umumnya dibiaskan mendekati normal.'],\n[2,'Sinar datang tepat pada garis normal cermin datar. Sudut datangnya ...',['0\u00b0','30\u00b0','45\u00b0','90\u00b0'],0,'Sudut datang diukur dari garis normal; pada garis normal nilainya 0\u00b0.'],\n[2,'Sinar cahaya datang pada cermin datar membentuk sudut 60\u00b0 dengan permukaan. Sudut datang ...',['60\u00b0','30\u00b0','90\u00b0','120\u00b0'],1,'Sudut terhadap normal =90\u00b0\u221260\u00b0=30\u00b0.'],\n[3,'Dua cermin datar saling berhadapan sejajar. Bayangan yang dapat terbentuk secara ideal ...',['Satu','Dua','Tak hingga','Tidak ada'],2,'Secara ideal, dua cermin sejajar menghasilkan bayangan berulang tak hingga.'],\n[3,'Sinar membentuk sudut 25\u00b0 dengan permukaan cermin. Sudut pantul terhadap normal ...',['25\u00b0','50\u00b0','65\u00b0','75\u00b0'],2,'Sudut datang terhadap normal 90\u00b0\u221225\u00b0=65\u00b0.'],\n[3,'Benda diletakkan 1,5 m di depan cermin datar. Jarak bayangan ke cermin ...',['0,75 m','1,5 m','3 m','6 m'],1,'Jarak bayangan sama dengan jarak benda ke cermin.'],\n[3,'Sudut antara sinar datang dan sinar pantul pada cermin datar 80\u00b0. Besar sudut datang ...',['20\u00b0','40\u00b0','80\u00b0','160\u00b0'],1,'Sudut antarsinar =2\u00d7sudut datang, maka 40\u00b0.'],\n[3,'Sinar datang membentuk sudut 30\u00b0 terhadap garis normal. Sudut antara sinar datang dan sinar pantul ...',['30\u00b0','45\u00b0','60\u00b0','90\u00b0'],2,'Sudut antar sinar datang dan pantul adalah 2\u00d730\u00b0=60\u00b0.'],\n[3,'Bayangan benda berjarak 4 m dari benda di cermin datar. Jarak benda ke cermin ...',['1 m','2 m','4 m','8 m'],1,'Jarak benda dan bayangan =2\u00d7jarak benda ke cermin.'],\n[3,'Pada cermin datar, benda digeser 1 m menjauh dari cermin. Jarak antara benda dan bayangannya bertambah ...',['0,5 m','1 m','2 m','4 m'],2,'Keduanya menjauh 1 m relatif ke cermin, total jarak bertambah 2 m.'],\n[3,'Cahaya merah melewati prisma. Apakah prisma menguraikannya menjadi spektrum pelangi?',['Ya, selalu','Tidak, cahaya merah monokromatik tidak terurai menjadi pelangi','Hanya pada malam hari','Menjadi suara'],1,'Cahaya monokromatik tidak terurai menjadi berbagai warna seperti cahaya putih.'],\n[3,'Sinar datang membentuk sudut 75\u00b0 terhadap permukaan cermin. Sudut pantul terhadap normal ...',['75\u00b0','15\u00b0','30\u00b0','150\u00b0'],1,'Sudut terhadap normal=90\u00b0\u221275\u00b0=15\u00b0.'],\n[3,'Benda berada 3 m di depan cermin datar, lalu maju 1 m mendekati cermin. Jarak benda dengan bayangan kini ...',['2 m','4 m','6 m','8 m'],1,'Jarak benda setelah maju=2 m, sehingga jarak benda ke bayangan=4 m.']\n]};\nconst bankBySubject={};\nfor(const subject of ['Getaran','Gelombang','Cahaya']){\n bankBySubject[subject]=[...questionBank.filter(q=\u003eq[0]===subject),...extraQuestions[subject].map(q=\u003e[subject,...q])].slice(0,25);\n}\nlet activeBank=questionBank;\nconst colors=['#70dbff','#fece71','#bc99ff','#8ef0bd','#ff92aa','#8baaff','#f6bd80','#f1a1fa'];\nlet state=null,chosen=null,pendingCode=null,answerInterval=null,matchInterval=null,questionTime=20,lastTime=0,audio=null,sound=false;\nconst battleMusic=$('battleMusic');\nlet musicEnabled=true;\nsound=musicEnabled;\nbattleMusic.volume=.25;\nfunction updateMusicButton(){ if(window.parent!==window)window.parent.postMessage({type:'SAINSLAB_BATTLE_SOUND_STATE',enabled:musicEnabled},'*'); }\nfunction playMusic(){if(!musicEnabled||state?.paused||state?.ended)return;const promise=battleMusic.play();if(promise\u0026\u0026promise.catch)promise.catch(()=\u003e{});}\nfunction pauseMusic(){battleMusic.pause();}\nfunction toggleBattleSound(){musicEnabled=!musicEnabled;sound=musicEnabled;updateMusicButton();if(musicEnabled){playMusic();}else pauseMusic();}\nupdateMusicButton();\nfunction beep(freq=550,duration=.12){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.06,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.start();o.stop(audio.currentTime+duration)}catch(e){}}\nfunction escapeHtml(s){return String(s).replace(/[\u0026\u003c\u003e\"']/g,c=\u003e({'\u0026':'\u0026amp;','\u003c':'\u0026lt;','\u003e':'\u0026gt;','\"':'\u0026quot;',\"'\":'\u0026#39;'}[c]))}\nfunction renderTeamInputs(){let n=+$('teamCount').value;let old=Array.from($('teamInputs').querySelectorAll('input')).map(x=\u003ex.value);$('teamInputs').innerHTML=Array.from({length:n},(_,i)=\u003e`\u003cinput id=\"team${i}\" maxlength=\"26\" aria-label=\"Nama tim ${i+1}\" value=\"${escapeHtml(old[i]||'Tim '+(i+1))}\"\u003e`).join('')}\n$('teamCount').addEventListener('change',renderTeamInputs);renderTeamInputs();\nfunction formatTime(s){s=Math.max(0,Math.ceil(s));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}\nfunction ranks(){return state.teams.map((t,i)=\u003e({...t,idx:i})).sort((a,b)=\u003eb.score-a.score||b.correct-a.correct||a.idx-b.idx)}\nfunction setScreens(which){for(const id of ['setup','game','endScreen'])$(id).classList.toggle('hidden',id!==which);$('clockBox').classList.toggle('hidden',which!=='game'||!state||state.duration===0)}\nfunction startMatch(){const names=Array.from($('teamInputs').querySelectorAll('input')).map((x,i)=\u003ex.value.trim()||`Tim ${i+1}`);const subject=$('subjectSelect').value;activeBank=bankBySubject[subject];if(activeBank.length!==25){alert('Jumlah soal materi '+subject+' belum 25.');return}state={subject,teams:names.map((name,i)=\u003e({name,score:0,correct:0,attempts:0,color:colors[i]})),duration:+$('duration').value,seconds:+$('duration').value,answers:{},claims:{},active:false,paused:false,ended:false,history:[],startTime:Date.now()};chosen=null;setScreens('game');render();playMusic();lastTime=Date.now();clearInterval(matchInterval);matchInterval=setInterval(tick,200);save();beep(600,.2)}\nfunction tick(){if(!state||state.ended)return;let now=Date.now(),elapsed=(now-lastTime)/1000;lastTime=now;if(state.paused)return;if(state.duration\u003e0){state.seconds=Math.max(0,state.seconds-elapsed);$('clock').textContent=formatTime(state.seconds);if(state.seconds\u003c=0){if(chosen!==null\u0026\u0026state.active)submitAnswer(-1,true);finishMatch();return}}if(state.active){questionTime=Math.max(0,questionTime-elapsed);$('answerClock').textContent=Math.ceil(questionTime);$('answerBar').style.width=(questionTime/20*100)+'%';if(chosen!==null\u0026\u0026state.claims[chosen])state.claims[chosen].remaining=questionTime;if(questionTime\u003c=0)submitAnswer(-1,true)}}\nfunction render(){if(!state)return;let sorted=ranks();$('scores').innerHTML=sorted.map((t,i)=\u003e`\u003cdiv class=\"team-score\" style=\"--team-color:${t.color}\"\u003e\u003cdiv class=\"ranklabel\"\u003eRANK ${i+1}\u003c/div\u003e\u003cdiv class=\"team-name\"\u003e${escapeHtml(t.name)}\u003c/div\u003e\u003cdiv class=\"points\"\u003e${t.score} \u003csmall\u003ePTS\u003c/small\u003e\u003c/div\u003e\u003c/div\u003e`).join('');let count=Object.keys(state.answers).length,claimedCount=Object.keys(state.claims||{}).length;$('roundStatus').textContent=`${count} dijawab \u2022 ${claimedCount-count} menunggu kode \u2022 Materi ${state.subject}`;$('progressLabel').textContent=`${count}/25 soal terselesaikan`;$('progressFill').style.width=count/25*100+'%';$('clock').textContent=state.duration?formatTime(state.seconds):'\u221e';$('pauseBtn').textContent=state.paused?'\u25b6 Lanjut':'Jeda';$('banner').classList.toggle('hidden',!state.paused);$('banner').textContent=state.paused?'Pertandingan dijeda. Tekan Lanjut untuk melanjutkan.':'';$('board').innerHTML=activeBank.map((q,i)=\u003e{let a=state.answers[i],claim=(state.claims||{})[i],pts=q[1]*100,css=['easy','medium','hard'][q[1]-1];return `\u003cbutton type=\"button\" class=\"tile ${css} ${a?'claimed':''} ${a\u0026\u0026!a.correct?'wrong':''} ${claim\u0026\u0026!a?'reserved':''}\" data-i=\"${i}\" ${a||state.paused?'disabled':''} aria-label=\"Soal ${i+1}, ${pts} poin${a?', sudah dijawab':claim?', diklaim '+escapeHtml(state.teams[claim.team].name):''}\"\u003e\u003cspan class=\"number\"\u003e${a?(a.correct?'\u2713':'\u2715')+' ':''}#${String(i+1).padStart(2,'0')}\u003c/span\u003e\u003cspan class=\"pts\"\u003e${a?(a.correct?'+'+a.points+' PTS':'0 PTS'):pts+' PTS'}\u003c/span\u003e${a?`\u003cspan class=\"owner\"\u003e${escapeHtml(state.teams[a.team].name)}\u003c/span\u003e`:claim?`\u003cspan class=\"owner\" title=\"${escapeHtml(state.teams[claim.team].name)}\"\u003eMilik ${escapeHtml(state.teams[claim.team].name)}\u003c/span\u003e`:''}\u003c/button\u003e`}).join('');$('board').querySelectorAll('.tile:not(:disabled)').forEach(el=\u003eel.onclick=()=\u003eopenQuestion(+el.dataset.i));}\nfunction hideStages(){for(const id of ['teamPickArea','codeArea','answerArea','answerResult'])$(id).classList.add('hidden')}\nfunction openQuestion(i){if(!state||state.ended||state.paused||state.answers[i]||chosen!==null)return;chosen=i;state.active=false;let q=activeBank[i],claim=state.claims[i];$('questionLabel').textContent=`SOAL #${String(i+1).padStart(2,'0')} \u00b7 ${state.subject.toUpperCase()} \u00b7 ${['','MUDAH','SEDANG','SULIT'][q[1]]}`;$('pointLabel').textContent=`${q[1]*100} PTS`;$('questionTitle').textContent='Pertanyaan terkunci';hideStages();if(!claim){pendingCode=String(Math.floor(1000+Math.random()*9000));$('previewCode').textContent=pendingCode;$('answerTeam').innerHTML='\u003coption value=\"\" selected disabled\u003e\u2014 Pilih Tim \u2014\u003c/option\u003e'+state.teams.map((t,j)=\u003e`\u003coption value=\"${j}\"\u003e${escapeHtml(t.name)}\u003c/option\u003e`).join('');$('teamPickArea').classList.remove('hidden')}else {pendingCode=null;showCodeStage(false)}$('questionOverlay').classList.remove('hidden');beep(480)}\nfunction cancelQuestion(){if(chosen===null)return;if(state?.active\u0026\u0026state.claims[chosen]){state.claims[chosen].remaining=questionTime;state.active=false;save()}pendingCode=null;chosen=null;$('questionOverlay').classList.add('hidden');render()}\nfunction showCodeStage(reveal=false){if(chosen===null)return;const claim=state.claims[chosen];hideStages();$('questionTitle').textContent='Kode akses pertanyaan';$('codeOwner').textContent='Pemilik soal: '+state.teams[claim.team].name;$('codeDisplay').textContent=reveal?claim.code:'\u2022\u2022\u2022\u2022';$('codeHelp').textContent=reveal?'Nomor telah dikunci untuk tim ini. Catat kode sebelum menutup. Tim dapat membuka pertanyaannya, lalu kembali ke arena untuk berdiskusi.':'Nomor sudah dimiliki tim ini. Masukkan kode yang diperoleh saat klaim untuk membuka atau melanjutkan pertanyaan.';$('codeInput').value='';$('codeError').textContent='';$('codeArea').classList.remove('hidden')}\nfunction beginAnswer(){if(chosen===null||state.paused||state.claims[chosen])return;const selected=$('answerTeam').value;if(selected==='')return;const team=Number(selected);if(!Number.isInteger(team)||!state.teams[team])return;state.claims[chosen]={team,code:pendingCode||String(Math.floor(1000+Math.random()*9000)),remaining:20};pendingCode=null;showCodeStage(true);render();save();beep(720,.15)}\nfunction unlockQuestion(){if(chosen===null||!state||state.paused)return;const claim=state.claims[chosen];if(!claim||state.answers[chosen])return;const typed=$('codeInput').value.trim();if(typed!==claim.code){$('codeError').textContent='Kode salah. Masukkan kode milik tim yang sudah mengklaim soal ini.';beep(280,.15);return}state.currentTeam=claim.team;state.active=true;questionTime=typeof claim.remaining==='number'?claim.remaining:20;let q=activeBank[chosen];$('questionTitle').textContent=q[2];$('activeTeamName').textContent=state.teams[state.currentTeam].name+' menjawab';$('answerClock').textContent=String(Math.ceil(questionTime));$('answerBar').style.width=(questionTime/20*100)+'%';$('answerButtons').innerHTML=q[3].map((a,i)=\u003e`\u003cbutton class=\"answer\" data-choice=\"${i}\"\u003e\u003cb\u003e${'ABCD'[i]}.\u003c/b\u003e ${escapeHtml(a)}\u003c/button\u003e`).join('');$('answerButtons').querySelectorAll('button').forEach(el=\u003eel.onclick=()=\u003esubmitAnswer(+el.dataset.choice,false));hideStages();$('answerArea').classList.remove('hidden');beep(800,.08)}\nfunction submitAnswer(choice,timeout=false){if(!state?.active||chosen===null)return;state.active=false;let q=activeBank[chosen],correct=choice===q[4],base=q[1]*100,bonus=correct?Math.min(50,Math.max(0,Math.ceil(questionTime/20*50))):0,pts=correct?base+bonus:0,t=state.teams[state.currentTeam];t.score+=pts;t.attempts++;if(correct)t.correct++;state.answers[chosen]={team:state.currentTeam,correct,points:pts,choice,timeLeft:questionTime};state.history.push({question:chosen+1,subject:q[0],team:t.name,answer:choice\u003c0?'Tidak menjawab':q[3][choice],correct,points:pts});hideStages();$('answerResult').classList.remove('hidden');$('resultTitle').textContent=correct?'JAWABAN BENAR!':timeout?'WAKTU HABIS':'BELUM TEPAT';$('resultTitle').style.color=correct?'#80f6b7':'#ffabb4';$('resultDetail').textContent=`${t.name} mendapatkan ${pts} poin${correct?' ('+base+' poin soal + '+bonus+' bonus kecepatan)':''}. Jawaban benar: ${'ABCD'[q[4]]}. ${q[3][q[4]]}`;$('explanation').textContent='Pembahasan: '+q[5];beep(correct?1000:250,.25);render();save()}\nfunction closeAnswer(){chosen=null;$('questionOverlay').classList.add('hidden');if(Object.keys(state.answers).length===25){finishMatch();return}render()}\nfunction finishMatch(){if(!state||state.ended)return;state.ended=true;state.active=false;clearInterval(matchInterval);chosen=null;$('questionOverlay').classList.add('hidden');setScreens('endScreen');pauseMusic();let sorted=ranks();const podiumData=[sorted[1],sorted[0],sorted[2]];$('podium').innerHTML=podiumData.map((t,i)=\u003et?`\u003cdiv class=\"podium-item ${i===1?'first':i===2?'third':''}\"\u003e\u003cdiv class=\"medal\"\u003e${[2,1,3][i]}\u003c/div\u003e\u003csmall\u003eJUARA ${[2,1,3][i]}\u003c/small\u003e\u003cb\u003e${escapeHtml(t.name)}\u003c/b\u003e\u003cstrong\u003e${t.score} PTS\u003c/strong\u003e\u003c/div\u003e`:'\u003cdiv\u003e\u003c/div\u003e').join('');$('finishList').innerHTML=sorted.map((t,i)=\u003e`\u003cdiv class=\"finish-row\"\u003e\u003cb\u003e#${i+1} ${escapeHtml(t.name)}\u003c/b\u003e\u003cspan\u003e${t.score} PTS \u00b7 ${t.correct}/${t.attempts} benar\u003c/span\u003e\u003c/div\u003e`).join('');$('stats').textContent=`Materi: ${state.subject} \u2022 Soal dimainkan: ${Object.keys(state.answers).length}/25 \u2022 Jawaban benar: ${state.history.filter(h=\u003eh.correct).length} \u2022 Waktu: ${state.duration?formatTime(state.duration-state.seconds):'Tanpa batas'}. Nilai pemahaman ditinjau dari jawaban benar, sedangkan skor kompetisi menambahkan bonus kecepatan.`;save();beep(850,.3)}\nfunction togglePause(){if(!state||state.ended||chosen!==null)return;state.paused=!state.paused;lastTime=Date.now();if(state.paused)pauseMusic();else playMusic();render()}\nfunction restart(){if(!confirm('Mulai pertandingan baru? Skor dan jawaban pertandingan saat ini akan direset.'))return;clearInterval(matchInterval);pauseMusic();battleMusic.currentTime=0;chosen=null;state=null;localStorage.removeItem('sainslabBattleGroup_v3_25');$('questionOverlay').classList.add('hidden');setScreens('setup')}\nfunction csvExport(){if(!state)return;let lines=[['Jenis','Nomor/Peringkat','Tim','Materi','Jawaban','Benar','Poin'],...ranks().map((t,i)=\u003e['Klasemen',i+1,t.name,'',`${t.correct}/${t.attempts}`,'',t.score]),...state.history.map(h=\u003e['Jawaban',h.question,h.team,h.subject,h.answer,h.correct?'Ya':'Tidak',h.points])];let csv='\\ufeff'+lines.map(row=\u003erow.map(v=\u003e'\"'+String(v??'').replace(/\"/g,'\"\"')+'\"').join(',')).join('\\r\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Rekap_SAINSLAB_Battle_Quiz_'+state.subject+'.csv';document.body.appendChild(a);a.click();setTimeout(()=\u003e{URL.revokeObjectURL(a.href);a.remove()},200)}\nfunction save(){try{if(state)localStorage.setItem('sainslabBattleGroup_v3_25',JSON.stringify(state))}catch(e){}}\n// Pemulihan pertandingan men-jeda waktu supaya tidak habis ketika tab ditutup.\nfunction restore(){try{const s=JSON.parse(localStorage.getItem('sainslabBattleGroup_v3_25'));if(s\u0026\u0026Array.isArray(s.teams)\u0026\u0026s.teams.length\u003e=2\u0026\u0026s.answers\u0026\u0026typeof s.seconds==='number'){state=s;state.claims=state.claims||{};state.subject=state.subject||'Getaran';activeBank=bankBySubject[state.subject]||bankBySubject.Getaran;state.active=false;state.paused=true;chosen=null;if(state.ended){finishMatchRestore()}else{setScreens('game');render();lastTime=Date.now();clearInterval(matchInterval);matchInterval=setInterval(tick,200)}return}}catch(e){}}\nfunction finishMatchRestore(){state.ended=false;finishMatch()}\n$('startBtn').onclick=startMatch;$('cancelQuestion').onclick=cancelQuestion;$('answerTeam').onchange=beginAnswer;$('closeModalX').onclick=()=\u003e{if(chosen!==null\u0026\u0026state?.answers[chosen])closeAnswer();else cancelQuestion()};$('unlockQuestion').onclick=unlockQuestion;$('closeCode').onclick=cancelQuestion;$('codeInput').addEventListener('keydown',e=\u003e{if(e.key==='Enter')unlockQuestion()});$('backBoard').onclick=closeAnswer;$('pauseBtn').onclick=togglePause;$('finishBtn').onclick=()=\u003e{if(confirm('Akhiri Battle Quiz sekarang dan tampilkan podium?'))finishMatch()};$('resetBtn').onclick=restart;$('restartBtn').onclick=restart;$('exportBtn').onclick=csvExport;document.addEventListener('visibilitychange',()=\u003e{if(document.hidden\u0026\u0026state\u0026\u0026!state.ended){pauseMusic();state.paused=true;if(state.active){if(chosen!==null\u0026\u0026state.claims[chosen])state.claims[chosen].remaining=questionTime;state.active=false;chosen=null;$('questionOverlay').classList.add('hidden')}save();render()}lastTime=Date.now()});restore();\n\n// Jeda pertandingan ketika siswa/guru meninggalkan halaman game di SainsLab.\nwindow.addEventListener('message',function(event){\n if(event.source!==window.parent||!event.data)return;\n if(event.data.type==='SAINSLAB_BATTLE_SOUND_TOGGLE'){toggleBattleSound();return;}\n if(event.data.type==='SAINSLAB_BATTLE_SOUND_REQUEST'){updateMusicButton();return;}\n if(event.data.type!=='SAINSLAB_BATTLE_PAUSE')return;\n if(state\u0026\u0026!state.ended){state.paused=true;save();render();}\n pauseMusic();\n});\n\u003c/script\u003e\u003c/body\u003e\u003c/html\u003e\n"</script>
+<script src="./js/06-g2c-simulasi-lkpd-script.js" id="g2c-simulasi-lkpd-script"></script>
+<dialog id="sainsTeacherProfileDialog" aria-labelledby="sainsTeacherProfileTitle"><form id="sainsTeacherProfileForm"><h2 id="sainsTeacherProfileTitle">Edit Profil Guru</h2><label for="sainsTeacherName">Nama guru</label><input id="sainsTeacherName" type="text" minlength="2" maxlength="100" required><label for="sainsTeacherSchool">Nama sekolah</label><input id="sainsTeacherSchool" type="text" minlength="2" maxlength="150" required><label for="sainsTeacherPhoto">Ganti foto profil (opsional)</label><input id="sainsTeacherPhoto" type="file" accept="image/*"><div id="sainsTeacherProfileStatus" role="status"></div><div class="stp-actions"><button type="button" id="sainsTeacherProfileCancel">Batal</button><button type="submit" id="sainsTeacherProfileSave">Simpan</button></div></form></dialog>
+<script src="./js/07-sainsThemeScript.js" id="sainsThemeScript"></script>
+<dialog id="g2cRestoredQuizDialog" aria-label="Detail hasil kuis"></dialog>
+<script src="./js/08-g2cLearningPathScript.js" id="g2cLearningPathScript"></script>
+<script src="./js/09-g2cRestoreQuizCallbacks.js" id="g2cRestoreQuizCallbacks"></script>
+<link rel="stylesheet" href="./css/22.css"><script src="./js/10.js"></script><div id="qeCountdown" hidden role="status"></div><script src="./js/11.js"></script>
+<link rel="stylesheet" href="./css/23.css"><script src="./js/12.js"></script>
+<link rel="stylesheet" href="./css/24.css"><link rel="stylesheet" href="./css/25-tg-layout-only.css" id="tg-layout-only"><link rel="stylesheet" href="./css/26.css"><script src="./js/13.js"></script><link rel="stylesheet" href="./css/27.css"><link rel="stylesheet" href="./css/28-sa-guide-style.css" id="sa-guide-style"><link rel="stylesheet" href="./css/29-sa-flow-style.css" id="sa-flow-style"></body></html>

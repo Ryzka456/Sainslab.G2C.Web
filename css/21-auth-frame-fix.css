@@ -1,0 +1,9 @@
+
+@media(min-width:721px){
+#landing.role-ref-page:not(.hidden),#roleScreen.auth-choice-screen:not(.hidden){position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:100%!important;height:100svh!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important;}
+#landing .role-ref-canvas,#roleScreen .choice-canvas{display:block!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;min-width:0!important;height:100%!important;aspect-ratio:auto!important;flex:0 0 100%!important;}
+#landing .role-ref-canvas>img,#roleScreen .choice-canvas>img{object-fit:fill!important;object-position:center!important;}
+#landing .role-mobile-layout,#roleScreen .choice-mobile{display:none!important;}
+#roleScreen .choice-action{padding:0!important;line-height:1!important;}
+}
+#roleScreen.teacher-choice .choice-signup,#roleScreen.teacher-choice .choice-mobile-signup{display:none!important;}

@@ -1,0 +1,97 @@
+
+
+/* Materi Cahaya yang ditulis ulang sebagai elemen HTML; ruang lingkup hanya #cmRoot */
+#cmRoot{--cm-blue:#194783;--cm-orange:#ffa313;--cm-ink:#161f2b;--cm-bg:#ffffffed;gap:24px}
+#cmRoot .wm-intro,#cmRoot .wm-nav{box-shadow:0 9px 22px rgba(35,78,127,.08)}
+#cmRoot .cm-native-section{display:grid;gap:18px;scroll-margin-top:110px;min-width:0}
+#cmRoot .cm-native-section[hidden]{display:none!important}
+#cmRoot .cm-banner{background:#90a6c4;color:#fff;font-weight:900;letter-spacing:.015em;text-align:center;border-radius:10px;padding:13px 16px;font-size:clamp(18px,2vw,25px)}
+#cmRoot .cm-pill{display:inline-flex;align-items:center;justify-content:center;max-width:100%;background:#1b4b8b;color:#fff;border-radius:999px;padding:12px 27px;font-weight:850;font-size:clamp(18px,1.9vw,25px);line-height:1.3;width:max-content}
+#cmRoot .cm-pill.orange{background:#ffa314}
+#cmRoot .cm-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;min-width:0}
+#cmRoot .cm-cols.wide-left{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+#cmRoot .cm-cols.wide-right{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+#cmRoot .cm-col{display:grid;gap:16px;min-width:0;align-content:start}
+#cmRoot .cm-card{border-radius:25px;background:rgba(255,255,255,.96);border:1px solid rgba(226,234,245,.72);padding:clamp(17px,2vw,26px);box-shadow:0 6px 20px rgba(23,68,112,.07);min-width:0}
+#cmRoot .cm-card h3{color:#111;margin:0 0 10px;font-weight:850;font-size:clamp(19px,1.9vw,26px);line-height:1.25}
+#cmRoot .cm-card h4{color:#102e55;margin:12px 0 8px;font-size:clamp(17px,1.6vw,21px)}
+#cmRoot .cm-card p,#cmRoot .cm-card li{font-size:clamp(15px,1.5vw,20px);line-height:1.58;color:#172334;margin:0 0 10px}
+#cmRoot .cm-card p:last-child{margin-bottom:0}
+#cmRoot .cm-card ul,#cmRoot .cm-card ol{margin:5px 0;padding-left:25px}
+#cmRoot .cm-card li{margin:3px 0}
+#cmRoot .cm-card strong{font-weight:850}
+#cmRoot .cm-definition{background:#ffa313;border-color:#ffa313;color:white}
+#cmRoot .cm-definition h3{color:#101820}
+#cmRoot .cm-definition p{color:white;font-weight:800;font-size:clamp(18px,1.8vw,24px);line-height:1.52}
+#cmRoot .cm-definition p:last-child{margin-bottom:0}
+#cmRoot .cm-card.figure-card{padding:9px;overflow:hidden}
+#cmRoot .cm-figure{position:relative;display:block;width:100%;border:0;background:#fff;border-radius:17px;padding:0;overflow:hidden;text-align:center;cursor:zoom-in}
+#cmRoot .cm-figure img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;margin:auto}
+#cmRoot .cm-figure:focus-visible,#cmRoot .cm-original-btn:focus-visible,#cmRoot .cm-mirror-quicknav button:focus-visible{outline:3px solid #ffb21e;outline-offset:3px}
+#cmRoot .cm-zoom-mark{position:absolute;right:9px;bottom:9px;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:750;background:rgba(16,58,110,.9);color:#fff;opacity:.88}
+#cmRoot .cm-figure:hover .cm-zoom-mark{opacity:1}
+#cmRoot .cm-original-btn{justify-self:end;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #c5d9ef;background:rgba(238,246,255,.95);color:#1c528c;border-radius:999px;font-weight:750;font-size:12px;cursor:pointer}
+#cmRoot .cm-original-btn img{display:none}
+#cmRoot .cm-original-btn:hover{background:#dcecff}
+#cmRoot .cm-note{background:#f5f9ff;border:1px solid #c8e0f8;border-radius:17px;padding:15px 17px}
+#cmRoot .cm-note h3{margin:0 0 7px;font-size:19px;color:#153e71}
+#cmRoot .cm-note p{margin:0;color:#193958;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
+#cmRoot .cm-image-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:12px}
+#cmRoot .cm-image-copy img{width:100%;height:auto;object-fit:contain}
+#cmRoot .cm-example-list{display:grid;gap:14px}
+#cmRoot .cm-example{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center}
+#cmRoot .cm-example img{width:100%;height:auto;border-radius:16px;object-fit:contain}
+#cmRoot .cm-example p{margin:0}
+#cmRoot .cm-spectrum{height:31px;border-radius:5px;background:linear-gradient(90deg,#ff1a0c 0 14.3%,#ff8500 14.3% 28.6%,#ffeb00 28.6% 42.9%,#27d000 42.9% 57.2%,#008dff 57.2% 71.5%,#173bb7 71.5% 85.8%,#8b00d1 85.8% 100%);margin:12px 0}
+#cmRoot .cm-formula{display:block;width:max-content;max-width:100%;margin:12px auto;padding:8px 30px;background:#ffa313;color:#15202b;font-family:Georgia,serif;font-style:italic;font-size:clamp(22px,2.5vw,35px);border-radius:99px}
+#cmRoot .cm-mirror-quicknav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#cmRoot .cm-mirror-quicknav button{border:0;border-radius:99px;background:rgba(239,246,255,.8);color:#174780;padding:11px 6px;font-weight:850;font-size:clamp(14px,1.6vw,21px);cursor:pointer}
+#cmRoot .cm-mirror-quicknav button.active,#cmRoot .cm-mirror-quicknav button:hover{background:#ffa313;color:#fff}
+#cmRoot .cm-mirror-panel{display:grid;gap:14px;scroll-margin-top:110px}
+#cmRoot .cm-mirror-panel+.cm-mirror-panel{margin-top:10px;padding-top:25px;border-top:1px dashed #bbd2e9}
+#cmRoot .cm-mirror-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:14px;align-items:start}
+#cmRoot .cm-mirror-grid .cm-card{padding:18px}
+#cmRoot .cm-mirror-grid .cm-card p,#cmRoot .cm-mirror-grid .cm-card li{font-size:clamp(15px,1.4vw,19px)}
+#cmRoot .cm-checks{list-style:none;margin:0!important;padding:0!important}
+#cmRoot .cm-checks li{display:flex;align-items:flex-start;gap:9px}
+#cmRoot .cm-checks li:before{content:'✓';flex:0 0 auto;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1471cc;color:white;font-weight:900;font-size:15px;margin-top:3px}
+#cmRoot .cm-mirror-grid .cm-figure img{max-height:470px}
+#cmRoot .cm-lenses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#cmRoot .cm-lens-panel{display:grid;gap:14px;border:2px solid #7544a8;border-radius:27px;padding:16px;background:rgba(255,255,255,.77);min-width:0}
+#cmRoot .cm-lens-panel.convex{border-color:#1159aa}
+#cmRoot .cm-lens-panel>.cm-pill{justify-self:center;margin-top:-30px;position:relative;z-index:1;width:min(80%,380px)}
+#cmRoot .cm-lens-panel .cm-card{padding:15px}
+#cmRoot .cm-lens-panel .cm-card p,#cmRoot .cm-lens-panel .cm-card li{font-size:clamp(15px,1.25vw,18px)}
+#cmRoot .cm-lens-panel .cm-figure img{max-height:310px}
+#cmRoot .cm-lens-intro{display:grid;grid-template-columns:1fr 100px;align-items:center;gap:10px}
+#cmRoot .cm-lens-intro img{max-width:90px;max-height:180px;object-fit:contain}
+#cmRoot .cm-optic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#cmRoot .cm-optic-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cmRoot .cm-optic-item{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.97);border:2px solid #1254a0;border-radius:24px;padding:14px;min-width:0}
+#cmRoot .cm-optic-item>.cm-pill{width:100%;font-size:clamp(16px,1.7vw,23px);padding:9px 12px}
+#cmRoot .cm-optic-item .cm-card{background:#f8fbff;border:1px solid #bed9f5;box-shadow:none;border-radius:16px;padding:13px;flex:1}
+#cmRoot .cm-optic-item .cm-card p{font-size:clamp(14px,1.2vw,18px)}
+#cmRoot .cm-optic-item .cm-card h3{font-size:clamp(16px,1.5vw,21px);color:#14508b}
+#cmRoot .cm-optic-item .cm-figure img{max-height:310px}
+#cmRoot .cm-color-list .red{color:#e51c14}#cmRoot .cm-color-list .orange{color:#ff7900}#cmRoot .cm-color-list .yellow{color:#d6b900}#cmRoot .cm-color-list .green{color:#0da600}#cmRoot .cm-color-list .blue{color:#0077d9}#cmRoot .cm-color-list .indigo{color:#233789}#cmRoot .cm-color-list .purple{color:#9100ba}
+#cmRoot .cm-original-btn[hidden]{display:none!important}
+@media(max-width:850px){
+ #cmRoot .cm-cols,#cmRoot .cm-cols.wide-left,#cmRoot .cm-cols.wide-right,#cmRoot .cm-lenses,#cmRoot .cm-mirror-grid{grid-template-columns:1fr}
+ #cmRoot .cm-optic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cmRoot .cm-native-section{gap:14px}
+ #cmRoot .cm-card{padding:18px}
+}
+@media(max-width:590px){
+ #cmRoot .cm-optic-grid,#cmRoot .cm-optic-grid.two{grid-template-columns:1fr}
+ #cmRoot .cm-card{padding:16px;border-radius:20px}
+ #cmRoot .cm-definition p{font-size:17px}
+ #cmRoot .cm-mirror-quicknav{gap:5px}
+ #cmRoot .cm-mirror-quicknav button{font-size:12px;padding:9px 3px}
+ #cmRoot .cm-lens-panel{margin-top:12px}
+ #cmRoot .cm-example{grid-template-columns:90px 1fr}
+ #cmRoot .cm-zoom-mark{font-size:10px;padding:5px 7px}
+ #cmRoot .cm-banner{font-size:18px}
+ #cmRoot .cm-pill{font-size:18px;padding:10px 17px}
+ #cmRoot .cm-original-btn{font-size:11px}
+}
+

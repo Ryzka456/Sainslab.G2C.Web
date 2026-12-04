@@ -1,0 +1,147 @@
+
+/* Mode arena mandiri: menutup chrome website tanpa mengubah halaman lainnya. */
+body.sains-battle-mode{overflow:hidden!important;overscroll-behavior:none}
+body.sains-battle-mode #pageBattle{
+  position:fixed!important;inset:0!important;z-index:2147483000!important;
+  display:flex!important;flex-direction:column!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;isolation:isolate;
+  background:#080f24!important;color:#edf7ff!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+body.sains-battle-mode #pageBattle.hidden{display:none!important}
+#pageBattle .sains-battle-toolbar{
+  height:54px;min-height:54px;flex:0 0 54px;
+  padding:0 clamp(12px,2vw,30px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(100deg,#07172d,#10294b 65%,#0b1d39);
+  border-bottom:1px solid #2b5279;box-shadow:0 2px 16px #0004;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+#pageBattle .sains-battle-identity{display:flex;align-items:center;gap:10px;min-width:0}
+#pageBattle .sains-battle-emblem{
+  display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;
+  border:1px solid #66d9f5;border-radius:10px;
+  background:linear-gradient(145deg,#1d87d6,#2fcae8);
+  box-shadow:0 0 14px #2d9dd333;color:#05162a;font-size:19px;font-weight:1000;
+}
+#pageBattle .sains-battle-identity-text{display:flex;flex-direction:column;gap:1px;line-height:1.1;white-space:nowrap}
+#pageBattle .sains-battle-identity-text strong{color:#f2f8ff;font-size:13px;letter-spacing:1.4px;font-weight:900}
+#pageBattle .sains-battle-identity-text span{color:#7fcce8;font-size:9px;letter-spacing:1.25px;font-weight:800}
+#pageBattle .sains-battle-toolbar-right{display:flex;align-items:center;gap:16px;min-width:0}
+#pageBattle .sains-battle-sound{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:0;border:1px solid #4b91bc;border-radius:10px;background:#163654;color:#c5f3ff;box-shadow:none;cursor:pointer}
+#pageBattle .sains-battle-sound:hover,#pageBattle .sains-battle-sound:focus-visible{background:#22577e;border-color:#74d9ff;outline-offset:2px}
+#pageBattle .sains-battle-sound span{display:flex;align-items:center;justify-content:center}
+#pageBattle .sains-battle-sound span[hidden]{display:none!important}
+#pageBattle .sains-battle-sound[aria-pressed="false"]{color:#9eb4d2}
+#pageBattle .sains-battle-back{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid #4b91bc;border-radius:10px;padding:8px 14px;
+  color:#e7f8ff;background:#163654;box-shadow:none;
+  font-size:12px;line-height:1.2;font-weight:800;white-space:nowrap;
+  transition:background .16s,border-color .16s;
+}
+#pageBattle .sains-battle-back:hover,#pageBattle .sains-battle-back:focus-visible{background:#22577e;border-color:#74d9ff;outline-offset:2px}
+body.sains-battle-mode #sainsBattleFrame{
+  display:block!important;flex:1 1 auto!important;
+  width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;background:#080f24!important;
+}
+@media(max-width:680px){
+  #pageBattle .sains-battle-toolbar{height:50px;min-height:50px;flex-basis:50px;padding:0 10px}
+  #pageBattle .sains-battle-identity{gap:7px}
+  #pageBattle .sains-battle-emblem{width:28px;height:28px;flex-basis:28px;font-size:17px;border-radius:8px}
+  #pageBattle .sains-battle-identity-text strong{font-size:12px}
+  #pageBattle .sains-battle-identity-text span{font-size:8px;letter-spacing:.6px}
+  #pageBattle .sains-battle-toolbar-right{gap:7px}
+  #pageBattle .sains-battle-sound{width:34px;height:34px;flex-basis:34px}
+  #pageBattle .sains-battle-back{font-size:11px;padding:8px 10px;border-radius:8px}
+}
+@media(max-width:355px){#pageBattle .sains-battle-back span{display:none}}
+/* Game Education: halaman pilihan game dan halaman ZEP, gaya terisolasi. */
+.g2c-edu-page{padding:26px clamp(16px,3vw,48px) 55px!important;min-height:calc(100vh - 100px);background:linear-gradient(145deg,#eef5fd,#f8fbff 50%,#e9f4fc);color:#152f4c}
+.g2c-edu-shell{width:min(1240px,100%);margin:0 auto;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.g2c-edu-hero{border:1px solid #d3e3f5;background:linear-gradient(116deg,#fff 25%,#e8f4ff);border-radius:26px;padding:clamp(22px,3.5vw,42px);box-shadow:0 14px 38px #15416e0c}
+.g2c-edu-kicker{display:flex;align-items:center;gap:9px;color:#1673b9;letter-spacing:2px;font-size:11px;font-weight:900}
+.g2c-edu-kicker-dot{width:8px;height:8px;border-radius:50%;background:#25b7ce;box-shadow:0 0 0 5px #25b7ce18}
+.g2c-edu-hero-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.g2c-edu-hero h1{font-size:clamp(32px,5vw,58px);font-weight:950;letter-spacing:-2px;line-height:1.1;margin:18px 0 13px;color:#123c72}
+.g2c-edu-hero h1 span,.g2c-adventure-copy h1 span{color:#1476c6}
+.g2c-edu-hero p{max-width:740px;font-size:clamp(14px,1.45vw,17px);line-height:1.7;color:#506b86;margin:0}
+.g2c-edu-hero-count{min-width:135px;text-align:center;border-left:1px solid #d6e5f4;padding:8px 10px 8px 24px;display:flex;flex-direction:column;gap:4px;color:#1a5d9b}
+.g2c-edu-hero-count strong{font-size:56px;font-weight:950;line-height:1}
+.g2c-edu-hero-count span{font-size:10px;letter-spacing:1.5px;font-weight:900}
+.g2c-edu-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.g2c-edu-back,.g2c-edu-manage-link{background:#e9f3ff;color:#15518c;border:1px solid #bfd9f1;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:850;cursor:pointer}
+.g2c-edu-back:hover,.g2c-edu-manage-link:hover{background:#d8ecff}
+.g2c-edu-manage-link{background:#fff}
+.g2c-edu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.g2c-edu-card{position:relative;min-height:425px;overflow:hidden;border-radius:26px;padding:30px;display:flex;flex-direction:column;box-shadow:0 16px 34px #16447215}
+.g2c-edu-card-battle{background:radial-gradient(circle at 90% 20%,#2460a1,transparent 44%),linear-gradient(138deg,#0a1b37,#12345d);border:1px solid #284e77;color:#fff}
+.g2c-edu-card-adventure{background:radial-gradient(circle at 90% 15%,#c7f0fa,transparent 42%),linear-gradient(135deg,#fff,#eaf6ff);border:1px solid #cbdff1;color:#173e69}
+.g2c-edu-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.g2c-edu-card-battle .g2c-edu-card-top{color:#91dafa}.g2c-edu-card-adventure .g2c-edu-card-top{color:#2774b1}
+.g2c-edu-card-tag{white-space:nowrap;border:1px solid currentColor;border-radius:20px;padding:7px 10px;letter-spacing:.7px}
+.g2c-edu-card h2{font-size:clamp(27px,3vw,37px);font-weight:950;letter-spacing:-.8px;margin:12px 0 10px}
+.g2c-edu-card p{font-size:14px;line-height:1.75;max-width:460px;margin:0 0 24px}
+.g2c-edu-card-battle p{color:#bfd3e9}.g2c-edu-card-adventure p{color:#55718d}
+.g2c-edu-battle-art{height:112px;display:flex;align-items:center;gap:10px;margin-top:20px}
+.g2c-edu-battle-art span{display:grid;place-items:center;width:76px;height:72px;border-radius:13px;background:#14375f;border:1px solid #3c82b7;color:#9cdbff;font-size:24px;font-weight:900;box-shadow:inset 0 -5px #092643}
+.g2c-edu-battle-art span:nth-child(2){border-color:#a59cf7;color:#d3caff;transform:translateY(-7px)}
+.g2c-edu-battle-art span:nth-child(3){border-color:#f3bf72;color:#ffe0a4}
+.g2c-edu-battle-art span:nth-child(4){background:#1b5981;border-color:#58d1e9;color:#fff;transform:translateY(-10px)}
+.g2c-edu-adventure-art{height:112px;display:flex;align-items:center;justify-content:flex-start;margin-top:20px}
+.g2c-edu-adventure-art svg{width:200px;max-width:100%;height:112px;filter:drop-shadow(0 6px 12px #2a75c51a)}
+.g2c-edu-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:17px;border-top:1px solid #ffffff30}
+.g2c-edu-card-foot>span{font-size:11px;font-weight:700;opacity:.8}
+.g2c-edu-card-foot button{border:0;border-radius:12px;background:#5bd6f0;color:#06243b;padding:12px 16px;font-size:13px;font-weight:900;cursor:pointer;transition:transform .15s,filter .15s}
+.g2c-edu-card-foot button:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.g2c-edu-card-adventure .g2c-edu-card-foot{border-color:#b7d4eb}.g2c-edu-card-adventure .g2c-edu-card-foot button{background:#155da5;color:#fff}
+.g2c-edu-footnote{font-size:12px;line-height:1.6;color:#6b829b;margin:17px 3px 0}
+.g2c-adventure-shell{padding-top:4px}.g2c-edu-back-light{margin-bottom:22px}
+.g2c-adventure-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:24px;align-items:stretch}
+.g2c-adventure-copy{background:#fff;border:1px solid #d8e6f3;border-radius:27px;padding:clamp(24px,4vw,45px);box-shadow:0 14px 36px #15416e0b}
+.g2c-adventure-copy h1{font-size:clamp(33px,4.8vw,57px);line-height:1.1;letter-spacing:-2px;margin:22px 0 16px;font-weight:950;color:#173e6b}
+.g2c-adventure-lead{color:#506a85;font-size:16px;line-height:1.7;max-width:580px}
+.g2c-adventure-steps{display:grid;gap:13px;margin:27px 0}
+.g2c-adventure-steps>div{display:flex;align-items:center;gap:15px;padding:14px 16px;border-radius:15px;background:#f1f7ff;color:#3d5c7b;line-height:1.55;font-size:13px}
+.g2c-adventure-steps b{font-size:14px;color:#1272bb;font-weight:950}
+.g2c-adventure-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 20px}
+.g2c-adventure-launch,.g2c-adventure-copybtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border-radius:13px;padding:14px 20px;font-size:14px;font-weight:900;cursor:pointer}
+.g2c-adventure-launch{background:#0d5aa3;color:#fff;border:1px solid #0d5aa3;box-shadow:0 8px 19px #0d5aa324}
+.g2c-adventure-launch:hover{background:#0c4780;color:#fff}
+.g2c-adventure-copybtn{background:#e9f3ff;color:#15518c;border:1px solid #c8ddf2}
+.g2c-adventure-url-wrap{border-top:1px solid #e1eaf4;padding-top:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.g2c-adventure-url-wrap span{color:#7b93aa;font-size:10px;letter-spacing:1.5px;font-weight:900}
+.g2c-adventure-url-wrap a{font-size:13px;color:#1565a7;overflow-wrap:anywhere;text-decoration:underline}
+.g2c-adventure-copy-status{font-size:12px;color:#217347;min-height:16px}
+.g2c-adventure-qr-card{background:linear-gradient(150deg,#0b2343,#124574);border:1px solid #2d5c88;border-radius:27px;padding:clamp(22px,3vw,35px);display:flex;align-items:center;flex-direction:column;text-align:center;color:#fff;box-shadow:0 14px 36px #15416e20}
+.g2c-adventure-qr-label{color:#79d7f5;font-size:11px;font-weight:900;letter-spacing:2px}
+.g2c-adventure-qr-card h2{font-size:25px;font-weight:950;margin:10px 0 24px;color:#fff}
+.g2c-adventure-qr-frame{width:min(100%,340px);aspect-ratio:1;background:#fff;border:8px solid #fff;border-radius:21px;display:grid;place-items:center;overflow:hidden;box-shadow:0 12px 30px #0003}
+.g2c-adventure-qr-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.g2c-adventure-qr-card p{color:#c6e2f5;line-height:1.65;font-size:13px;max-width:280px;margin:20px 0}
+.g2c-adventure-qr-caption{color:#82cce8;font-size:10px;font-weight:850;letter-spacing:1.4px;margin-top:auto}
+.g2c-edu-manager{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px;align-items:start}
+.g2c-edu-manager .teacher-panel{min-width:0;margin:0}
+.g2c-edu-manager-form,.g2c-edu-manager-preview{padding:26px!important}
+.g2c-edu-manager .teacher-panel-head{margin:0 0 16px}
+.g2c-edu-manager-form>label{display:block;color:#244a72;font-weight:850;margin:20px 0 8px}
+.g2c-edu-manager-form>input[type="url"],.g2c-edu-manager-form>input[type="file"]{display:block;width:100%;box-sizing:border-box;border:1px solid #c7d9ed;border-radius:12px;padding:12px;background:#fff;color:#203d5d;font:inherit;font-size:14px}
+.g2c-edu-manager-help{color:#617b94;font-size:12px;line-height:1.55;margin:7px 0 0}
+.g2c-edu-manager-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.g2c-edu-manager-actions button,.g2c-edu-open-preview{border:0;border-radius:12px;padding:12px 15px;font-size:13px;font-weight:850;cursor:pointer}
+.g2c-edu-save{background:#1263ac;color:#fff}.g2c-edu-auto{background:#e0f0ff;color:#1a598d}.g2c-edu-reset{background:#fff2ec;color:#a34d32}
+.g2c-edu-manager-status{min-height:24px;margin-top:14px;color:#217347;font-size:13px;font-weight:700}
+.g2c-edu-manager-status.error{color:#b52b40}
+.g2c-edu-manager-note{font-size:12px;color:#617b94;line-height:1.6;border-top:1px solid #e2eaf3;padding-top:15px;margin-top:16px}
+.g2c-edu-manager-preview{text-align:center}
+.g2c-edu-manager-qr{width:min(100%,270px);aspect-ratio:1;margin:16px auto;background:#fff;border:1px solid #d7e5f3;border-radius:16px;padding:8px;display:grid;place-items:center;overflow:hidden}
+.g2c-edu-manager-qr img{width:100%;height:100%;object-fit:contain}
+.g2c-edu-manager-preview>a{display:block;color:#1461a1;font-size:13px;overflow-wrap:anywhere;text-decoration:underline;margin:12px 0}
+.g2c-edu-manager-preview>p{font-size:12px;color:#5b7590;line-height:1.55}
+.g2c-edu-open-preview{background:#e9f3ff;color:#185b95;border:1px solid #c6def3;margin-top:8px}
+@media(max-width:820px){.g2c-edu-cards,.g2c-adventure-layout,.g2c-edu-manager{grid-template-columns:1fr}.g2c-edu-card{min-height:380px}.g2c-adventure-qr-card{padding-bottom:30px}}
+@media(max-width:550px){.g2c-edu-page{padding:16px 12px 34px!important}.g2c-edu-hero{border-radius:20px;padding:22px 19px}.g2c-edu-hero-row{align-items:flex-start}.g2c-edu-hero h1{letter-spacing:-1px;font-size:34px}.g2c-edu-hero-count{min-width:62px;padding:7px 0 7px 10px}.g2c-edu-hero-count strong{font-size:37px}.g2c-edu-hero-count span{font-size:8px}.g2c-edu-card{padding:22px;border-radius:21px;min-height:380px}.g2c-edu-card-top{font-size:9px;letter-spacing:.5px}.g2c-edu-card-tag{font-size:8px;padding:6px 8px}.g2c-edu-card-foot button{width:100%}.g2c-adventure-copy,.g2c-adventure-qr-card{border-radius:21px;padding:23px 19px}.g2c-adventure-copy h1{font-size:38px;letter-spacing:-1px}.g2c-adventure-actions>*{width:100%}.g2c-adventure-qr-frame{width:min(100%,300px)}}

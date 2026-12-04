@@ -1,0 +1,15 @@
+
+#guitarGame {container-type:inline-size;}
+#guitarGame .gg-layout {display:grid;grid-template-columns:clamp(76px,22%,140px) minmax(0,1fr);gap:12px;align-items:start;}
+#guitarGame .gg-layout>div {min-width:0;}
+#guitarGame .gg-player {align-self:start;justify-self:start;width:100%;padding:0;margin:0;gap:4px;min-height:0;}
+#guitarGame .gg-player img {display:block;width:100%;height:auto;max-height:220px;object-fit:contain;animation:none;}
+#guitarGame .gg-player span {font-size:11px;line-height:1.3;}
+#guitarGame h2 {margin:6px 0 12px;line-height:1.3;}
+#guitarGame .gg-layout p {margin:0 0 8px;line-height:1.5;font-size:14px;}
+#guitarGame button:not(.gg-player) {font-size:12px;line-height:1.3;padding:7px 10px;margin:0;border-radius:8px;min-height:32px;}
+#guitarGame #ggColors:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:10px;max-width:330px;}
+#guitarGame #ggColors button:last-child {grid-column:1/-1;justify-self:start;}
+#guitarGame .gg-options {gap:5px;margin-bottom:8px;}
+#guitarGame #ggStatus:empty {display:none;}
+@container (max-width:320px) {#guitarGame .gg-layout {grid-template-columns:68px minmax(0,1fr);gap:7px;} #guitarGame #ggColors button {padding:6px 2px;font-size:11px;} #guitarGame .gg-layout p {font-size:13px;}}
