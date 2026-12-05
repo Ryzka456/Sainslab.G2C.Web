@@ -176,60 +176,8 @@ function getQuizQuestions(topic){
 function quizPassMinimum(total){
   return Math.max(1,Math.ceil(total*2/3));
 }
-const quizBank={
- getaran:[
-  {q:'Sebuah bandul melakukan 20 getaran dalam 10 sekon. Berapakah frekuensinya?',o:['0,5 Hz','2 Hz','10 Hz','20 Hz'],a:1,e:'Gunakan rumus f = n/t. Diketahui n = 20 getaran dan t = 10 s, sehingga f = 20/10 = 2 Hz.'},
-  {q:'Besaran yang menyatakan waktu yang diperlukan untuk melakukan satu getaran penuh disebut ...',o:['amplitudo','frekuensi','periode','simpangan'],a:2,e:'Periode (T) adalah waktu yang diperlukan benda untuk melakukan satu getaran penuh.'},
-  {q:'Jika frekuensi suatu getaran 4 Hz, berapakah periodenya?',o:['0,25 s','2 s','4 s','8 s'],a:0,e:'Gunakan hubungan T = 1/f. Maka T = 1/4 = 0,25 s.'},
-  {q:'Simpangan maksimum atau jarak terjauh benda dari titik keseimbangan disebut ...',o:['amplitudo','periode','frekuensi','getaran'],a:0,e:'Amplitudo adalah simpangan maksimum benda yang bergetar dari titik keseimbangannya.'},
-  {q:'Hubungan yang benar antara periode (T) dan frekuensi (f) adalah ...',o:['T = f','T = 1/f','T = f²','T = f/2'],a:1,e:'Periode dan frekuensi berbanding terbalik. Hubungannya adalah T = 1/f dan f = 1/T.'},
-  {q:'Sebuah benda melakukan 40 getaran dalam waktu 10 sekon. Frekuensi benda tersebut adalah ...',o:['2 Hz','4 Hz','10 Hz','40 Hz'],a:1,e:'f = n/t = 40/10 = 4 Hz. Artinya benda melakukan 4 getaran setiap sekon.'},
-  {q:'Sebuah bandul melakukan 20 getaran selama 10 sekon. Periode getarannya adalah ...',o:['0,2 s','0,5 s','2 s','10 s'],a:1,e:'Gunakan T = t/n. T = 10/20 = 0,5 s.'},
-  {q:'Suatu benda bergetar dengan frekuensi 5 Hz selama 4 sekon. Jumlah getaran yang terjadi adalah ...',o:['9 getaran','20 getaran','25 getaran','40 getaran'],a:1,e:'Dari f = n/t diperoleh n = f × t. Jadi n = 5 × 4 = 20 getaran.'},
-  {q:'Jika periode suatu getaran 0,2 sekon, frekuensinya adalah ...',o:['0,2 Hz','2 Hz','5 Hz','20 Hz'],a:2,e:'Gunakan f = 1/T. Maka f = 1/0,2 = 5 Hz.'},
-  {image:'./assets/images/images-020.svg',q:'Perhatikan gambar bandul. Jika bandul bergerak A–B–C, berapa bagian dari satu getaran penuh?',o:['1/4 getaran','1/2 getaran','3/4 getaran','1 getaran'],a:1,e:'A–B–C merupakan setengah getaran. Satu getaran penuh adalah A–B–C–B–A.'},
-  {q:'Manakah yang merupakan contoh peristiwa getaran dalam kehidupan sehari-hari?',o:['Bandul jam bergerak bolak-balik','Batu diam di atas meja','Air tersimpan di dalam botol','Buku diletakkan di rak'],a:0,e:'Bandul jam bergerak bolak-balik secara teratur melewati titik keseimbangan sehingga merupakan contoh getaran.'},
-  {q:'Jika frekuensi suatu getaran semakin besar, maka periodenya akan ...',o:['semakin besar','semakin kecil','tetap','menjadi nol'],a:1,e:'Karena T = 1/f, frekuensi dan periode berbanding terbalik. Jika f membesar, T mengecil.'},
-  {q:'Sebuah benda bergetar dengan frekuensi 5 Hz dan melakukan 50 getaran. Waktu yang diperlukan adalah ...',o:['5 s','10 s','25 s','250 s'],a:1,e:'Dari f = n/t diperoleh t = n/f. Maka t = 50/5 = 10 s.'},
-  {q:'Sebuah bandul memiliki periode 0,5 sekon. Dalam waktu 10 sekon, jumlah getaran yang dilakukan adalah ...',o:['5 getaran','10 getaran','20 getaran','50 getaran'],a:2,e:'Gunakan T = t/n sehingga n = t/T. Maka n = 10/0,5 = 20 getaran.'},
-  {q:'Sebuah benda memiliki frekuensi 2 Hz. Dalam waktu 5 sekon, berapa jumlah getaran yang dilakukan?',o:['2 getaran','5 getaran','7 getaran','10 getaran'],a:3,e:'Gunakan n = f × t. Maka n = 2 × 5 = 10 getaran.'}
- ],
- gelombang:[
-  {q:'Rumus cepat rambat gelombang yang benar adalah ...',o:['v=λ/f','v=λ×f','v=f/λ','v=t/n'],a:1,e:'Cepat rambat gelombang adalah v = λ × f.'},
-  {q:'Gelombang memiliki λ=3 m dan f=4 Hz. Cepat rambatnya ...',o:['0,75 m/s','7 m/s','12 m/s','24 m/s'],a:2,e:'v = 3 × 4 = 12 m/s.'},
-  {q:'Jarak satu gelombang penuh disebut ...',o:['periode','frekuensi','amplitudo','panjang gelombang'],a:3,e:'Panjang gelombang (λ) adalah jarak satu siklus gelombang penuh.'},
-  {q:'Besaran yang menunjukkan jumlah gelombang setiap sekon adalah ...',o:['frekuensi','amplitudo','panjang gelombang','waktu'],a:0,e:'Frekuensi menyatakan banyaknya gelombang tiap sekon.'},
-  {q:'Gelombang mekanik ideal memindahkan ...',o:['massa medium','energi','seluruh partikel medium','warna'],a:1,e:'Gelombang memindahkan energi, sedangkan partikel medium hanya bergetar di sekitar posisi setimbang.'},
-  {"q": "Pada gelombang transversal, arah getar partikel terhadap arah rambat adalah ...", "o": ["sejajar", "tegak lurus", "berlawanan selalu", "melingkar"], "a": 1, "e": "Arah getar tegak lurus terhadap arah rambat."},
-  {"q": "Saat gelombang transversal merambat mendatar pada tali, pita yang diikat pada tali akan ...", "o": ["ikut berpindah ke ujung tali", "diam sepenuhnya", "bergerak naik turun di sekitar posisi awal", "bergerak dengan laju rambat gelombang"], "a": 2, "e": "Partikel tali berosilasi di sekitar titik setimbang, bukan ikut merambat."},
-  {"q": "Pada gelombang longitudinal, arah getar partikel adalah ...", "o": ["tegak lurus arah rambat", "sejajar arah rambat", "melingkar", "selalu vertikal"], "a": 1, "e": "Rapatan dan renggangan terjadi karena getaran sejajar arah rambat."},
-  {"q": "Jarak antara dua rapatan berurutan adalah ...", "o": ["setengah panjang gelombang", "dua panjang gelombang", "amplitudo", "satu panjang gelombang"], "a": 3, "e": "Dua rapatan berurutan memiliki fase sama dan terpisah satu λ."},
-  {"image":"./assets/images/images-021.svg", "q": "Jarak vertikal puncak ke lembah pada tali adalah 16 cm. Amplitudonya ...", "o": ["8 cm", "16 cm", "32 cm", "4 cm"], "a": 0, "e": "Diketahui jarak puncak–lembah = 16 cm. Ditanya A. Rumus A = jarak/2 = 16/2 = 8 cm."},
-  {"q": "Gelombang melakukan 24 siklus dalam 6 s. Periodenya ...", "o": ["4 s", "0,25 s", "6 s", "0,5 s"], "a": 1, "e": "Diketahui n = 24, t = 6 s. Ditanya T. T = t/n = 6/24 = 0,25 s."},
-  {"q": "Gelombang merambat 18 m dalam 3 s dengan frekuensi 2 Hz. Panjang gelombangnya ...", "o": ["12 m", "6 m", "3 m", "9 m"], "a": 2, "e": "Diketahui s = 18 m, t = 3 s, f = 2 Hz. Ditanya λ. v = s/t = 6 m/s; λ = v/f = 3 m."},
-  {"q": "Panjang gelombang 80 cm dan periode 0,2 s. Cepat rambatnya ...", "o": ["0,16 m/s", "16 m/s", "2 m/s", "4 m/s"], "a": 3, "e": "Diketahui λ = 0,8 m, T = 0,2 s. Ditanya v. v = λ/T = 0,8/0,2 = 4 m/s."},
-  {"q": "Mengapa bunyi pengeras suara tidak dapat merambat di ruang hampa?", "o": ["Tidak ada medium untuk meneruskan getaran", "Frekuensi bunyi menjadi tak terbatas", "Amplitudo selalu bertambah", "Bunyi berubah menjadi cahaya"], "a": 0, "e": "Bunyi adalah gelombang mekanik yang memerlukan medium."},
-  {"q": "Dua sumber bunyi memiliki frekuensi 200 Hz dan 400 Hz. Pada medium yang sama, sumber kedua menghasilkan ...", "o": ["nada lebih rendah", "nada lebih tinggi", "nada sama", "bunyi pasti lebih keras"], "a": 1, "e": "Frekuensi menentukan tinggi nada, bukan langsung menentukan keras bunyi."}
- ],
- cahaya:[
-  {q:'Pada pemantulan, hubungan sudut datang dan sudut pantul adalah ...',o:['sudut datang lebih besar','sudut pantul lebih besar','sama besar','tidak berhubungan'],a:2,e:'Hukum pemantulan menyatakan sudut datang sama dengan sudut pantul.'},
-  {q:'Pembelokan cahaya ketika berpindah medium disebut ...',o:['difraksi','pembiasan','getaran','resonansi'],a:1,e:'Pembiasan terjadi ketika cahaya berubah arah saat memasuki medium yang berbeda.'},
-  {q:'Cahaya dapat merambat di ruang hampa karena ...',o:['memerlukan air','merupakan gelombang elektromagnetik','selalu dipantulkan','tidak memiliki energi'],a:1,e:'Gelombang elektromagnetik tidak membutuhkan medium untuk merambat.'},
-  {q:'Jika cahaya datang miring dari udara menuju kaca, cahaya akan ...',o:['menjauhi normal','mendekati normal','berhenti','hilang seluruhnya'],a:1,e:'Ketika masuk ke medium dengan indeks bias lebih besar, cahaya membelok mendekati garis normal.'},
-  {q:'Rumus hukum Snell adalah ...',o:['n₁ sinθ₁=n₂ sinθ₂','v=λf','f=n/t','T=t/n'],a:0,e:'Hukum Snell ditulis n₁ sin θ₁ = n₂ sin θ₂.'},
-  {"q": "Bayangan benda pada cermin datar bersifat ...", "o": ["nyata, terbalik, sama besar", "maya, tegak, sama besar", "maya, terbalik, diperkecil", "nyata, tegak, diperbesar"], "a": 1, "e": "Cermin datar menghasilkan bayangan maya, tegak, dan sama besar."},
-  {"image":"./assets/images/images-022.svg", "q": "Sinar datang membentuk sudut 35° terhadap permukaan cermin datar. Sudut pantul terhadap normal adalah ...", "o": ["35°", "70°", "55°", "90°"], "a": 2, "e": "Diketahui sudut terhadap permukaan 35°. Ditanya sudut pantul. i = 90° − 35° = 55°; r = i = 55°."},
-  {"q": "Mengapa dasar kolam terlihat lebih dangkal saat dilihat dari udara?", "o": ["Cahaya diserap air", "Cahaya merambat lurus tanpa perubahan arah", "Cahaya dipantulkan seluruhnya", "Cahaya dari dasar kolam dibiaskan saat keluar dari air"], "a": 3, "e": "Pembiasan dari air ke udara menyebabkan posisi bayangan dasar tampak lebih dekat ke permukaan."},
-  {"q": "Cermin yang digunakan sebagai spion kendaraan untuk memperluas bidang pandang adalah ...", "o": ["cermin cembung", "cermin cekung", "cermin datar", "cermin cekung dengan benda di fokus"], "a": 0, "e": "Cermin cembung menghasilkan bayangan maya, tegak, diperkecil dan bidang pandang luas."},
-  {"q": "Benda diletakkan di antara cermin cekung dan titik fokusnya. Bayangan yang terbentuk ...", "o": ["nyata, terbalik, diperkecil", "maya, tegak, diperbesar", "nyata, tegak, sama besar", "maya, terbalik, diperbesar"], "a": 1, "e": "Di dalam jarak fokus cermin cekung, bayangan maya, tegak dan diperbesar."},
-  {"q": "Benda berada 30 cm di depan lensa cembung dengan fokus 10 cm. Jarak bayangan adalah ...", "o": ["10 cm", "20 cm", "15 cm", "40 cm"], "a": 2, "e": "Diketahui s = 30 cm, f = 10 cm. Ditanya s′. 1/s′ = 1/f − 1/s = 1/10 − 1/30 = 1/15. Jadi s′ = 15 cm."},
-  {"q": "Lensa cekung terhadap berkas sinar sejajar bersifat ...", "o": ["mengumpulkan sinar", "memantulkan seluruh sinar", "membuat sinar tetap sejajar", "menyebarkan sinar"], "a": 3, "e": "Lensa cekung bersifat divergen, yaitu menyebarkan berkas sinar."},
-  {"q": "Benda berada di antara lup dan titik fokus lup. Bayangan yang dilihat adalah ...", "o": ["maya, tegak, diperbesar", "nyata, terbalik, diperbesar", "maya, tegak, diperkecil", "nyata, tegak, sama besar"], "a": 0, "e": "Lup menggunakan lensa cembung dengan benda di dalam jarak fokus."},
-  {"q": "Penderita rabun jauh (miopi) dibantu dengan ...", "o": ["lensa cembung", "lensa cekung", "cermin cekung", "lensa datar"], "a": 1, "e": "Lensa cekung membantu menggeser fokus bayangan ke retina."},
-  {"q": "Urutan proses utama pembentukan pelangi primer pada tetes air adalah ...", "o": ["pemantulan luar lalu penyerapan", "penguraian tanpa pembiasan", "pembiasan dan penguraian, pemantulan internal, lalu pembiasan keluar", "pemantulan internal tanpa pembiasan"], "a": 2, "e": "Cahaya masuk dibiaskan dan terurai, dipantulkan sekali di dalam tetes air, lalu dibiaskan saat keluar."}
- ]
-};
-const defaultUsers={'guru':{password:'guru123',name:'Guru IPA',className:'MTsN 3 Probolinggo',role:'teacher',avatar:'builtin:1'}};
+const quizBank={getaran:[],gelombang:[],cahaya:[]};
+const defaultUsers={};
 const USERS_KEY='g2c_users_signup_v2';
 const CURRENT_KEY='g2c_current_user_signup_v2';
 let currentUser=null,currentTopic='getaran',currentQuizTopic='getaran',qIndex=0,qScore=0,answered=false,timerSec=1200,timerId=null,quizAnswers=[],quizFinished=false,quizTimedOut=false,authRole='student',teacherViewBusy=false;

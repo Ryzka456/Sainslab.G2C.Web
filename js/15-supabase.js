@@ -1,0 +1,97 @@
+(()=>{
+'use strict';
+const cfg=window.SAINSLAB_SUPABASE, E=id=>document.getElementById(id);
+let db, uid, map={}, queue=Promise.resolve();
+const topics=['getaran','gelombang','cahaya'];
+const check=r=>{if(r.error)throw new Error(r.error.message);return r.data};
+const report=e=>{console.error(e);alert('Sinkronisasi Supabase gagal: '+e.message)};
+const enqueue=fn=>{queue=queue.then(fn).catch(report);return queue};
+function client(){if(!db){if(!window.supabase)throw Error('SDK Supabase gagal dimuat. Periksa internet.');db=window.supabase.createClient(cfg.url,cfg.key)}return db}
+function record(p){return {id:p.id,username:p.username||p.id,name:p.full_name,className:validStudentClass(p.class_name)||p.class_name||'',role:p.role,avatar:'builtin:1',createdAt:p.created_at}}
+async function hydrate(){const c=client();const u=check(await c.auth.getUser()).user;uid=u.id;const p=check(await c.from('profiles').select('*').eq('id',uid).single());if(p.role!==authRole)throw Error('Peran akun tidak sesuai pilihan.');const rows=check(await c.from('profiles').select('*'));map={};for(const r of rows){const v=record(r);map[v.username]=v;localStorage.setItem(stateKey(v.username),JSON.stringify(defaultState()))}currentUser=record(p);map[currentUser.username]=currentUser;
+const byId=Object.fromEntries(Object.values(map).map(v=>[v.id,v.username]));const states=Object.fromEntries(Object.keys(map).map(k=>[k,defaultState()]));
+for(const r of check(await c.from('learning_progress').select('*'))){const s=states[byId[r.student_id]];if(s)s.progress[r.material]=r.progress}
+for(const r of check(await c.from('student_activities').select('*').order('created_at',{ascending:false}))){const s=states[byId[r.student_id]];if(s&&s.activities.length<20)s.activities.push({label:r.description||r.activity_type,time:new Date(r.created_at).toLocaleString('id-ID')})}
+const attempts=[];for(const r of check(await c.from('quiz_results').select('*').order('completed_at'))){const username=byId[r.student_id];if(!username)continue;const a=r.answers||{};attempts.push({id:r.id,username,topic:r.material,correct:r.correct_answers,total:r.total_questions,score:Number(r.score),status:r.correct_answers>=quizPassMinimum(r.total_questions)?'Tuntas':'Remidi',answers:a.answers||[],questions:a.questions||[],by_question_id:a.by_question_id,question_ids:a.question_ids,completed_at:r.completed_at,duration_seconds:r.duration_seconds});states[username].scores[r.material]=Number(r.score)}
+for(const [k,s] of Object.entries(states))localStorage.setItem(stateKey(k),JSON.stringify(s));localStorage.setItem('g2c_standalone_quiz_attempts_v1',JSON.stringify(attempts));localStorage.setItem(USERS_KEY,JSON.stringify(map));await loadQuizTimes();await loadBank();if(currentUser.role==='teacher'){for(const r of attempts){if(!r.by_question_id)continue;const ids=r.question_ids||Object.keys(r.by_question_id);const qs=ids.map(id=>bank.find(q=>q.id===id)||{id,q:'Soal sudah dihapus',o:[],a:-1,e:'Data soal tidak tersedia.'});r.questions=qs;r.answers=qs.map(q=>{const a=r.by_question_id[q.id];return a==null?null:'ABCD'.indexOf(a)});}localStorage.setItem('g2c_standalone_quiz_attempts_v1',JSON.stringify(attempts));}enterApp();}
+users=function(){return map};
+login=async function(){const m=E('loginMsg');m.textContent='Menghubungkan...';try{const email=E('loginUser').value.trim(),password=E('loginPass').value;if(!email.includes('@'))throw Error('Masukkan email akun Supabase.');check(await client().auth.signInWithPassword({email,password}));await hydrate();}catch(e){currentUser=null;uid=null;if(db)await db.auth.signOut();m.textContent=e.message}};
+signup=async function(){const m=E('signupMsg');try{const email=E('signupEmail').value.trim(),name=E('signupUser').value.trim(),password=E('signupPass').value,cl=validStudentClass(E('signupClass').value);if(!cl||name.length<3||password.length<6||password!==E('signupConfirm').value)throw Error('Periksa nama, kelas, dan konfirmasi password.');const username=email.toLowerCase();const data=check(await client().auth.signUp({email,password,options:{data:{full_name:name,username,class_name:cl.replace('Kelas ','')}}}));if(data.session)await client().auth.signOut();m.textContent='Registrasi dikirim. Konfirmasi email jika diminta, lalu login dengan email.';}catch(e){m.textContent=e.message}};
+const oldSelect=selectRole;selectRole=function(role){oldSelect(role);E('loginUser').value=''};
+const oldLogout=logout;logout=async function(){if(!qeConfirmExit())return;await queue;try{check(await client().auth.signOut());oldLogout();uid=null;map={};localStorage.removeItem(USERS_KEY);localStorage.removeItem(CURRENT_KEY)}catch(e){report(e)}};
+const oldSave=saveState;saveState=function(s,username){oldSave(s,username);if(!uid||currentUser?.role!=='student'||(username&&username!==currentUser.username))return;const id=uid, progress={...s.progress};enqueue(async()=>{for(const material of topics){const value=Math.round(Number(progress[material])||0);const rows=check(await client().from('learning_progress').select('id').eq('student_id',id).eq('material',material));if(rows.length)check(await client().from('learning_progress').update({progress:value,updated_at:new Date().toISOString()}).eq('id',rows[0].id));else check(await client().from('learning_progress').insert({student_id:id,material,progress:value}))}})};
+const oldLog=logActivity;logActivity=function(label){oldLog(label);if(uid&&currentUser?.role==='student'){const id=uid;enqueue(async()=>check(await client().from('student_activities').insert({student_id:id,activity_type:'learning',description:label})))}};
+const oldQuiz=window.g2cRecordQuizAttempt;window.g2cRecordQuizAttempt=function(a){oldQuiz(a);if(a.serverSaved)return;if(uid&&currentUser?.role==='student'){const id=uid;enqueue(async()=>check(await client().from('quiz_results').insert({student_id:id,material:a.topic,total_questions:a.total,correct_answers:a.correct,wrong_answers:a.total-a.correct,score:Math.round(a.correct/a.total*100),answers:{answers:a.answers,questions:a.questions},duration_seconds:null})))}};
+const oldProfile=saveProfileChanges;saveProfileChanges=async function(){const name=E('profileEditName').value.trim(),cl=validStudentClass(E('profileEditClass').value);if(!uid||!cl||name.length<2)return oldProfile();try{check(await client().from('profiles').update({full_name:name,class_name:cl.replace('Kelas ','')}).eq('id',uid));oldProfile()}catch(e){report(e)}};
+
+async function loadQuizTimes(){
+  const rows=check(await client().from('quiz_settings').select('material,duration_minutes'));
+  const d={};for(const r of rows){if(topics.includes(r.material))d[r.material]=r.duration_minutes;}
+  localStorage.setItem('g2c_quiz_minutes_v1',JSON.stringify(d));
+}
+let savingTimes=false;
+qmSaveTimes=async function(){
+  if(!uid||currentUser?.role!=='teacher'||savingTimes)return;
+  const d={},m=E('qmTimeMsg');
+  for(const t of topics){const n=Number(E('qmTime_'+t).value);if(!Number.isInteger(n)||n<1||n>120){alert('Masukkan durasi 1–120 menit.');return;}d[t]=n;}
+  savingTimes=true;m.textContent='Menyimpan ke Supabase...';
+  try{
+    for(const t of topics){const rows=check(await client().from('quiz_settings').update({duration_minutes:d[t]}).eq('material',t).select('material'));if(rows.length!==1)throw Error('Pengaturan '+t+' tidak dapat diperbarui.');}
+    await loadQuizTimes();qmLoadTimes();m.textContent='Durasi tersimpan di Supabase untuk kuis berikutnya.';
+  }catch(e){m.textContent='Penyimpanan belum lengkap: '+e.message;report(e);}finally{savingTimes=false;}
+};
+const oldTopic=selectQuizTopic;
+selectQuizTopic=async function(t){if(currentUser?.role!=='student')return oldTopic(t);try{await loadQuizTimes();await loadBank();oldTopic(t);}catch(e){report(e);}};
+const oldStart=qeStartActual;let startingQuiz=false, serverQuizStartedAt=0;
+qeStartActual=async function(t){if(startingQuiz)return;startingQuiz=true;try{await loadQuizTimes();await loadBank();oldStart(t);if(qePhase==='active')serverQuizStartedAt=Date.now();}catch(e){report(e);}finally{startingQuiz=false;}};
+const oldIdentity=applyProfileIdentity;
+applyProfileIdentity=function(){oldIdentity();if(currentUser?.role==='teacher'){if(E('headerClass'))E('headerClass').textContent='';if(E('profClass'))E('profClass').textContent='';}};
+
+let bank=[], busyBank=false, submitting=false;
+async function loadBank(){
+ const c=client(), teacher=currentUser?.role==='teacher';
+ let query=c.from('quiz_questions').select('id,material,question,option_a,option_b,option_c,option_d,image_url,question_order,status').order('question_order').order('id');
+ if(!teacher)query=query.eq('status','published');
+ const rows=check(await query), keys=teacher?check(await c.from('quiz_answer_keys').select('question_id,correct_answer,explanation')):[];
+ const byKey=new Map(keys.map(k=>[k.question_id,k]));
+ bank=rows.map(r=>({id:r.id,topic:r.material,q:r.question,o:[r.option_a,r.option_b,r.option_c,r.option_d],image:r.image_url,status:r.status,order:r.question_order,a:teacher?'ABCD'.indexOf(byKey.get(r.id)?.correct_answer):-1,e:byKey.get(r.id)?.explanation||''}));
+}
+getQuizQuestions=t=>bank.filter(q=>q.topic===t&&q.status==='published');
+teacherQuestions=()=>bank;
+const oldOpen=openQuiz;
+openQuiz=async function(t){if(currentUser?.role!=='student')return oldOpen(t);try{await loadQuizTimes();await loadBank();oldOpen(t)}catch(e){report(e)}};
+const oldManager=renderTeacherQuestionManager;
+renderTeacherQuestionManager=async function(){if(currentUser?.role!=='teacher')return;try{await loadQuizTimes();await loadBank();oldManager()}catch(e){report(e)}};
+async function mutateBank(fn){if(busyBank||currentUser?.role!=='teacher')return;busyBank=true;try{await fn();await loadBank();oldManager();E('qmMessage').textContent='Perubahan tersimpan di Supabase.';}catch(e){report(e)}finally{busyBank=false}}
+saveTeacherQuestion=function(status){const d=questionFormData(),err=validateTeacherQuestion(d);if(err){E('qmMessage').textContent=err;return}const id=E('qmEditId').value||null;return mutateBank(async()=>{check(await client().rpc('sainslab_manage_question',{p_action:'save',p_id:id,p_data:{material:d.topic,question:d.q,option_a:d.o[0],option_b:d.o[1],option_c:d.o[2],option_d:d.o[3],image_url:d.image,status,correct_answer:'ABCD'[d.a],explanation:d.e}}));resetQuestionForm(false)})};
+toggleTeacherQuestion=id=>mutateBank(async()=>{check(await client().rpc('sainslab_manage_question',{p_action:'toggle',p_id:id,p_data:{}}))});
+deleteTeacherQuestion=id=>{if(confirm('Hapus soal ini dari Bank Soal?'))return mutateBank(async()=>{check(await client().rpc('sainslab_manage_question',{p_action:'delete',p_id:id,p_data:{}}));resetQuestionForm(false)})};
+const oldExit=qeConfirmExit;qeConfirmExit=function(){if(submitting){alert('Sedang menyimpan hasil kuis.');return false}return oldExit()};
+finishQuiz=async function(fromTimer=false){
+ if(qePhase!=='active'||quizFinished||submitting)return;
+ const unanswered=quizAnswers.filter(v=>v===null).length;
+ if(!fromTimer&&Date.now()<qeDeadline&&!confirm('Kumpulkan kuis sekarang?'))return;
+ const elapsedSeconds=Math.max(0,Math.round((Math.min(Date.now(),qeDeadline)-serverQuizStartedAt)/1000));
+submitting=true;quizFinished=true;qeStop();
+ const payload=Object.fromEntries(qeQuestions.flatMap((q,i)=>quizAnswers[i]===null?[]:[[q.id,'ABCD'[quizAnswers[i]]]]));
+ try{
+ const r=check(await client().rpc('sainslab_submit_quiz',{p_material:currentQuizTopic,p_answers:payload,p_duration_seconds:elapsedSeconds}));
+ qScore=r.correct;const total=r.total,score=r.score,pass=qScore>=quizPassMinimum(total)&&unanswered===0;
+ const st=state();st.scores[currentQuizTopic]=Math.max(st.scores[currentQuizTopic]||0,score);st.progress[currentQuizTopic]=pass?100:Math.max(st.progress[currentQuizTopic]||0,85);saveState(st);
+ oldQuiz({topic:currentQuizTopic,correct:qScore,total,answers:quizAnswers,questions:qeQuestions});
+ qeSetPhase('result');E('quizDesc').textContent='Hasil kuis '+topicData[currentQuizTopic].name;
+ E('qeResultContent').innerHTML=`<h2>Hasil Kuis ${topicData[currentQuizTopic].name}</h2><div class="qe-result-metrics"><div><small>Nilai</small><strong>${score}/100</strong></div><div><small>Benar</small><strong>${qScore}</strong></div><div><small>Salah / kosong</small><strong>${total-qScore}</strong></div></div><div class="result-box ${pass?'pass':'remedial'}"><b>${pass?'Tuntas':'Perlu Remidi'}</b></div>`;
+ E('qeRetry').textContent=pass?'Ulangi Kuis':'Persiapan Remidi';const review=E('qeReview');review.replaceChildren();
+ const heading=document.createElement('h3');heading.textContent='Evaluasi dan Pembahasan';review.append(heading);
+ if(!Array.isArray(r.review)){review.append('Pembahasan belum tersedia. Periksa pembaruan SQL.');}else{
+ for(const [i,q] of r.review.entries()){
+ const card=document.createElement('div');card.style.cssText='padding:16px;margin:12px 0;border:1px solid #52718c;border-radius:12px;background:#193e5e;color:#fff';
+ const line=(tag,value,color)=>{const el=document.createElement(tag);el.textContent=value;if(color)el.style.color=color;card.append(el)};
+ const selected=q.selected==null?-1:'ABCD'.indexOf(q.selected),correct=selected===q.a;
+ line('h4',`${i+1}. ${q.q}`);line('strong',selected<0?'Tidak dijawab':correct?'Benar':'Salah',correct?'#86efac':'#fca5a5');
+ line('p','Jawaban kamu: '+(q.o[selected]??'Tidak dijawab'),correct?'#86efac':'#fca5a5');line('p','Jawaban benar: '+(q.o[q.a]??'Tidak tersedia'),'#86efac');line('p','Pembahasan: '+(q.e||'Belum tersedia'));review.append(card);
+ }}updateStats();
+ }catch(e){quizFinished=false;E('quizDesc').textContent='Pengiriman belum terkonfirmasi. Tekan Selesai untuk mencoba kembali.';report(e)}finally{submitting=false}
+};
+window.g2cBoot=()=>{localStorage.removeItem(CURRENT_KEY);localStorage.removeItem(USERS_KEY);showAuth('landing')};
+})();
