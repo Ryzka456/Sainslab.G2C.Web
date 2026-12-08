@@ -2885,75 +2885,48 @@ function friendAvatarMarkup(user,cls='friend-result-avatar'){
   let initial=(user.name||user.username||'?').trim().charAt(0).toUpperCase();
   return `<div class="${cls}">${escapeHtml(initial)}</div>`;
 }
-function renderFriendSearch(query,forceShow=false){
-  let box=document.getElementById('friendSearchResults');
+let friendSearchSequence=0, friendSearchTimer;
+async function renderFriendSearch(query,forceShow=false){
+  const seq=++friendSearchSequence, owner=currentUser?.id;
+  const box=document.getElementById('friendSearchResults');
   if(!box)return;
-  let q=(query??'').trim();
-  if(!q&&!forceShow){
-    box.classList.add('hidden');
-    box.innerHTML='';
-    return;
-  }
-  let list=friendStudents(q);
-  box.classList.remove('hidden');
-  if(!list.length){
-    box.innerHTML=`<div class="friend-search-empty">Teman dengan nama/username <b>${escapeHtml(q||'tersebut')}</b> belum ditemukan. Teman akan muncul jika sudah memiliki akun siswa pada SAINS LAB ini.</div>`;
-    return;
-  }
-  box.innerHTML=list.map(u=>`
-    <div class="friend-result-card">
-      ${friendAvatarMarkup(u)}
-      <div class="friend-result-info">
-        <b>${escapeHtml(u.name||u.username)}</b>
-        <span>@${escapeHtml(u.username)} • ${escapeHtml(u.className||'Belum memilih kelas')}</span>
-      </div>
-      <button class="friend-view-btn" onclick="openFriendProfile('${escapeHtml(u.username)}')">Lihat Profil</button>
-    </div>
-  `).join('');
+  const q=String(query||'').trim();
+  box.replaceChildren();
+  box.classList.toggle('hidden',!q&&!forceShow);
+  if(!q&&!forceShow)return;
+  function message(text){box.innerHTML='<div class="friend-search-empty"></div>';box.firstChild.textContent=text;}
+  if(q.length<2){message('Masukkan minimal dua karakter.');return;}
+  message('Mencari teman...');
+  try{
+    const list=await window.sainsFriendSearch(q);
+    if(seq!==friendSearchSequence||currentUser?.id!==owner||currentUser?.role!=='student')return;
+    box.replaceChildren();
+    if(!list.length){message('Teman dengan nama/username '+q+' belum ditemukan.');return;}
+    for(const u of list){
+      const card=document.createElement('div');card.className='friend-result-card';
+      card.innerHTML=friendAvatarMarkup({name:u.full_name,username:u.username})+'<div class="friend-result-info"><b></b><span></span></div><button class="friend-view-btn" type="button">Lihat Profil</button>';
+      card.querySelector('b').textContent=u.full_name||u.username;
+      card.querySelector('span').textContent='@'+u.username+' • '+(validStudentClass(u.class_name)||u.class_name||'Belum memilih kelas');
+      card.querySelector('button').onclick=()=>openFriendProfile(u);
+      box.append(card);
+    }
+  }catch(e){if(seq===friendSearchSequence&&currentUser?.id===owner)message('Pencarian gagal. '+e.message);}
 }
 function searchFriendsLive(){
-  let q=document.getElementById('searchBox')?.value||'';
-  renderFriendSearch(q,false);
+  clearTimeout(friendSearchTimer);++friendSearchSequence;
+  friendSearchTimer=setTimeout(()=>renderFriendSearch(document.getElementById('searchBox')?.value||''),300);
 }
-function doSearch(){
-  let q=document.getElementById('searchBox')?.value||'';
-  renderFriendSearch(q,true);
-}
-function openFriendProfile(username){
-  if(!currentUser||currentUser.role!=='student')return;
-  let us=users(),u=us[username];
-  if(!u||u.role!=='student'||username===currentUser.username)return;
-
-  let s=state(username);
+function doSearch(){clearTimeout(friendSearchTimer);return renderFriendSearch(document.getElementById('searchBox')?.value||'',true);}
+function openFriendProfile(u){
+  if(currentUser?.role!=='student'||!u||typeof u!=='object'||u.id===currentUser.id)return;
   if(showPage('friend')===false)return;
-
-  let avatar=document.getElementById('friendProfileAvatar');
-  let src=resolveProfileAvatar(u.avatar);
-  avatar.innerHTML=src
-    ?`<img src="${src}" alt="Foto profil ${escapeHtml(u.name||username)}">`
-    :escapeHtml((u.name||username).charAt(0).toUpperCase());
-
-  document.getElementById('friendProfileName').textContent=u.name||username;
-  document.getElementById('friendProfileUsername').textContent='@'+username;
-  document.getElementById('friendProfileClass').textContent=u.className||'Belum memilih kelas';
-
-  document.getElementById('friendProgressGrid').innerHTML=['getaran','gelombang','cahaya'].map(t=>{
-    let val=Math.max(0,Math.min(100,Number(s.progress?.[t]||0)));
-    return `<div class="friend-progress-card">
-      <div class="top"><span>${topicData[t].name}</span><span>${val}%</span></div>
-      <div class="friend-progress-bar"><i style="width:${val}%"></i></div>
-    </div>`;
-  }).join('');
-
-  document.getElementById('friendScoreGrid').innerHTML=['getaran','gelombang','cahaya'].map(t=>{
-    let val=Math.max(0,Math.min(100,Number(s.scores?.[t]||0)));
-    return `<div class="friend-score-card"><small>${topicData[t].name}</small><b>${val}%</b></div>`;
-  }).join('');
-
-  let activities=(s.activities||[]).slice(0,10);
-  document.getElementById('friendActivityList').innerHTML=activities.length
-    ?activities.map(a=>`<div class="friend-activity-row"><time>${escapeHtml(a.time||'')}</time><div>${escapeHtml(a.label||'Aktivitas belajar')}</div></div>`).join('')
-    :'<div class="friend-search-empty">Belum ada aktivitas belajar yang tersimpan.</div>';
+  document.getElementById('friendProfileAvatar').textContent=(u.full_name||u.username||'?').charAt(0).toUpperCase();
+  document.getElementById('friendProfileName').textContent=u.full_name||u.username;
+  document.getElementById('friendProfileUsername').textContent='@'+u.username;
+  document.getElementById('friendProfileClass').textContent=validStudentClass(u.class_name)||u.class_name||'Belum memilih kelas';
+  for(const id of ['friendProgressGrid','friendScoreGrid','friendActivityList']){
+    document.getElementById(id).innerHTML='<div class="friend-search-empty">Informasi belajar bersifat pribadi.</div>';
+  }
 }
 // swipe dari tepi kiri untuk membuka hamburger menu pada layar sentuh
 let touchStartX=0,touchStartY=0;document.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;touchStartY=e.changedTouches[0].screenY},{passive:true});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchStartX,dy=Math.abs(e.changedTouches[0].screenY-touchStartY);if(touchStartX<35&&dx>70&&dy<80)toggleSide();if(document.getElementById('sidebar').classList.contains('open')&&dx<-70&&dy<80)closeSide()},{passive:true});

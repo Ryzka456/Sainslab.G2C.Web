@@ -329,4 +329,11 @@ window.sainsBattle={
  finish(id){return this.rpc('battle_finish_session',{p_session_id:id})},
  async latest(){const owner=await this.guard();const rows=check(await client().from('battle_quiz').select('id,material,status,created_at').eq('created_by',owner).in('status',['playing','finished']).order('created_at',{ascending:false}).limit(1));if(!rows.length)return null;const match=rows[0];const [questions,teams,status]=await Promise.all([this.questions(match.material),client().from('battle_teams').select('id,team_name,score').eq('session_id',match.id).then(check),client().from('battle_question_status').select('question_id,locked_by,status,is_correct,awarded_points').eq('session_id',match.id).then(check)]);return {owner,match,questions,teams,status}}
 };
+window.sainsFriendSearch=async function(query){
+ if(!uid||currentUser?.role!=='student')throw Error('Login sebagai siswa.');
+ const owner=uid;
+ const rows=check(await client().rpc('sainslab_search_friends',{p_query:String(query).trim()}));
+ if(uid!==owner)throw Error('Sesi akun berubah.');
+ return rows||[];
+};
 })();
