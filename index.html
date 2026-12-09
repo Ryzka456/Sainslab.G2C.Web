@@ -135,6 +135,7 @@
       <button class="side-btn" onclick="openQuiz()">Kuis Evaluasi</button>
       <button id="studentNavBattle" class="side-btn" onclick="openGameEducation()">Game Education</button>
        <button class="side-btn" onclick="showPage('profile')">Profil Siswa</button>
+      <button type="button" class="side-btn" onclick="closeSide();document.getElementById('developerProfileDialog').showModal()">Profil Pengembang</button>
       <button class="side-btn" style="color:#bf0036" onclick="logout()">Logout</button>
     </div>
     <div id="teacherSideMenu" class="teacher-side-menu">
@@ -149,6 +150,7 @@
        <button id="teacherNavAnimations" class="teacher-nav-btn" onclick="teacherView('animations');closeSide()">Kelola Animasi</button>
       <button id="teacherNavBattle" class="teacher-nav-btn" onclick="teacherView('games');closeSide()">Game Education</button>
       
+      <button type="button" class="teacher-nav-btn" onclick="closeSide();document.getElementById('developerProfileDialog').showModal()">Profil Pengembang</button>
       <button class="teacher-nav-btn logout" onclick="closeSide();logout()">Logout</button>
     </div>
     <svg class="side-deco" viewBox="0 0 240 280"><g fill="none" stroke="#123f79" stroke-width="5"><path d="M18 88h48l24-40 48 0 25 42 49 0M65 89l24 42 49 0 25-41M89 131l-24 43 24 42 49 0 25-42-25-43M163 174h48"/><circle cx="18" cy="88" r="10"/><circle cx="90" cy="48" r="10"/><circle cx="213" cy="90" r="10"/><circle cx="213" cy="174" r="10"/></g></svg>
@@ -840,4 +842,11 @@
 <script src="./js/09-g2cRestoreQuizCallbacks.js" id="g2cRestoreQuizCallbacks"></script>
 <link rel="stylesheet" href="./css/22.css"><script src="./js/10.js"></script><div id="qeCountdown" hidden role="status"></div><script src="./js/11.js"></script>
 <link rel="stylesheet" href="./css/23.css"><script src="./js/12.js"></script>
-<link rel="stylesheet" href="./css/24.css"><link rel="stylesheet" href="./css/25-tg-layout-only.css" id="tg-layout-only"><link rel="stylesheet" href="./css/26.css"><script src="./js/13.js"></script><link rel="stylesheet" href="./css/27.css"><link rel="stylesheet" href="./css/28-sa-guide-style.css" id="sa-guide-style"><link rel="stylesheet" href="./css/29-sa-flow-style.css" id="sa-flow-style"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./js/14-supabase-config.js"></script><script src="./js/15-supabase.js"></script></body></html>
+<link rel="stylesheet" href="./css/24.css"><link rel="stylesheet" href="./css/25-tg-layout-only.css" id="tg-layout-only"><link rel="stylesheet" href="./css/26.css"><script src="./js/13.js"></script><link rel="stylesheet" href="./css/27.css"><link rel="stylesheet" href="./css/28-sa-guide-style.css" id="sa-guide-style"><link rel="stylesheet" href="./css/29-sa-flow-style.css" id="sa-flow-style"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./js/14-supabase-config.js"></script><script src="./js/15-supabase.js"></script><link rel="stylesheet" href="./css/30-developer-profile.css">
+<dialog id="developerProfileDialog" aria-labelledby="developerProfileTitle">
+ <div class="dev-profile-head"><form method="dialog"><button type="submit" class="dev-close" aria-label="Tutup profil">×</button></form><h2 id="developerProfileTitle">Profil Pengembang</h2><p>Mengenal pengembang di balik SainsLab G2C</p></div>
+ <div class="dev-profile-body"><figure><img src="./assets/images/developer-profile.webp" alt="Foto formal pengembang SainsLab G2C"><figcaption>Foto Pengembang</figcaption></figure><div class="dev-identity"><h3>Mufida Ryzka Yuliani</h3><p class="dev-role">Developer of SainsLab G2C</p><dl><dt>NIM</dt><dd>230121601335</dd><dt>Program Studi</dt><dd>Teknologi Pendidikan</dd><dt>Fakultas</dt><dd>Fakultas Ilmu Pendidikan (FIP)</dd><dt>Instansi</dt><dd>Universitas Negeri Malang</dd><dt>Tahun Pengembangan</dt><dd>2026</dd></dl></div></div>
+ <section class="dev-about"><h3>Tentang Pengembang</h3><p>SainsLab G2C dikembangkan sebagai inovasi media pembelajaran berbasis website pada mata pelajaran IPA materi getaran, gelombang, dan cahaya. Media ini dirancang untuk menghadirkan pengalaman belajar yang interaktif, menarik, dan mudah dipahami melalui materi, animasi, simulasi interaktif, kuis evaluasi, serta permainan edukatif.</p></section>
+ <form method="dialog" class="dev-footer"><button type="submit">Kembali</button></form>
+</dialog>
+</body></html>
