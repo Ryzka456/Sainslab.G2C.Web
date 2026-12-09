@@ -2325,7 +2325,7 @@ function saveProfileChanges(){
       className=document.getElementById('profileEditClass').value.trim(),
       msg=document.getElementById('profileSaveMessage');
   if(name.length<2){msg.style.color='#b4233c';msg.textContent='Nama minimal 2 karakter.';return}
-  if(!validStudentClass(className)){msg.style.color='#b4233c';msg.textContent='Silakan pilih kelas VIII A atau VIII B.';return}
+  if(!validStudentClass(className)&&!document.getElementById('profileEditClass').disabled){msg.style.color='#b4233c';msg.textContent='Silakan pilih kelas VIII A atau VIII B.';return}
   let us=users(),record=us[currentUser.username];
   if(!record){msg.style.color='#b4233c';msg.textContent='Data akun tidak ditemukan.';return}
   record.name=name;

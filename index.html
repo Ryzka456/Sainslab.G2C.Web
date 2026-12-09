@@ -70,8 +70,8 @@
       <div class="auth-card">
         <div id="loginRoleBadge" class="login-role-badge hidden">Akun Siswa</div>
         <h2 id="loginTitle" class="visually-hidden">Login Siswa</h2>
-        <label for="loginUser">Email</label>
-        <input id="loginUser" autocomplete="username" placeholder="Masukkan nama lengkap" required>
+        <label for="loginUser">Username / Email lama</label>
+        <input id="loginUser" autocomplete="username" placeholder="Masukkan username" required>
         <label for="loginPass">Password</label>
         <div class="password-wrap">
           <input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan Password" required>
@@ -98,21 +98,21 @@
     <form class="auth-revamp-form signup-form" onsubmit="event.preventDefault();signup()">
       <div class="auth-card">
         <h3>Buat Akun</h3>
-        <label for="signupEmail">Email</label><input id="signupEmail" type="email" autocomplete="email" placeholder="Email aktif" required><label for="signupUser">Nama lengkap</label>
-        <input id="signupUser" autocomplete="username" placeholder="Masukkan nama lengkap" required>
-        <label for="signupClass">Kelas</label><select id="signupClass" required><option value="">Pilih kelas</option><option value="Kelas VIII A">Kelas VIII A</option><option value="Kelas VIII B">Kelas VIII B</option></select><label for="signupPass">Password</label>
+        <label for="signupUsername">Username</label><input id="signupUsername" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" placeholder="Buat username" required><label for="signupUser">Nama lengkap</label>
+        <input id="signupUser" autocomplete="name" placeholder="Masukkan nama lengkap" required>
+        <label for="signupClass">Kelas</label><select id="signupClass" required><option value="">Pilih kelas</option><option value="Kelas VIII A">Kelas VIII A</option><option value="Kelas VIII B">Kelas VIII B</option></select><label for="signupCode">Kode pendaftaran kelas</label><input id="signupCode" type="password" autocomplete="off" placeholder="Kode dari guru" required><label for="signupPass">Password</label>
         <div class="password-wrap">
-          <input id="signupPass" type="password" autocomplete="new-password" minlength="6" placeholder="Password Minimal 6 karakter" required>
+          <input id="signupPass" type="password" autocomplete="new-password" minlength="8" placeholder="Password minimal 8 karakter" required>
           <button class="eye-btn" type="button" onclick="togglePassword('signupPass',this)" aria-label="Tampilkan password"><svg class="eye-off" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.8 5.2A10 10 0 0 1 12 5c4.8 0 8.4 3.5 10 7-.6 1.5-1.6 2.8-2.9 3.9"/><path d="M6.5 6.5C4.4 7.9 3 9.8 2 12c1.6 3.5 5.2 7 10 7 1.8 0 3.4-.5 4.7-1.3"/></svg><svg class="eye-on" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
         <label for="signupConfirm">Konfirmasi Password</label>
         <div class="password-wrap">
-          <input id="signupConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Ulangi password" required>
+          <input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Ulangi password" required>
           <button class="eye-btn" type="button" onclick="togglePassword('signupConfirm',this)" aria-label="Tampilkan password"><svg class="eye-off" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.8 5.2A10 10 0 0 1 12 5c4.8 0 8.4 3.5 10 7-.6 1.5-1.6 2.8-2.9 3.9"/><path d="M6.5 6.5C4.4 7.9 3 9.8 2 12c1.6 3.5 5.2 7 10 7 1.8 0 3.4-.5 4.7-1.3"/></svg><svg class="eye-on" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
         <div class="auth-help">Sudah punya akun? <button type="button" class="inline-auth-link" onclick="showAuth('login')">masuk disini</button></div>
       </div>
-      <button class="primary-pill" type="submit">SIGIN</button>
+      <button class="primary-pill" type="submit">DAFTAR AKUN</button>
       <div id="signupMsg" class="auth-message" role="alert" aria-live="polite"></div>
     </form>
   </div>
@@ -730,7 +730,7 @@
               </div>
               <div class="profile-field">
                 <label for="profileEditClass">Kelas (wajib)</label>
-                <select id="profileEditClass" required><option value="" disabled>Pilih kelas</option><option value="Kelas VIII A">VIII A</option><option value="Kelas VIII B">VIII B</option></select><small class="profile-class-hint">Pilih kelas sesuai kelas di sekolah.</small>
+                <select id="profileEditClass" disabled><option value="" disabled>Pilih kelas</option><option value="Kelas VIII A">VIII A</option><option value="Kelas VIII B">VIII B</option></select><small class="profile-class-hint">Kelas ditetapkan saat pendaftaran. Hubungi guru untuk perubahan.</small>
               </div>
               <div class="profile-field">
                 <label>Username</label>
